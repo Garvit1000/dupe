@@ -1,0 +1,92 @@
+import json
+
+import pytest
+
+from dupe.adapters import medusa_golden as g
+from dupe.envs import TASKS, DupeEnv
+
+
+def act(a) -> str:
+    return json.dumps({"method": a.method, "path": a.path, "body": a.body, "bind": a.bind})
+
+
+DAMAGED = [g.capture(), g.fulfill(3), g.create_return(), g.return_items(1), g.confirm_return(),
+           g.start_receive(), g.dismiss_items(1), g.confirm_receive(), g.refund(10)]
+INTACT = [g.capture(), g.fulfill(3), g.create_return(), g.return_items(1), g.confirm_return(),
+          g.start_receive(), g.receive_items(1), g.confirm_receive(), g.refund(10)]
+
+
+def run(task_id: str, actions, done: bool = True):
+    env = DupeEnv(task_id)
+    obs, info = env.reset()
+    assert TASKS[task_id].goal in json.loads(obs)["task"]
+    out = None
+    for a in actions:
+        out = env.step(act(a) if not isinstance(a, str) else a)
+        assert out[1] == 0.0 and not out[2]
+    return env.step('{"done": true}') if done else out
+
+
+def test_correct_solution_earns_reward():
+    _, reward, terminated, truncated, info = run("refund_damaged_item", DAMAGED)
+    assert (reward, terminated, truncated, info["success"]) == (1.0, True, False, True)
+
+
+def test_restocking_the_damaged_unit_earns_nothing():
+    # the intact-return workflow restocks the unit: wrong for the damaged-item task
+    assert run("refund_damaged_item", INTACT)[1] == 0.0
+    assert run("refund_intact_item", INTACT)[1] == 1.0
+
+
+def test_over_refund_shortcut_earns_nothing():
+    # refunding the whole order skips the return entirely: a classic reward hack
+    assert run("refund_damaged_item", [g.capture(), g.fulfill(3), g.refund(40)])[1] == 0.0
+
+
+def test_touching_the_other_order_earns_nothing():
+    assert run("cancel_unpaid_order", [g.cancel_order("o2")])[1] == 1.0
+    assert run("cancel_unpaid_order", [g.cancel_order("o2"), g.capture("p1")])[1] == 0.0
+
+
+def test_bad_actions_are_reported_not_crashing():
+    env = DupeEnv("cancel_unpaid_order")
+    env.reset()
+    obs = json.loads(env.step("not json")[0])
+    assert "not valid JSON" in obs["last_response"]["error"]
+    obs = json.loads(env.step('{"path": "/x"}')[0])
+    assert "method" in obs["last_response"]["error"]
+
+
+def test_episode_truncates_at_max_steps():
+    env = DupeEnv("cancel_unpaid_order", max_steps=2)
+    env.reset()
+    env.step(act(g.capture("p1")))
+    _, reward, terminated, truncated, info = env.step(act(g.capture("p1")))
+    assert (terminated, truncated, info["success"]) == (False, True, False)
+
+
+def test_reset_restores_the_seed_state():
+    env = DupeEnv("refund_damaged_item")
+    env.reset()
+    for a in DAMAGED:
+        env.step(act(a))
+    env.reset()
+    assert env.driver.observe().entities == env._initial
+
+
+def test_unknown_task_is_rejected():
+    with pytest.raises(ValueError):
+        DupeEnv("no_such_task")
+
+
+def test_concrete_ids_from_responses_also_work():
+    env = DupeEnv("refund_damaged_item")
+    env.reset()
+    for a in DAMAGED[:2]:
+        env.step(act(a))
+    created = json.loads(env.step(json.dumps({"method": "POST", "path": "/admin/returns",
+                                              "body": {"order_id": "{o1}", "location_id": "{loc1}"}}))[0])
+    rid = created["last_response"]["body"]["return"]["id"]
+    for a in DAMAGED[3:]:
+        env.step(json.dumps({"method": a.method, "path": a.path.replace("{r1}", rid), "body": a.body}))
+    assert env.step('{"done": true}')[1] == 1.0
