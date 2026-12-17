@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -92,9 +93,12 @@ def test_concrete_ids_from_responses_also_work():
     assert env.step('{"done": true}')[1] == 1.0
 
 
+V2 = Path(__file__).resolve().parents[2] / "src" / "dupe" / "replica" / "medusa_replica_repaired.py"
+
+
 def test_simulation_crash_becomes_a_500_not_an_exception():
     # returning order 2's item on order 1's return crashed the repaired replica (found by the mutation benchmark)
-    env = DupeEnv("refund_damaged_item")
+    env = DupeEnv("refund_damaged_item", replica=V2)
     env.reset()
     for a in DAMAGED[:3]:
         env.step(act(a))
