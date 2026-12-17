@@ -1,0 +1,20 @@
+{
+  "seed_id": "s1",
+  "template": "dupe_seed_s1",
+  "app": "medusa",
+  "app_version": "2.24.1",
+  "description": "o1: 3 units of v1, payment authorized, not fulfilled. o2: 2 units of v2, same state (unrelated order).",
+  "bindings": {
+    "o1": "order_01MA1QVQBW9DD5T82Q18X062T9",
+    "li1": "ordli_01MA1QVQBZE30HJTEP24Q7NBH3",
+    "pc1": "pay_col_01MA1QVQ1GES6J42BKHSHNJSVY",
+    "p1": "pay_01MA1QVQH85SX3EK3XD6NGM4MR",
+    "o2": "order_01MA1QVRVAHJVA1QCPMFCCGEAF",
+    "li2": "ordli_01MA1QVRVAHF4ZF7F1MD34ZNZZ",
+    "pc2": "pay_col_01MA1QVRNDJYNS1H44WYWJKRQK",
+    "p2": "pay_01MA1QVRXSKDA0JHMKQ6DC5ZY6",
+    "v1": "variant_01MA1QS7ZX7H3XHC2S32VHVBKY",
+    "v2": "variant_01MA1QS7ZXP7QTT889WK98JY7G",
+    "loc1": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW"
+  }
+}
