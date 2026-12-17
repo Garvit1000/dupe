@@ -323,6 +323,21 @@ def trust_gap(trajectories: Path = typer.Option(Path("experiments/trust_gap/traj
     typer.echo(text + f"report: {report}")
 
 
+@app.command("mutate-bench")
+def mutate_bench(per_task: int = 12, seed: int = 0,
+                 tasks: list[str] = typer.Option([], help="Limit to these task ids (default: all)."),
+                 results: Path = typer.Option(Path("experiments/mutate_bench/results.jsonl")),
+                 report: Path = typer.Option(Path("experiments/reports/mutate-bench.md"))) -> None:
+    """Token-free benchmark: mutate reference solutions, grade each trajectory on real app and simulations."""
+    from dupe.conform.mutate import evaluate, summarize
+
+    rows = evaluate(results, per_task, seed, tasks or None, log=typer.echo)
+    text = summarize(rows, per_task, seed)
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(text)
+    typer.echo(text + f"report: {report}")
+
+
 @app.command("tasks-export")
 def tasks_export(out: Path = typer.Option(Path("tasks/medusa_s1.json"))) -> None:
     """Export the task suite as JSON (goal, difficulty, targeted rules, reference solution) for external pipelines."""
