@@ -320,3 +320,26 @@ TASKS: dict[str, Task] = {t.task_id: t for t in (
                           g.dismiss_items(1), g.confirm_receive()]],
          "hard", ("active_change_blocks_order",)),
 )}
+
+
+def get_task(task_id: str) -> Task:
+    """Hand-written tasks first, then generated ones (dupe.envs.taskgen)."""
+    if task_id in TASKS:
+        return TASKS[task_id]
+    from dupe.envs.taskgen import generated_tasks
+    gen = generated_tasks()
+    if task_id in gen:
+        return gen[task_id]
+    raise KeyError(task_id)
+
+
+def task_ids(suite: str = "core") -> list[str]:
+    """core = hand-written (26), generated = template tasks, all = both."""
+    from dupe.envs.taskgen import generated_tasks
+    if suite == "core":
+        return list(TASKS)
+    if suite == "generated":
+        return list(generated_tasks())
+    if suite == "all":
+        return list(TASKS) + list(generated_tasks())
+    raise ValueError("suite must be core, generated or all")
