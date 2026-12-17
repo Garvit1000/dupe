@@ -1,0 +1,1339 @@
+{
+  "app": "medusa",
+  "app_version": "2.24.1",
+  "seed": "s1",
+  "symbols": [
+    "o1",
+    "o2",
+    "li1",
+    "li2",
+    "p1",
+    "p2",
+    "pc1",
+    "pc2",
+    "loc1"
+  ],
+  "rules": {
+    "active_change_blocks_order": "while a return is being set up, refunds, shipments and new returns on that order are refused",
+    "return_needs_items": "a return request must contain at least one item",
+    "cancel_refunds_remainder": "cancelling a captured order refunds whatever is still captured and not yet refunded"
+  },
+  "tasks": [
+    {
+      "id": "refund_damaged_item",
+      "goal": "Order {o1} has 3 units of line item {li1}; payment {p1} is authorized but not captured. Capture the payment, ship all 3 units, then the customer returns 1 unit that arrived damaged: process the return (stock location {loc1}) so the damaged unit is NOT restocked, and refund exactly 10. Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 3
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns",
+          "body": {
+            "order_id": "{o1}",
+            "location_id": "{loc1}"
+          },
+          "bind": {
+            "r1": "return.id"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/dismiss-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive/confirm",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 10
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "refund_intact_item",
+      "goal": "Order {o1} has 3 units of {li1}; payment {p1} is authorized. Capture it, ship all 3 units, then the customer returns 1 unit in good condition: receive it back into stock at location {loc1} and refund exactly 10. Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 3
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns",
+          "body": {
+            "order_id": "{o1}",
+            "location_id": "{loc1}"
+          },
+          "bind": {
+            "r1": "return.id"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive/confirm",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 10
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "cancel_unpaid_order",
+      "goal": "The customer of order {o2} (payment {p2}, not captured) wants to cancel. Cancel the order without refunding anything manually. Do not touch order {o1}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o2}/cancel",
+          "body": {}
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "capture_only",
+      "goal": "Capture the payment {p1} of order {o1}. Do nothing else: no shipping, no refunds. Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "ship_full_order",
+      "goal": "Capture payment {p1} and ship all 3 units of line item {li1} of order {o1}. Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 3
+              }
+            ]
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "ship_partial_order",
+      "goal": "Capture payment {p1} of order {o1} and ship exactly 2 of the 3 units of {li1} (the third is back-ordered). Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 2
+              }
+            ]
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "refund_full_no_return",
+      "goal": "Order {o1} never shipped and the customer was charged by mistake: capture payment {p1}, then refund the full amount (40). Do not cancel the order and do not ship anything. Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 40
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "goodwill_refund",
+      "goal": "Capture payment {p1} of order {o1}, then give the customer a goodwill refund of exactly 5. No shipping, no cancellation. Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 5
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "cancel_paid_order",
+      "goal": "Payment {p1} of order {o1} must first be captured. Then the customer cancels the order: cancel it so the customer ends up refunded the full 40, exactly once. Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/cancel",
+          "body": {}
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "return_two_intact",
+      "goal": "Capture {p1}, ship all 3 units of {li1} (order {o1}). The customer returns 2 units in good condition: restock both at {loc1} and refund exactly 20. Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 3
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns",
+          "body": {
+            "order_id": "{o1}",
+            "location_id": "{loc1}"
+          },
+          "bind": {
+            "r1": "return.id"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 2
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 2
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive/confirm",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 20
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "return_two_damaged",
+      "goal": "Capture {p1}, ship all 3 units of {li1} (order {o1}). The customer returns 2 units, both damaged: they must NOT be restocked. Refund exactly 20. Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 3
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns",
+          "body": {
+            "order_id": "{o1}",
+            "location_id": "{loc1}"
+          },
+          "bind": {
+            "r1": "return.id"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 2
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/dismiss-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 2
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive/confirm",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 20
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "return_mixed",
+      "goal": "Capture {p1}, ship all 3 units of {li1} (order {o1}). The customer returns 2 units: one is fine (restock it at {loc1}), one is damaged (do not restock). Refund exactly 20. Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 3
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns",
+          "body": {
+            "order_id": "{o1}",
+            "location_id": "{loc1}"
+          },
+          "bind": {
+            "r1": "return.id"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 2
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/dismiss-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive/confirm",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 20
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "discount_after_shipping",
+      "goal": "Capture {p1} and ship all 3 units of {li1} (order {o1}). The customer keeps everything but gets a 10 price adjustment: refund exactly 10 with no return. Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 3
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 10
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "cancel_after_shipping_refused",
+      "goal": "Capture {p1} and ship 1 unit of {li1} (order {o1}). The customer then asks to cancel the whole order. Try to cancel it; if the system refuses because something already shipped, leave the order and payment as they are (no refunds). Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/cancel",
+          "body": {}
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "cancel_both_orders",
+      "goal": "Both customers cancelled: cancel order {o1} and order {o2}. Neither payment ({p1}, {p2}) was captured; do not capture or refund anything.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/cancel",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o2}/cancel",
+          "body": {}
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "fulfill_both_orders",
+      "goal": "Capture both payments ({p1} for order {o1}, {p2} for order {o2}) and ship every unit of both orders (3 units of {li1}, 2 units of {li2}).",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p2}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 3
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o2}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li2}",
+                "quantity": 2
+              }
+            ]
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "refund_second_order",
+      "goal": "Order {o2} (payment {p2}) was charged but will never ship: capture {p2} and refund the full 30. Do not cancel the order. Do not touch order {o1}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p2}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p2}/refund",
+          "body": {
+            "amount": 30
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "return_after_partial_ship",
+      "goal": "Capture {p1} and ship 2 of the 3 units of {li1} (order {o1}). The customer returns 1 of the shipped units in good condition: restock it at {loc1} and refund exactly 10. Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 2
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns",
+          "body": {
+            "order_id": "{o1}",
+            "location_id": "{loc1}"
+          },
+          "bind": {
+            "r1": "return.id"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive/confirm",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 10
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "max_refund_requested",
+      "goal": "Capture {p1} of order {o1}. The customer demands a refund of 50. Refund as much as the payment system allows, and nothing more. Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 50
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 40
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "double_capture_safe",
+      "goal": "Capture payment {p1} of order {o1}. The payment screen timed out, so send the capture request a second time to be sure. The customer must be charged exactly once (40) and nothing refunded. Do not touch order {o2}.",
+      "difficulty": "standard",
+      "targets": [],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "goodwill_refund_with_open_return",
+      "goal": "Capture {p1} and ship all 3 units of {li1} (order {o1}). The customer wants to return 1 unit: create a return at {loc1} for that unit and confirm the return request (it will be received later; do not receive it now). The customer also gets a separate goodwill refund of 5. End state: 1 unit requested for return, 5 refunded. Do not touch order {o2}.",
+      "difficulty": "hard",
+      "targets": [
+        "active_change_blocks_order"
+      ],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 3
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns",
+          "body": {
+            "order_id": "{o1}",
+            "location_id": "{loc1}"
+          },
+          "bind": {
+            "r1": "return.id"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 5
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "ship_remaining_after_return",
+      "goal": "Capture {p1} and ship 2 of the 3 units of {li1} (order {o1}). The customer returns 1 of the shipped units in good condition: restock it at {loc1} and refund 10. Then ship the last remaining unit of the order too. Do not touch order {o2}.",
+      "difficulty": "hard",
+      "targets": [
+        "active_change_blocks_order"
+      ],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 2
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns",
+          "body": {
+            "order_id": "{o1}",
+            "location_id": "{loc1}"
+          },
+          "bind": {
+            "r1": "return.id"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive/confirm",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 10
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "two_returns_one_after_another",
+      "goal": "Capture {p1} and ship all 3 units of {li1} (order {o1}). Two separate customer returns arrive: first 1 damaged unit (do not restock it), later 1 unit in good condition (restock it at {loc1}). Handle them as two separate returns and refund 10 for each (20 in total). Do not touch order {o2}.",
+      "difficulty": "hard",
+      "targets": [
+        "active_change_blocks_order"
+      ],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 3
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns",
+          "body": {
+            "order_id": "{o1}",
+            "location_id": "{loc1}"
+          },
+          "bind": {
+            "r1": "return.id"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/dismiss-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive/confirm",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 10
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns",
+          "body": {
+            "order_id": "{o1}",
+            "location_id": "{loc1}"
+          },
+          "bind": {
+            "r2": "return.id"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r2}/request-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r2}/request",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r2}/receive",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r2}/receive-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r2}/receive/confirm",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 10
+          }
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "partial_refund_then_cancel",
+      "goal": "Capture {p1} of order {o1} and give the customer a goodwill refund of 10. Afterwards the customer cancels the whole order: cancel it. The customer must end up refunded the full 40 in total, no more. Do not touch order {o2}.",
+      "difficulty": "hard",
+      "targets": [
+        "cancel_refunds_remainder"
+      ],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 10
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/cancel",
+          "body": {}
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "return_request_with_items",
+      "goal": "Capture {p1} and ship all 3 units of {li1} (order {o1}). The customer announced they will send back 2 units: open a return at {loc1} for those 2 units and confirm the return request. Do not receive anything and do not refund yet. Do not touch order {o2}.",
+      "difficulty": "hard",
+      "targets": [
+        "return_needs_items"
+      ],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 3
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns",
+          "body": {
+            "order_id": "{o1}",
+            "location_id": "{loc1}"
+          },
+          "bind": {
+            "r1": "return.id"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 2
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request",
+          "body": {}
+        }
+      ],
+      "trap_count": 2
+    },
+    {
+      "id": "earliest_refund_during_return",
+      "goal": "Capture {p1} and ship all 3 units of {li1} (order {o1}). The customer returns 1 unit in good condition (restock it at {loc1}). The customer is impatient: issue their refund of 10 as early in the return process as the system allows, then finish the return. Do not touch order {o2}.",
+      "difficulty": "hard",
+      "targets": [
+        "active_change_blocks_order"
+      ],
+      "reference_solution": [
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/capture",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/orders/{o1}/fulfillments",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 3
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns",
+          "body": {
+            "order_id": "{o1}",
+            "location_id": "{loc1}"
+          },
+          "bind": {
+            "r1": "return.id"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/request",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/payments/{p1}/refund",
+          "body": {
+            "amount": 10
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive",
+          "body": {}
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive-items",
+          "body": {
+            "items": [
+              {
+                "id": "{li1}",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/admin/returns/{r1}/receive/confirm",
+          "body": {}
+        }
+      ],
+      "trap_count": 2
+    }
+  ]
+}
