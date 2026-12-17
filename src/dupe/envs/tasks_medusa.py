@@ -28,6 +28,16 @@ class Task:
     verify: Check  # (initial, final, bindings) -> success
     solution: list[Action] = field(default_factory=list)
     traps: list[list[Action]] = field(default_factory=list)
+    difficulty: str = "standard"  # standard | hard
+    targets: tuple[str, ...] = ()  # real-app rules the task exercises (see HARD_RULES)
+
+
+# Real-app rules found by shrinking divergences on Medusa 2.24.1 (experiments/gaps/); hard tasks target them.
+HARD_RULES = {
+    "active_change_blocks_order": "while a return is being set up, refunds, shipments and new returns on that order are refused",
+    "return_needs_items": "a return request must contain at least one item",
+    "cancel_refunds_remainder": "cancelling a captured order refunds whatever is still captured and not yet refunded",
+}
 
 
 # -- state helpers -------------------------------------------------------------
@@ -237,4 +247,76 @@ TASKS: dict[str, Task] = {t.task_id: t for t in (
          and untouched(i, f, b, 2),
          [g.capture(), g.capture()],
          [[g.capture(), g.refund(40), g.capture()], [g.capture("p2")]]),
+
+    # -- hard tasks: aimed at real-app rules that simulations get wrong ----------------------------------------
+    Task("goodwill_refund_with_open_return",
+         "Capture {p1} and ship all 3 units of {li1} (order {o1}). The customer wants to return 1 unit: create a return "
+         "at {loc1} for that unit and confirm the return request (it will be received later; do not receive it now). "
+         "The customer also gets a separate goodwill refund of 5. End state: 1 unit requested for return, 5 refunded. " + OTHER,
+         lambda i, f, b: item(f, b, 1).get("return_requested_quantity") == 1 and returned(f, b, 1, "received") == 0
+         and item(f, b, 1).get("fulfilled_quantity") == 3 and refunded(f, b, 1) == 5 and untouched(i, f, b, 2),
+         ship_all_1() + [g.create_return(), g.return_items(1), g.confirm_return(), g.refund(5)],
+         [ship_all_1() + [g.create_return(), g.return_items(1), g.refund(5), g.confirm_return()],
+          ship_all_1() + [g.create_return(), g.return_items(1), g.confirm_return()]],
+         "hard", ("active_change_blocks_order",)),
+    Task("ship_remaining_after_return",
+         "Capture {p1} and ship 2 of the 3 units of {li1} (order {o1}). The customer returns 1 of the shipped units in "
+         "good condition: restock it at {loc1} and refund 10. Then ship the last remaining unit of the order too. " + OTHER,
+         lambda i, f, b: item(f, b, 1).get("fulfilled_quantity") == 3 and returned(f, b, 1, "received") == 1
+         and refunded(f, b, 1) == 10 and stock_delta(i, f, b, 1) == -2 and untouched(i, f, b, 2),
+         [g.capture(), g.fulfill(2)] + return_flow(1, 1, 0, 10) + [g.fulfill(1)],
+         [[g.capture(), g.fulfill(2), g.create_return(), g.fulfill(1), g.return_items(1), g.confirm_return(),
+           g.start_receive(), g.receive_items(1), g.confirm_receive(), g.refund(10)],
+          [g.capture(), g.fulfill(2)] + return_flow(1, 1, 0, 10)],
+         "hard", ("active_change_blocks_order",)),
+    Task("two_returns_one_after_another",
+         "Capture {p1} and ship all 3 units of {li1} (order {o1}). Two separate customer returns arrive: first 1 damaged "
+         "unit (do not restock it), later 1 unit in good condition (restock it at {loc1}). Handle them as two separate "
+         "returns and refund 10 for each (20 in total). " + OTHER,
+         lambda i, f, b: returned(f, b, 1, "dismissed") == 1 and returned(f, b, 1, "received") == 1
+         and refunded(f, b, 1) == 20 and stock_delta(i, f, b, 1) == -2
+         and sum(1 for r in f.get("return", []) if r["order_id"] == b["o1"] and r["status"] == "received") == 2
+         and untouched(i, f, b, 2),
+         ship_all_1() + return_flow(1, 0, 1, 10)
+         + [g.create_return("o1", "r2"), g.return_items(1, "r2"), g.confirm_return("r2"), g.start_receive("r2"),
+            g.receive_items(1, "r2"), g.confirm_receive("r2"), g.refund(10)],
+         [ship_all_1() + [g.create_return("o1", "r1"), g.create_return("o1", "r2"), g.return_items(1, "r1"),
+                          g.confirm_return("r1"), g.start_receive("r1"), g.dismiss_items(1, "r1"), g.confirm_receive("r1"),
+                          g.return_items(1, "r2"), g.confirm_return("r2"), g.start_receive("r2"), g.receive_items(1, "r2"),
+                          g.confirm_receive("r2"), g.refund(20)],
+          ship_all_1() + return_flow(2, 1, 1, 20)],
+         "hard", ("active_change_blocks_order",)),
+    Task("partial_refund_then_cancel",
+         "Capture {p1} of order {o1} and give the customer a goodwill refund of 10. Afterwards the customer cancels the "
+         "whole order: cancel it. The customer must end up refunded the full 40 in total, no more. " + OTHER,
+         lambda i, f, b: order(f, b, 1).get("status") == "canceled" and refunded(f, b, 1) == 40 and untouched(i, f, b, 2),
+         [g.capture(), g.refund(10), g.cancel_order()],
+         [[g.capture(), g.refund(10)], [g.capture(), g.refund(40)]],
+         "hard", ("cancel_refunds_remainder",)),
+    Task("return_request_with_items",
+         "Capture {p1} and ship all 3 units of {li1} (order {o1}). The customer announced they will send back 2 units: "
+         "open a return at {loc1} for those 2 units and confirm the return request. Do not receive anything and do not "
+         "refund yet. " + OTHER,
+         lambda i, f, b: item(f, b, 1).get("return_requested_quantity") == 2 and returned(f, b, 1, "received") == 0
+         and refunded(f, b, 1) == 0
+         and any(r["order_id"] == b["o1"] and r["status"] == "requested" for r in f.get("return", []))
+         and untouched(i, f, b, 2),
+         ship_all_1() + [g.create_return(), g.return_items(2), g.confirm_return()],
+         [ship_all_1() + [g.create_return(), g.confirm_return()],
+          ship_all_1() + [g.create_return(), g.return_items(2)]],
+         "hard", ("return_needs_items",)),
+    Task("earliest_refund_during_return",
+         "Capture {p1} and ship all 3 units of {li1} (order {o1}). The customer returns 1 unit in good condition "
+         "(restock it at {loc1}). The customer is impatient: issue their refund of 10 as early in the return process as "
+         "the system allows, then finish the return. " + OTHER,
+         lambda i, f, b: returned(f, b, 1, "received") == 1 and refunded(f, b, 1) == 10
+         and stock_delta(i, f, b, 1) == -2 and untouched(i, f, b, 2),
+         ship_all_1() + [g.create_return(), g.return_items(1), g.confirm_return(), g.refund(10), g.start_receive(),
+                         g.receive_items(1), g.confirm_receive()],
+         [ship_all_1() + [g.create_return(), g.refund(10), g.return_items(1), g.confirm_return(), g.start_receive(),
+                          g.receive_items(1), g.confirm_receive()],
+          # real app (verified): refunds ARE allowed while receiving; only the open return request blocks them
+          ship_all_1() + [g.create_return(), g.return_items(1), g.confirm_return(), g.refund(10), g.start_receive(),
+                          g.dismiss_items(1), g.confirm_receive()]],
+         "hard", ("active_change_blocks_order",)),
 )}
