@@ -31,3 +31,6 @@ experiments/reports/
 Thumbs.db
 .idea/
 .vscode/
+
+# Run logs
+experiments/*.log
