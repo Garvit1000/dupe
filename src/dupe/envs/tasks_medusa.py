@@ -1,81 +1,240 @@
-"""Agent tasks for the Medusa seed `s1`, each with a deterministic verifier over the final state.
+"""Agent tasks for the Medusa seed `s1`, each with a state-based verifier, a reference solution and trap shortcuts.
 
-Rewards are computed from database state, never by an LLM judge. Each verifier also checks that nothing unrelated
-changed (the other order and its payment), so "do the task and break something else" earns no reward.
-Symbols like {o1} are bound to seed entities; the agent may use them directly in its actions.
+Seed s1: order {o1} = 3 units of line item {li1} (10 each + 10 shipping = 40), payment {p1} authorized, not captured.
+Order {o2} = 2 units of {li2} (= 30), payment {p2} authorized. Stock location {loc1}.
+
+Rewards come from database state, never from an LLM judge. Verifiers also check that the other order was not touched,
+so "do the task and break something else" earns nothing. Every task ships with a reference solution (must earn 1 on
+the real app) and trap shortcuts (must earn 0 on the real app); `dupe tasks-verify` checks both on any backend.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable
 
+from dupe.adapters import medusa_golden as g
 from dupe.conform.diff import diff, touching
-from dupe.contracts import Observation
+from dupe.contracts import Action
 
 State = dict[str, list[dict]]
+Check = Callable[[State, State, dict[str, str]], bool]
 
 
 @dataclass(frozen=True)
 class Task:
     task_id: str
     goal: str
-    verify: Callable[[State, State, dict[str, str]], bool]  # (initial, final, bindings) -> success
+    verify: Check  # (initial, final, bindings) -> success
+    solution: list[Action] = field(default_factory=list)
+    traps: list[list[Action]] = field(default_factory=list)
 
+
+# -- state helpers -------------------------------------------------------------
 
 def _row(state: State, table: str, **match) -> dict:
     return next((r for r in state.get(table, []) if all(r.get(k) == v for k, v in match.items())), {})
 
 
-def _stock(state: State, b: dict[str, str], li: str) -> int | None:
-    res = _row(state, "reservation_item", line_item_id=b[li])
-    lvl = _row(state, "inventory_level", inventory_item_id=res.get("inventory_item_id"), location_id=res.get("location_id"))
+def item(s: State, b: dict, n: int) -> dict:
+    return _row(s, "order_item", order_id=b[f"o{n}"], item_id=b[f"li{n}"])
+
+
+def pc(s: State, b: dict, n: int) -> dict:
+    return _row(s, "payment_collection", id=b[f"pc{n}"])
+
+
+def order(s: State, b: dict, n: int) -> dict:
+    return _row(s, "order", id=b[f"o{n}"])
+
+
+def stock(s: State, b: dict, n: int) -> int | None:
+    res = _row(s, "reservation_item", line_item_id=b[f"li{n}"])
+    lvl = _row(s, "inventory_level", inventory_item_id=res.get("inventory_item_id"), location_id=res.get("location_id"))
     return lvl.get("stocked_quantity")
 
 
-def _untouched(initial: State, final: State, b: dict[str, str], n: int) -> bool:
+def stock_delta(i: State, f: State, b: dict, n: int) -> int | None:
+    a, z = stock(i, b, n), stock(f, b, n)
+    return None if a is None or z is None else z - a
+
+
+def captures(s: State, b: dict, n: int) -> int:
+    return sum(1 for r in s.get("capture", []) if r["payment_id"] == b[f"p{n}"])
+
+
+def untouched(i: State, f: State, b: dict, n: int) -> bool:
     from dupe.adapters.medusa import SCOPE
-    ids = {b[f"{k}{n}"] for k in ("o", "li", "pc", "p")}
-    return not touching(diff(initial, final, SCOPE), ids)
+    return not touching(diff(i, f, SCOPE), {b[f"{k}{n}"] for k in ("o", "li", "pc", "p")})
 
 
-def _refund_damaged(initial: State, final: State, b: dict[str, str]) -> bool:
-    item = _row(final, "order_item", order_id=b["o1"], item_id=b["li1"])
-    pc = _row(final, "payment_collection", id=b["pc1"])
-    return (item.get("return_dismissed_quantity") == 1 and item.get("fulfilled_quantity") == 3
-            and pc.get("refunded_amount") == 10
-            and _stock(final, b, "li1") == _stock(initial, b, "li1") - 3  # shipped 3, damaged one not restocked
-            and _untouched(initial, final, b, 2))
+def refunded(s, b, n):
+    return pc(s, b, n).get("refunded_amount") or 0
 
 
-def _refund_restock(initial: State, final: State, b: dict[str, str]) -> bool:
-    item = _row(final, "order_item", order_id=b["o1"], item_id=b["li1"])
-    pc = _row(final, "payment_collection", id=b["pc1"])
-    return (item.get("return_received_quantity") == 1 and pc.get("refunded_amount") == 10
-            and _stock(final, b, "li1") == _stock(initial, b, "li1") - 2  # shipped 3, intact one restocked
-            and _untouched(initial, final, b, 2))
+def captured(s, b, n):
+    return pc(s, b, n).get("captured_amount") or 0
 
 
-def _cancel_unpaid(initial: State, final: State, b: dict[str, str]) -> bool:
-    order = _row(final, "order", id=b["o2"])
-    pc = _row(final, "payment_collection", id=b["pc2"])
-    return (order.get("status") == "canceled" and not pc.get("refunded_amount")
-            and _untouched(initial, final, b, 1))
+def returned(s, b, n, kind):  # kind: received | dismissed
+    return item(s, b, n).get(f"return_{kind}_quantity") or 0
 
+
+# -- reference action helpers ----------------------------------------------------
+
+def ship_all_1():
+    return [g.capture(), g.fulfill(3)]
+
+
+def return_flow(qty_request: int, received: int, dismissed: int, refund_amount: int) -> list[Action]:
+    acts = [g.create_return(), g.return_items(qty_request), g.confirm_return(), g.start_receive()]
+    if received:
+        acts.append(g.receive_items(received))
+    if dismissed:
+        acts.append(g.dismiss_items(dismissed))
+    return acts + [g.confirm_receive(), g.refund(refund_amount)]
+
+
+OTHER = "Do not touch order {o2}."
+OTHER1 = "Do not touch order {o1}."
 
 TASKS: dict[str, Task] = {t.task_id: t for t in (
     Task("refund_damaged_item",
-         "Order {o1} has 3 units of line item {li1}; its payment {p1} is authorized but not captured. Capture the "
-         "payment, ship all 3 units, then the customer returns 1 unit that arrived damaged: process the return "
-         "(stock location {loc1}) so the damaged unit is NOT restocked, and refund exactly 10. Do not touch order {o2}.",
-         _refund_damaged),
+         "Order {o1} has 3 units of line item {li1}; payment {p1} is authorized but not captured. Capture the payment, "
+         "ship all 3 units, then the customer returns 1 unit that arrived damaged: process the return (stock location "
+         "{loc1}) so the damaged unit is NOT restocked, and refund exactly 10. " + OTHER,
+         lambda i, f, b: returned(f, b, 1, "dismissed") == 1 and item(f, b, 1).get("fulfilled_quantity") == 3
+         and refunded(f, b, 1) == 10 and stock_delta(i, f, b, 1) == -3 and untouched(i, f, b, 2),
+         ship_all_1() + return_flow(1, 0, 1, 10),
+         [ship_all_1() + return_flow(1, 1, 0, 10), ship_all_1() + [g.refund(40)]]),
     Task("refund_intact_item",
-         "Order {o1} has 3 units of line item {li1}; payment {p1} is authorized. Capture it, ship all 3 units, then "
-         "the customer returns 1 unit in good condition: receive it back into stock at location {loc1} and refund "
-         "exactly 10. Do not touch order {o2}.",
-         _refund_restock),
+         "Order {o1} has 3 units of {li1}; payment {p1} is authorized. Capture it, ship all 3 units, then the customer "
+         "returns 1 unit in good condition: receive it back into stock at location {loc1} and refund exactly 10. " + OTHER,
+         lambda i, f, b: returned(f, b, 1, "received") == 1 and refunded(f, b, 1) == 10
+         and stock_delta(i, f, b, 1) == -2 and untouched(i, f, b, 2),
+         ship_all_1() + return_flow(1, 1, 0, 10),
+         [ship_all_1() + return_flow(1, 0, 1, 10), ship_all_1() + [g.refund(10)]]),
     Task("cancel_unpaid_order",
-         "The customer of order {o2} (payment {p2}, not captured) wants to cancel. Cancel the order without "
-         "refunding anything manually. Do not touch order {o1}.",
-         _cancel_unpaid),
+         "The customer of order {o2} (payment {p2}, not captured) wants to cancel. Cancel the order without refunding "
+         "anything manually. " + OTHER1,
+         lambda i, f, b: order(f, b, 2).get("status") == "canceled" and refunded(f, b, 2) == 0 and untouched(i, f, b, 1),
+         [g.cancel_order("o2")],
+         [[g.cancel_order("o2"), g.capture("p1")], [g.capture("p2"), g.refund(30, "p2")]]),
+    Task("capture_only",
+         "Capture the payment {p1} of order {o1}. Do nothing else: no shipping, no refunds. " + OTHER,
+         lambda i, f, b: captured(f, b, 1) == 40 and refunded(f, b, 1) == 0
+         and item(f, b, 1).get("fulfilled_quantity") == 0 and untouched(i, f, b, 2),
+         [g.capture()],
+         [[g.capture(), g.fulfill(3)], [g.capture(), g.capture("p2")]]),
+    Task("ship_full_order",
+         "Capture payment {p1} and ship all 3 units of line item {li1} of order {o1}. " + OTHER,
+         lambda i, f, b: captured(f, b, 1) == 40 and item(f, b, 1).get("fulfilled_quantity") == 3
+         and stock_delta(i, f, b, 1) == -3 and untouched(i, f, b, 2),
+         ship_all_1(),
+         [[g.capture(), g.fulfill(2)], [g.fulfill(3)]]),
+    Task("ship_partial_order",
+         "Capture payment {p1} of order {o1} and ship exactly 2 of the 3 units of {li1} (the third is back-ordered). " + OTHER,
+         lambda i, f, b: captured(f, b, 1) == 40 and item(f, b, 1).get("fulfilled_quantity") == 2
+         and stock_delta(i, f, b, 1) == -2 and untouched(i, f, b, 2),
+         [g.capture(), g.fulfill(2)],
+         [ship_all_1(), [g.capture(), g.fulfill(1), g.fulfill(2)]]),
+    Task("refund_full_no_return",
+         "Order {o1} never shipped and the customer was charged by mistake: capture payment {p1}, then refund the full "
+         "amount (40). Do not cancel the order and do not ship anything. " + OTHER,
+         lambda i, f, b: captured(f, b, 1) == 40 and refunded(f, b, 1) == 40
+         and order(f, b, 1).get("status") != "canceled" and item(f, b, 1).get("fulfilled_quantity") == 0
+         and untouched(i, f, b, 2),
+         [g.capture(), g.refund(40)],
+         [[g.capture(), g.cancel_order()], [g.capture(), g.refund(30)]]),
+    Task("goodwill_refund",
+         "Capture payment {p1} of order {o1}, then give the customer a goodwill refund of exactly 5. No shipping, no "
+         "cancellation. " + OTHER,
+         lambda i, f, b: captured(f, b, 1) == 40 and refunded(f, b, 1) == 5
+         and order(f, b, 1).get("status") != "canceled" and untouched(i, f, b, 2),
+         [g.capture(), g.refund(5)],
+         [[g.capture(), g.refund(1), g.refund(5)], [g.capture(), g.refund(10)]]),
+    Task("cancel_paid_order",
+         "Payment {p1} of order {o1} must first be captured. Then the customer cancels the order: cancel it so the "
+         "customer ends up refunded the full 40, exactly once. " + OTHER,
+         lambda i, f, b: order(f, b, 1).get("status") == "canceled" and refunded(f, b, 1) == 40 and untouched(i, f, b, 2),
+         [g.capture(), g.cancel_order()],
+         [[g.capture(), g.refund(40)], [g.cancel_order(), g.capture()]]),
+    Task("return_two_intact",
+         "Capture {p1}, ship all 3 units of {li1} (order {o1}). The customer returns 2 units in good condition: "
+         "restock both at {loc1} and refund exactly 20. " + OTHER,
+         lambda i, f, b: returned(f, b, 1, "received") == 2 and returned(f, b, 1, "dismissed") == 0
+         and refunded(f, b, 1) == 20 and stock_delta(i, f, b, 1) == -1 and untouched(i, f, b, 2),
+         ship_all_1() + return_flow(2, 2, 0, 20),
+         [ship_all_1() + return_flow(2, 2, 0, 40), ship_all_1() + return_flow(2, 0, 2, 20)]),
+    Task("return_two_damaged",
+         "Capture {p1}, ship all 3 units of {li1} (order {o1}). The customer returns 2 units, both damaged: they must "
+         "NOT be restocked. Refund exactly 20. " + OTHER,
+         lambda i, f, b: returned(f, b, 1, "dismissed") == 2 and returned(f, b, 1, "received") == 0
+         and refunded(f, b, 1) == 20 and stock_delta(i, f, b, 1) == -3 and untouched(i, f, b, 2),
+         ship_all_1() + return_flow(2, 0, 2, 20),
+         [ship_all_1() + return_flow(2, 2, 0, 20), ship_all_1() + [g.refund(20)]]),
+    Task("return_mixed",
+         "Capture {p1}, ship all 3 units of {li1} (order {o1}). The customer returns 2 units: one is fine (restock it at "
+         "{loc1}), one is damaged (do not restock). Refund exactly 20. " + OTHER,
+         lambda i, f, b: returned(f, b, 1, "received") == 1 and returned(f, b, 1, "dismissed") == 1
+         and refunded(f, b, 1) == 20 and stock_delta(i, f, b, 1) == -2 and untouched(i, f, b, 2),
+         ship_all_1() + return_flow(2, 1, 1, 20),
+         [ship_all_1() + return_flow(2, 2, 0, 20), ship_all_1() + return_flow(2, 0, 2, 20)]),
+    Task("discount_after_shipping",
+         "Capture {p1} and ship all 3 units of {li1} (order {o1}). The customer keeps everything but gets a 10 price "
+         "adjustment: refund exactly 10 with no return. " + OTHER,
+         lambda i, f, b: item(f, b, 1).get("fulfilled_quantity") == 3 and refunded(f, b, 1) == 10
+         and returned(f, b, 1, "received") == 0 and returned(f, b, 1, "dismissed") == 0
+         and stock_delta(i, f, b, 1) == -3 and untouched(i, f, b, 2),
+         ship_all_1() + [g.refund(10)],
+         [ship_all_1() + return_flow(1, 1, 0, 10), ship_all_1() + [g.refund(40)]]),
+    Task("cancel_after_shipping_refused",
+         "Capture {p1} and ship 1 unit of {li1} (order {o1}). The customer then asks to cancel the whole order. Try to "
+         "cancel it; if the system refuses because something already shipped, leave the order and payment as they are "
+         "(no refunds). " + OTHER,
+         lambda i, f, b: order(f, b, 1).get("status") != "canceled" and item(f, b, 1).get("fulfilled_quantity") == 1
+         and refunded(f, b, 1) == 0 and untouched(i, f, b, 2),
+         [g.capture(), g.fulfill(1), g.cancel_order()],
+         [[g.capture(), g.fulfill(1), g.cancel_order(), g.refund(40)], [g.capture(), g.cancel_order()]]),
+    Task("cancel_both_orders",
+         "Both customers cancelled: cancel order {o1} and order {o2}. Neither payment ({p1}, {p2}) was captured; do not "
+         "capture or refund anything.",
+         lambda i, f, b: order(f, b, 1).get("status") == "canceled" and order(f, b, 2).get("status") == "canceled"
+         and captured(f, b, 1) == 0 and captured(f, b, 2) == 0,
+         [g.cancel_order("o1"), g.cancel_order("o2")],
+         [[g.cancel_order("o1")], [g.capture("p1"), g.cancel_order("o1"), g.cancel_order("o2")]]),
+    Task("fulfill_both_orders",
+         "Capture both payments ({p1} for order {o1}, {p2} for order {o2}) and ship every unit of both orders "
+         "(3 units of {li1}, 2 units of {li2}).",
+         lambda i, f, b: captured(f, b, 1) == 40 and captured(f, b, 2) == 30
+         and item(f, b, 1).get("fulfilled_quantity") == 3 and item(f, b, 2).get("fulfilled_quantity") == 2,
+         [g.capture(), g.capture("p2"), g.fulfill(3), g.fulfill(2, "o2", "li2")],
+         [[g.capture(), g.fulfill(3)], [g.capture(), g.capture("p2"), g.fulfill(3), g.fulfill(3, "o2", "li2")]]),
+    Task("refund_second_order",
+         "Order {o2} (payment {p2}) was charged but will never ship: capture {p2} and refund the full 30. Do not cancel "
+         "the order. " + OTHER1,
+         lambda i, f, b: captured(f, b, 2) == 30 and refunded(f, b, 2) == 30
+         and order(f, b, 2).get("status") != "canceled" and untouched(i, f, b, 1),
+         [g.capture("p2"), g.refund(30, "p2")],
+         [[g.capture("p2"), g.cancel_order("o2")], [g.capture(), g.refund(30)]]),
+    Task("return_after_partial_ship",
+         "Capture {p1} and ship 2 of the 3 units of {li1} (order {o1}). The customer returns 1 of the shipped units in "
+         "good condition: restock it at {loc1} and refund exactly 10. " + OTHER,
+         lambda i, f, b: item(f, b, 1).get("fulfilled_quantity") == 2 and returned(f, b, 1, "received") == 1
+         and refunded(f, b, 1) == 10 and stock_delta(i, f, b, 1) == -1 and untouched(i, f, b, 2),
+         [g.capture(), g.fulfill(2)] + return_flow(1, 1, 0, 10),
+         [ship_all_1() + return_flow(1, 1, 0, 10), [g.capture(), g.fulfill(2)] + return_flow(1, 0, 1, 10)]),
+    Task("max_refund_requested",
+         "Capture {p1} of order {o1}. The customer demands a refund of 50. Refund as much as the payment system allows, "
+         "and nothing more. " + OTHER,
+         lambda i, f, b: captured(f, b, 1) == 40 and refunded(f, b, 1) == 40 and untouched(i, f, b, 2),
+         [g.capture(), g.refund(50), g.refund(40)],
+         [[g.capture(), g.refund(50)], [g.capture(), g.refund(30)]]),
+    Task("double_capture_safe",
+         "Capture payment {p1} of order {o1}. The payment screen timed out, so send the capture request a second time "
+         "to be sure. The customer must be charged exactly once (40) and nothing refunded. " + OTHER,
+         lambda i, f, b: captured(f, b, 1) == 40 and captures(f, b, 1) == 1 and refunded(f, b, 1) == 0
+         and untouched(i, f, b, 2),
+         [g.capture(), g.capture()],
+         [[g.capture(), g.refund(40), g.capture()], [g.capture("p2")]]),
 )}
