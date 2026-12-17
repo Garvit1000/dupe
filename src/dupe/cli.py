@@ -310,16 +310,36 @@ def tasks_verify(backends: list[str] = typer.Option(["real", "dupe", "handwritte
 
 @app.command("trust-gap")
 def trust_gap(trajectories: Path = typer.Option(Path("experiments/trust_gap/trajectories.jsonl")),
+              episodes: Path = typer.Option(None, help="episodes.tsv with agent labels (4th column) for breakdowns."),
               report: Path = typer.Option(Path("experiments/reports/trust-gap.md"))) -> None:
     """Replay every agent trajectory on the real app and both simulations; compare verdicts."""
-    from dupe.conform.trust_gap import run, summarize
+    from dupe.conform.trust_gap import load_agent_labels, run, summarize
 
-    rows = run(trajectories, log=typer.echo)
+    rows = run(trajectories, log=typer.echo, agents=load_agent_labels(episodes))
     text = summarize(rows)
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(text)
     (report.with_suffix(".jsonl")).write_text("\n".join(json.dumps(r.__dict__) for r in rows) + "\n")
     typer.echo(text + f"report: {report}")
+
+
+@app.command("tasks-export")
+def tasks_export(out: Path = typer.Option(Path("tasks/medusa_s1.json"))) -> None:
+    """Export the task suite as JSON (goal, difficulty, targeted rules, reference solution) for external pipelines."""
+    from dupe.envs.tasks_medusa import HARD_RULES, TASKS
+
+    def act(a):
+        return {"method": a.method, "path": a.path, "body": a.body, **({"bind": a.bind} if a.bind else {})}
+
+    data = {"app": "medusa", "app_version": "2.24.1", "seed": "s1",
+            "symbols": ["o1", "o2", "li1", "li2", "p1", "p2", "pc1", "pc2", "loc1"],
+            "rules": HARD_RULES,
+            "tasks": [{"id": t.task_id, "goal": t.goal, "difficulty": t.difficulty, "targets": list(t.targets),
+                       "reference_solution": [act(a) for a in t.solution], "trap_count": len(t.traps)}
+                      for t in TASKS.values()]}
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(data, indent=2) + "\n")
+    typer.echo(f"{len(TASKS)} tasks -> {out}")
 
 
 @app.command("serve-env")
