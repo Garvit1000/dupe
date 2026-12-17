@@ -53,6 +53,7 @@ class DupeEnv(gym.Env):
         self.action_space = spaces.Text(max_length=MAX_TEXT, min_length=1, charset=charset)
         self._initial: dict = {}
         self._steps = 0
+        self.crashes = 0  # simulation exceptions in the current episode (each returned to the agent as a 500)
 
     def _obs(self, last: dict[str, Any] | None) -> str:
         return json.dumps({"task": self.task.goal, "step": self._steps, "max_steps": self.max_steps,
@@ -63,6 +64,7 @@ class DupeEnv(gym.Env):
         self.driver.reset(self.seed_id)
         self._initial = self.driver.observe().entities
         self._steps = 0
+        self.crashes = 0
         return self._obs(None), {"task_id": self.task.task_id, "backend": self.backend}
 
     def step(self, action: str):
@@ -78,8 +80,14 @@ class DupeEnv(gym.Env):
         bind = a.get("bind") or {}  # optional: name a created entity, e.g. {"r1": "return.id"}, then use "{r1}"
         if not (isinstance(bind, dict) and all(isinstance(k, str) and isinstance(v, str) for k, v in bind.items())):
             return self._finish_or_continue({"error": "'bind' must map symbol names to response paths"})
-        resp = self.driver.call(Action(method=a["method"], path=a["path"], body=a.get("body"),
-                                       params=a.get("params") or {}, bind=bind, label="agent"))
+        try:
+            resp = self.driver.call(Action(method=a["method"], path=a["path"], body=a.get("body"),
+                                           params=a.get("params") or {}, bind=bind, label="agent"))
+        except Exception as e:  # a simulation bug must not kill the episode; it is recorded as a server error
+            if self.backend == "real":
+                raise
+            self.crashes += 1
+            return self._finish_or_continue({"status": 500, "error_type": "dupe_replica_crash", "body": {"message": repr(e)}})
         if hasattr(self.driver, "settle"):
             self.driver.settle(1.0 if self.backend == "real" else 0.0)
         return self._finish_or_continue({"status": resp.status, "error_type": resp.error_type, "body": resp.body})
@@ -92,4 +100,4 @@ class DupeEnv(gym.Env):
     def _end(self, truncated: bool, last: dict | None = None):
         final = self.driver.observe().entities
         success = bool(self.task.verify(self._initial, final, self.driver.bindings))
-        return self._obs(last), float(success), not truncated, truncated, {"success": success}
+        return self._obs(last), float(success), not truncated, truncated, {"success": success, "crashes": self.crashes}

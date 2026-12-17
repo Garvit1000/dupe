@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from dupe.envs.gym_env import DupeEnv
@@ -45,6 +45,11 @@ def _created_return_ids(task: str, backend: str, actions: list[dict]) -> list[st
 
 def replay(task: str, actions: list[dict], source: str, target: str) -> float:
     """Reward the target backend gives to the exact action sequence the agent produced on `source`."""
+    return replay_detail(task, actions, source, target)[0]
+
+
+def replay_detail(task: str, actions: list[dict], source: str, target: str) -> tuple[float, int]:
+    """(reward, number of simulation crashes) for the action sequence replayed on `target`."""
     src_ids = _created_return_ids(task, source, actions)
     env = _env(task, target)
     env.reset()
@@ -64,7 +69,8 @@ def replay(task: str, actions: list[dict], source: str, target: str) -> float:
             if src and tgt:
                 mapping[src] = tgt
             created += 1
-    return env.step('{"done": true}')[1]
+    _, reward, _, _, info = env.step('{"done": true}')
+    return reward, info.get("crashes", 0)
 
 
 @dataclass
@@ -75,6 +81,7 @@ class Row:
     logged_reward: float
     rewards: dict[str, float]
     agent: str = "unknown"  # model or agent family that produced the trajectory
+    crashes: dict = field(default_factory=dict)  # backend -> simulation exceptions during the replay
 
 
 def load_agent_labels(episodes_tsv: Path | None) -> dict[str, str]:

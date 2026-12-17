@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 from typing import Callable
 
-from dupe.conform.trust_gap import BACKENDS, Row, _breakdown, _kappa, _wilson, replay
+from dupe.conform.trust_gap import BACKENDS, Row, _breakdown, _kappa, _wilson, replay_detail
 from dupe.envs.tasks_medusa import TASKS
 
 Act = dict
@@ -153,12 +153,15 @@ def evaluate(results: Path, per_task: int, seed: int, tasks: list[str] | None = 
             if key in done:
                 continue
             seq = acts + [{"done": True}]
-            rewards = {be: replay(tid, seq, "dupe", be) for be in BACKENDS}
-            row = Row(key, tid, "generated", -1.0, rewards, kind.split("<")[0])
+            detail = {be: replay_detail(tid, seq, "dupe", be) for be in BACKENDS}
+            rewards = {be: r for be, (r, _) in detail.items()}
+            crashes = {be: c for be, (_, c) in detail.items() if c}
+            row = Row(key, tid, "generated", -1.0, rewards, kind.split("<")[0], crashes)
             rows.append(row)
             with results.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(row.__dict__) + "\n")
-            log(f"{key:40s} {kind:28s} real {rewards['real']:.0f} dupe {rewards['dupe']:.0f} hand-written {rewards['handwritten']:.0f}")
+            log(f"{key:40s} {kind:28s} real {rewards['real']:.0f} dupe {rewards['dupe']:.0f} "
+                f"hand-written {rewards['handwritten']:.0f}" + (f"  crashes {crashes}" if crashes else ""))
     return rows
 
 
@@ -179,6 +182,9 @@ def summarize(rows: list[Row], per_task: int, seed: int) -> str:
         k = _kappa(pairs)
         lines.append(f"| {sim} | {agree}/{n} ({agree / max(n, 1):.1%}, 95% CI {lo:.1%}-{hi:.1%}) | {fp} | {ff} | "
                      f"{'n/a' if k is None else f'{k:.2f}'} |")
+    for sim in ("handwritten", "dupe"):
+        crashed = sum(1 for r in rows if (r.crashes or {}).get(sim))
+        lines.append(f"\n{sim}: crashed (threw an exception) in {crashed} of {n} trajectories")
     lines += _breakdown(rows, "trajectory kind", lambda r: r.agent)
     lines += _breakdown(rows, "task difficulty", lambda r: TASKS[r.task].difficulty)
     lines += ["", "## Tasks where a simulation disagrees with the real app", "",

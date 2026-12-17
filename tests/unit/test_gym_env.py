@@ -90,3 +90,14 @@ def test_concrete_ids_from_responses_also_work():
     for a in DAMAGED[3:]:
         env.step(json.dumps({"method": a.method, "path": a.path.replace("{r1}", rid), "body": a.body}))
     assert env.step('{"done": true}')[1] == 1.0
+
+
+def test_simulation_crash_becomes_a_500_not_an_exception():
+    # returning order 2's item on order 1's return crashed the repaired replica (found by the mutation benchmark)
+    env = DupeEnv("refund_damaged_item")
+    env.reset()
+    for a in DAMAGED[:3]:
+        env.step(act(a))
+    obs = json.loads(env.step(act(g.return_items(1, "r1", "li2")))[0])
+    assert obs["last_response"]["status"] == 500 and obs["last_response"]["error_type"] == "dupe_replica_crash"
+    assert env.step('{"done": true}')[4]["crashes"] == 1
