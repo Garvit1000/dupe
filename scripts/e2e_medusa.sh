@@ -62,11 +62,15 @@ out=$($DUPE golden check 2>&1)
 [ $? -eq 0 ] && pass "7/7 golden sequences match their fixtures" || fail "$out"
 
 step "6. replica fidelity (informational)"
-$DUPE conform --traces experiments/traces/random_seed1.jsonl --no-golden-fixtures \
-  --report experiments/reports/e2e-holdout-handwritten.md 2>&1 | grep -E "Sequences:|Steps executed" | sed "s/^/  hand-written: /"
-$DUPE conform --traces experiments/traces/random_seed1.jsonl --no-golden-fixtures \
-  --replica src/dupe/replica/medusa_replica_repaired.py \
-  --report experiments/reports/e2e-holdout-repaired.md 2>&1 | grep -E "Sequences:|Steps executed" | sed "s/^/  repaired:     /"
+if [ -f experiments/traces/random_seed1.jsonl ]; then
+  $DUPE conform --traces experiments/traces/random_seed1.jsonl --no-golden-fixtures \
+    --report experiments/reports/e2e-holdout-handwritten.md 2>&1 | grep -E "Sequences:|Steps executed" | sed "s/^/  hand-written: /"
+  $DUPE conform --traces experiments/traces/random_seed1.jsonl --no-golden-fixtures \
+    --replica src/dupe/replica/medusa_replica_repaired.py \
+    --report experiments/reports/e2e-holdout-repaired.md 2>&1 | grep -E "Sequences:|Steps executed" | sed "s/^/  repaired:     /"
+else
+  echo "  (holdout recordings not present; record them with: dupe explore-random --n 20 --seed 1)"
+fi
 $DUPE conform --replica src/dupe/replica/medusa_replica_repaired.py --report experiments/reports/e2e-golden-repaired.md 2>&1 \
   | grep -q "fully agreeing: 7 (100%)" && pass "repaired replica matches all golden sequences" || fail "repaired replica vs goldens"
 
