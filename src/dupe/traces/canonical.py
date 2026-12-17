@@ -1,0 +1,95 @@
+"""Canonicalization: make real-app and replica observations comparable.
+
+Generated IDs and timestamps differ between runs and systems even when behaviour
+is identical. We replace each generated ID with a placeholder numbered by order of
+first appearance ("<id:1>", "<id:2>", ...), so identity relationships are preserved:
+the same ID always maps to the same placeholder within one canonicalization.
+Timestamps are replaced by "<ts>"; their ordering is checked separately by invariants.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+from typing import Any
+
+# Medusa-style IDs: lowercase prefix + "_" + 26-char ULID, e.g. "order_01J9Z...".
+DEFAULT_ID_PATTERN = re.compile(r"^[a-z]+(?:[a-z_]*[a-z])?_[0-9A-HJKMNP-TV-Z]{26}$")
+# The same IDs embedded in longer text, e.g. error messages ("... for item ordli_01J...").
+EMBEDDED_ID_PATTERN = re.compile(r"\b[a-z]+(?:[a-z_]*[a-z])?_[0-9A-HJKMNP-TV-Z]{26}\b")
+ISO_TS_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?$")
+
+
+class Canonicalizer:
+    def __init__(self, id_pattern: re.Pattern[str] = DEFAULT_ID_PATTERN, premap: dict[str, str] | None = None) -> None:
+        self.id_pattern = id_pattern
+        self.mapping: dict[str, str] = dict(premap or {})
+        self._fresh = 0  # IDs not in premap (created during a trace) get <id:N> by first appearance
+
+    def _id(self, value: str) -> str:
+        if value not in self.mapping:
+            self._fresh += 1
+            self.mapping[value] = f"<id:{self._fresh}>"
+        return self.mapping[value]
+
+    def canon(self, value: Any) -> Any:
+        if isinstance(value, dict):
+            # Sort keys so dict ordering never causes a false mismatch.
+            return {k: self.canon(value[k]) for k in sorted(value)}
+        if isinstance(value, list):
+            return [self.canon(v) for v in value]
+        if isinstance(value, str):
+            if self.id_pattern.match(value):
+                return self._id(value)
+            if ISO_TS_PATTERN.match(value):
+                return "<ts>"
+            return EMBEDDED_ID_PATTERN.sub(lambda m: self._id(m.group(0)), value)
+        return value
+
+
+def canonicalize(value: Any) -> Any:
+    """Canonicalize one value with a fresh ID mapping."""
+    return Canonicalizer().canon(value)
+
+
+def _plain(value: Any) -> Any:
+    if isinstance(value, str) and ISO_TS_PATTERN.match(value):
+        return "<ts>"
+    return value
+
+
+def role_labels(entities: dict[str, list[dict[str, Any]]], id_pattern: re.Pattern[str] = DEFAULT_ID_PATTERN,
+                rounds: int = 6) -> dict[str, str]:
+    """Name every ID in a seed state by its structural role, not by its value or sort position.
+
+    Two fresh boots of the same app create the same entities with different IDs, in a different order. Numbering IDs
+    by sorted position (the old scheme) then breaks fixtures across boots. Here each ID is labelled by the rows that
+    mention it: table, column and the row's other values, where other IDs are replaced by their current labels.
+    Labels are refined over several rounds (colour refinement, as in the Weisfeiler-Lehman graph test), so "the stock
+    record linked to the line item of the order bought by buyer1@example.com" gets the same name on every boot.
+    IDs with identical roles (e.g. untouched stock rows of interchangeable products) stay tied; ties are broken by sort
+    order, which is harmless because such IDs are interchangeable.
+    """
+    rows = [(table, row) for table, rs in entities.items() for row in rs]
+    ids = sorted({v for _, row in rows for v in row.values() if isinstance(v, str) and id_pattern.match(v)})
+    label = {i: "" for i in ids}
+    for _ in range(rounds):
+        mentions: dict[str, list] = {i: [] for i in ids}
+        for table, row in rows:
+            for col, v in row.items():
+                if v in label:
+                    others = tuple(sorted((c, label.get(w, _plain(w)) if isinstance(w, str) else w)
+                                          for c, w in row.items() if c != col))
+                    mentions[v].append((table, col, others))
+        new = {i: hashlib.sha1(repr(sorted(mentions[i], key=repr)).encode()).hexdigest()[:10] for i in ids}
+        stable = len(set(new.values())) == len(set(label.values()))  # no group was split further
+        label = new
+        if stable:
+            break
+    out: dict[str, str] = {}
+    seen: dict[str, int] = {}
+    for i in sorted(ids, key=lambda x: (label[x], x)):
+        n = seen.get(label[i], 0)
+        seen[label[i]] = n + 1
+        out[i] = f"<r:{label[i][:8]}{'' if n == 0 else '.' + str(n)}>"
+    return out
