@@ -145,7 +145,7 @@ def evaluate(results: Path, per_task: int, seed: int, tasks: list[str] | None = 
         for line in results.read_text().splitlines():
             r = json.loads(line)
             done[r["episode"]] = r
-    rows: list[Row] = [Row(**r) for r in done.values()]
+    rows: list[Row] = [Row(**{k: v for k, v in r.items() if k != "actions"}) for r in done.values()]
     results.parent.mkdir(parents=True, exist_ok=True)
     for tid in tasks or list(TASKS):
         for k, (kind, acts) in enumerate(generate(tid, per_task, seed)):
@@ -158,8 +158,8 @@ def evaluate(results: Path, per_task: int, seed: int, tasks: list[str] | None = 
             crashes = {be: c for be, (_, c) in detail.items() if c}
             row = Row(key, tid, "generated", -1.0, rewards, kind.split("<")[0], crashes)
             rows.append(row)
-            with results.open("a", encoding="utf-8") as f:
-                f.write(json.dumps(row.__dict__) + "\n")
+            with results.open("a", encoding="utf-8") as f:  # actions stored so any simulator can be rescored later
+                f.write(json.dumps({**row.__dict__, "actions": acts}) + "\n")
             log(f"{key:40s} {kind:28s} real {rewards['real']:.0f} dupe {rewards['dupe']:.0f} "
                 f"hand-written {rewards['handwritten']:.0f}" + (f"  crashes {crashes}" if crashes else ""))
     return rows
