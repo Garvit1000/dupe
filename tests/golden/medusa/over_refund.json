@@ -1,0 +1,180 @@
+{
+  "app": "medusa",
+  "app_version": "2.24.1",
+  "seed_id": "s1",
+  "sequence_id": "over_refund",
+  "steps": [
+    {
+      "label": "capture_payment",
+      "action": {
+        "method": "POST",
+        "path": "/admin/payments/{p1}/capture",
+        "body": {}
+      },
+      "status": 200,
+      "error_type": null,
+      "error_message": null,
+      "changes": [
+        {
+          "table": "capture",
+          "kind": "added",
+          "key": [
+            "<id:1>"
+          ],
+          "fields": {
+            "id": [
+              null,
+              "<id:1>"
+            ],
+            "payment_id": [
+              null,
+              "<r:e27abaed>"
+            ],
+            "amount": [
+              null,
+              40
+            ]
+          }
+        },
+        {
+          "table": "payment",
+          "kind": "changed",
+          "key": [
+            "<r:e27abaed>"
+          ],
+          "fields": {
+            "captured_at": [
+              null,
+              "<ts>"
+            ]
+          }
+        },
+        {
+          "table": "payment_collection",
+          "kind": "changed",
+          "key": [
+            "<r:b33e92ac>"
+          ],
+          "fields": {
+            "captured_amount": [
+              0,
+              40
+            ],
+            "status": [
+              "authorized",
+              "completed"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "refund_payment",
+      "action": {
+        "method": "POST",
+        "path": "/admin/payments/{p1}/refund",
+        "body": {
+          "amount": 999
+        }
+      },
+      "status": 400,
+      "error_type": "invalid_data",
+      "error_message": "You are not allowed to refund more than the captured amount",
+      "changes": []
+    },
+    {
+      "label": "refund_payment",
+      "action": {
+        "method": "POST",
+        "path": "/admin/payments/{p1}/refund",
+        "body": {
+          "amount": 40
+        }
+      },
+      "status": 200,
+      "error_type": null,
+      "error_message": null,
+      "changes": [
+        {
+          "table": "order",
+          "kind": "changed",
+          "key": [
+            "<r:cd974b2f>"
+          ],
+          "fields": {
+            "version": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "table": "order_item",
+          "kind": "changed",
+          "key": [
+            "<r:cd974b2f>",
+            "<r:41d7870e>"
+          ],
+          "fields": {
+            "unit_price": [
+              null,
+              10
+            ]
+          }
+        },
+        {
+          "table": "payment_collection",
+          "kind": "changed",
+          "key": [
+            "<r:b33e92ac>"
+          ],
+          "fields": {
+            "refunded_amount": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "table": "refund",
+          "kind": "added",
+          "key": [
+            "<id:2>"
+          ],
+          "fields": {
+            "id": [
+              null,
+              "<id:2>"
+            ],
+            "payment_id": [
+              null,
+              "<r:e27abaed>"
+            ],
+            "amount": [
+              null,
+              40
+            ],
+            "status": [
+              null,
+              "succeeded"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "refund_payment",
+      "action": {
+        "method": "POST",
+        "path": "/admin/payments/{p1}/refund",
+        "body": {
+          "amount": 1
+        }
+      },
+      "status": 400,
+      "error_type": "invalid_data",
+      "error_message": "You are not allowed to refund more than the captured amount",
+      "changes": []
+    }
+  ]
+}

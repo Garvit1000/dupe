@@ -1,0 +1,108 @@
+{
+  "app": "medusa",
+  "app_version": "2.24.1",
+  "seed_id": "s1",
+  "sequence_id": "cancel_before_capture",
+  "steps": [
+    {
+      "label": "cancel_order",
+      "action": {
+        "method": "POST",
+        "path": "/admin/orders/{o1}/cancel",
+        "body": {}
+      },
+      "status": 200,
+      "error_type": null,
+      "error_message": null,
+      "changes": [
+        {
+          "table": "inventory_level",
+          "kind": "changed",
+          "key": [
+            "<r:8d3c50f7>",
+            "<r:48dd37d8>"
+          ],
+          "fields": {
+            "reserved_quantity": [
+              3,
+              0
+            ]
+          }
+        },
+        {
+          "table": "order",
+          "kind": "changed",
+          "key": [
+            "<r:cd974b2f>"
+          ],
+          "fields": {
+            "canceled_at": [
+              null,
+              "<ts>"
+            ],
+            "status": [
+              "pending",
+              "canceled"
+            ],
+            "version": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "table": "order_item",
+          "kind": "changed",
+          "key": [
+            "<r:cd974b2f>",
+            "<r:41d7870e>"
+          ],
+          "fields": {
+            "unit_price": [
+              null,
+              10
+            ]
+          }
+        },
+        {
+          "table": "payment",
+          "kind": "changed",
+          "key": [
+            "<r:e27abaed>"
+          ],
+          "fields": {
+            "canceled_at": [
+              null,
+              "<ts>"
+            ]
+          }
+        },
+        {
+          "table": "payment_collection",
+          "kind": "changed",
+          "key": [
+            "<r:b33e92ac>"
+          ],
+          "fields": {
+            "status": [
+              "authorized",
+              "canceled"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "capture_payment",
+      "action": {
+        "method": "POST",
+        "path": "/admin/payments/{p1}/capture",
+        "body": {}
+      },
+      "status": 400,
+      "error_type": "invalid_data",
+      "error_message": "The payment: <r:e27abaed> has been canceled.",
+      "changes": []
+    }
+  ]
+}

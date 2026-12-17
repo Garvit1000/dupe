@@ -1,0 +1,22 @@
+{
+  "app": "medusa",
+  "app_version": "2.24.1",
+  "seed_id": "s1",
+  "sequence_id": "refund_before_capture",
+  "steps": [
+    {
+      "label": "refund_payment",
+      "action": {
+        "method": "POST",
+        "path": "/admin/payments/{p1}/refund",
+        "body": {
+          "amount": 10
+        }
+      },
+      "status": 400,
+      "error_type": "invalid_data",
+      "error_message": "You are not allowed to refund more than the captured amount",
+      "changes": []
+    }
+  ]
+}

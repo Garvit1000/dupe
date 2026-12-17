@@ -1,0 +1,266 @@
+{
+  "app": "medusa",
+  "app_version": "2.24.1",
+  "seed_id": "s1",
+  "sequence_id": "return_more_than_fulfilled",
+  "steps": [
+    {
+      "label": "capture_payment",
+      "action": {
+        "method": "POST",
+        "path": "/admin/payments/{p1}/capture",
+        "body": {}
+      },
+      "status": 200,
+      "error_type": null,
+      "error_message": null,
+      "changes": [
+        {
+          "table": "capture",
+          "kind": "added",
+          "key": [
+            "<id:1>"
+          ],
+          "fields": {
+            "id": [
+              null,
+              "<id:1>"
+            ],
+            "payment_id": [
+              null,
+              "<r:e27abaed>"
+            ],
+            "amount": [
+              null,
+              40
+            ]
+          }
+        },
+        {
+          "table": "payment",
+          "kind": "changed",
+          "key": [
+            "<r:e27abaed>"
+          ],
+          "fields": {
+            "captured_at": [
+              null,
+              "<ts>"
+            ]
+          }
+        },
+        {
+          "table": "payment_collection",
+          "kind": "changed",
+          "key": [
+            "<r:b33e92ac>"
+          ],
+          "fields": {
+            "captured_amount": [
+              0,
+              40
+            ],
+            "status": [
+              "authorized",
+              "completed"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "create_fulfillment",
+      "action": {
+        "method": "POST",
+        "path": "/admin/orders/{o1}/fulfillments",
+        "body": {
+          "items": [
+            {
+              "id": "{li1}",
+              "quantity": 2
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "error_type": null,
+      "error_message": null,
+      "changes": [
+        {
+          "table": "fulfillment",
+          "kind": "added",
+          "key": [
+            "<id:2>"
+          ],
+          "fields": {
+            "id": [
+              null,
+              "<id:2>"
+            ],
+            "location_id": [
+              null,
+              "<r:48dd37d8>"
+            ],
+            "shipped_at": [
+              null,
+              null
+            ],
+            "delivered_at": [
+              null,
+              null
+            ],
+            "canceled_at": [
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "table": "inventory_level",
+          "kind": "changed",
+          "key": [
+            "<r:8d3c50f7>",
+            "<r:48dd37d8>"
+          ],
+          "fields": {
+            "reserved_quantity": [
+              3,
+              1
+            ],
+            "stocked_quantity": [
+              1000000,
+              999998
+            ]
+          }
+        },
+        {
+          "table": "order",
+          "kind": "changed",
+          "key": [
+            "<r:cd974b2f>"
+          ],
+          "fields": {
+            "version": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "table": "order_item",
+          "kind": "changed",
+          "key": [
+            "<r:cd974b2f>",
+            "<r:41d7870e>"
+          ],
+          "fields": {
+            "fulfilled_quantity": [
+              0,
+              2
+            ],
+            "unit_price": [
+              null,
+              10
+            ]
+          }
+        },
+        {
+          "table": "reservation_item",
+          "kind": "changed",
+          "key": [
+            "<r:2573c7e8>"
+          ],
+          "fields": {
+            "quantity": [
+              3,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "create_return",
+      "action": {
+        "method": "POST",
+        "path": "/admin/returns",
+        "body": {
+          "order_id": "{o1}",
+          "location_id": "{loc1}"
+        }
+      },
+      "status": 200,
+      "error_type": null,
+      "error_message": null,
+      "changes": [
+        {
+          "table": "return",
+          "kind": "added",
+          "key": [
+            "<id:3>"
+          ],
+          "fields": {
+            "id": [
+              null,
+              "<id:3>"
+            ],
+            "order_id": [
+              null,
+              "<r:cd974b2f>"
+            ],
+            "status": [
+              null,
+              "open"
+            ],
+            "refund_amount": [
+              null,
+              null
+            ],
+            "location_id": [
+              null,
+              "<r:48dd37d8>"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "return_request_items",
+      "action": {
+        "method": "POST",
+        "path": "/admin/returns/{r1}/request-items",
+        "body": {
+          "items": [
+            {
+              "id": "{li1}",
+              "quantity": 5
+            }
+          ]
+        }
+      },
+      "status": 400,
+      "error_type": "invalid_data",
+      "error_message": "Cannot request to return more items than what was fulfilled for item <r:41d7870e>.",
+      "changes": []
+    },
+    {
+      "label": "return_request_items",
+      "action": {
+        "method": "POST",
+        "path": "/admin/returns/{r1}/request-items",
+        "body": {
+          "items": [
+            {
+              "id": "{li1}",
+              "quantity": 2
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "error_type": null,
+      "error_message": null,
+      "changes": []
+    }
+  ]
+}
