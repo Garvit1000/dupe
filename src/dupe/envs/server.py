@@ -24,7 +24,8 @@ from dupe.envs.gym_env import DupeEnv
 from dupe.envs.tasks_medusa import TASKS
 
 REPLICAS = {
-    "dupe": Path(__file__).resolve().parent.parent / "replica" / "medusa_replica_repaired.py",
+    "dupe": Path(__file__).resolve().parent.parent / "replica" / "medusa_replica_v4.py",
+    "dupe-v2": Path(__file__).resolve().parent.parent / "replica" / "medusa_replica_repaired.py",
     "handwritten": Path(__file__).resolve().parent.parent / "replica" / "medusa_replica.py",
 }
 

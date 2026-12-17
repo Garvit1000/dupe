@@ -62,7 +62,7 @@ class DupeEnv(gym.Env):
             self.driver = MedusaDriver()
         elif backend == "replica":
             from dupe.conform.evaluate import load_replica_class
-            default = Path(__file__).resolve().parent.parent / "replica" / "medusa_replica_repaired.py"
+            default = Path(__file__).resolve().parent.parent / "replica" / "medusa_replica_v4.py"
             self.driver = load_replica_class(replica or default)()
         else:
             raise ValueError("backend must be 'replica' or 'real'")
