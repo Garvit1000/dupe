@@ -338,6 +338,23 @@ def mutate_bench(per_task: int = 12, seed: int = 0,
     typer.echo(text + f"report: {report}")
 
 
+@app.command()
+def rescore(replica: list[Path] = typer.Option([], help="Simulator file(s) to score; name = file stem."),
+            results: Path = typer.Option(Path("experiments/mutate_bench/results.jsonl")),
+            per_task: int = 12, seed: int = 0,
+            report: Path = typer.Option(Path("experiments/reports/rescore.md"))) -> None:
+    """Score simulators against stored real-app verdicts in seconds; paired McNemar test vs the baselines."""
+    from dupe.conform import rescore as rs
+
+    rows = rs.load(results, per_task, seed)
+    t0 = time.perf_counter()
+    scores = rs.rescore(rows, {p.stem: p for p in replica}, log=typer.echo)
+    text = rs.report(rows, scores)
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(text)
+    typer.echo(text + f"({time.perf_counter() - t0:.1f}s, no real-app calls) report: {report}")
+
+
 @app.command("tasks-export")
 def tasks_export(out: Path = typer.Option(Path("tasks/medusa_s1.json"))) -> None:
     """Export the task suite as JSON (goal, difficulty, targeted rules, reference solution) for external pipelines."""
