@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets
+.env
+*.env
+.env.*
+
+# Reference apps (cloned separately)
+apps/*/store/
+
+# Experiment outputs
+experiments/logs/
+experiments/checkpoints/
+experiments/traces/
+experiments/repair/
+experiments/reports/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
