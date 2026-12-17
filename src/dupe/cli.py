@@ -168,17 +168,17 @@ def _real_driver():
     return MedusaDriver()
 
 
-def _pair_signature(actions, seed_id: str = "s1"):
+def _pair_signature(actions, seed_id: str = "s1", replica: Path | None = None):
     """Run actions on the real app and on the replica; return (divergence, real_fx, replica_fx)."""
-    from dupe.adapters.medusa import SCOPE, MedusaDriver
+    from dupe.adapters.medusa import SCOPE
     from dupe.conform.compare import first_divergence
-    from dupe.replica.medusa_replica import MedusaReplica
+    from dupe.conform.evaluate import load_replica_class
     from dupe.traces.fixture import fixture_from_trace
     from dupe.traces.record import run_sequence
 
     kw = dict(app="medusa", app_version="2.24.1", seed_id=seed_id, sequence_id="pair", actions=actions)
     real = fixture_from_trace(run_sequence(_real_driver(), system="real", settle_s=1.0, **kw), SCOPE)
-    rep = fixture_from_trace(run_sequence(MedusaReplica(), system="replica", **kw), SCOPE)
+    rep = fixture_from_trace(run_sequence(load_replica_class(replica)(), system="replica", **kw), SCOPE)
     return first_divergence(real, rep), real, rep
 
 
@@ -332,14 +332,16 @@ def serve_env(port: int = 8765,
 
 
 @app.command("shrink")
-def shrink_cmd(trace_file: Path, sequence_id: str) -> None:
+def shrink_cmd(trace_file: Path, sequence_id: str,
+               replica: Path = typer.Option(None, help="Replica to compare against (default: hand-written).")) -> None:
     """Minimize one diverging recorded sequence (re-runs real app + replica for each attempt)."""
     from dupe.conform.shrink import shrink
     from dupe.traces.record import read_jsonl
 
     t = next(t for t in read_jsonl(trace_file) if t.sequence_id == sequence_id)
     actions = [s.action for s in t.steps]
-    div, _, _ = _pair_signature(actions)
+    _pair = functools.partial(_pair_signature, replica=replica)
+    div, _, _ = _pair(actions)
     if div is None:
         typer.echo("no divergence when re-run (flaky or already fixed)")
         raise typer.Exit(1)
@@ -347,11 +349,11 @@ def shrink_cmd(trace_file: Path, sequence_id: str) -> None:
 
     def oracle(acts):
         runs[0] += 1
-        d, _, _ = _pair_signature(acts)
+        d, _, _ = _pair(acts)
         return d.signature if d else None
 
     minimal = shrink(actions, oracle, div.signature, div.step)
-    confirm, _, _ = _pair_signature(minimal)
+    confirm, _, _ = _pair(minimal)
     typer.echo(f"signature: {div.signature}\nshrunk {len(actions)} -> {len(minimal)} actions in {runs[0]} pair runs; "
                f"replay confirms: {confirm is not None and confirm.signature == div.signature}")
     for a in minimal:
