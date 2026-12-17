@@ -308,6 +308,20 @@ def tasks_verify(backends: list[str] = typer.Option(["real", "dupe", "handwritte
         raise typer.Exit(1)
 
 
+@app.command("trust-gap")
+def trust_gap(trajectories: Path = typer.Option(Path("experiments/trust_gap/trajectories.jsonl")),
+              report: Path = typer.Option(Path("experiments/reports/trust-gap.md"))) -> None:
+    """Replay every agent trajectory on the real app and both simulations; compare verdicts."""
+    from dupe.conform.trust_gap import run, summarize
+
+    rows = run(trajectories, log=typer.echo)
+    text = summarize(rows)
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(text)
+    (report.with_suffix(".jsonl")).write_text("\n".join(json.dumps(r.__dict__) for r in rows) + "\n")
+    typer.echo(text + f"report: {report}")
+
+
 @app.command("serve-env")
 def serve_env(port: int = 8765,
               trajectories: Path = typer.Option(Path("experiments/trust_gap"), help="Where finished episodes are logged.")) -> None:
