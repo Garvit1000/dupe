@@ -273,6 +273,15 @@ def explore_compare(budget: int = 160, length: int = 8, seeds: int = 2,
     typer.echo(text + f"report: {report}")
 
 
+@app.command("serve-env")
+def serve_env(port: int = 8765,
+              trajectories: Path = typer.Option(Path("experiments/trust_gap"), help="Where finished episodes are logged.")) -> None:
+    """HTTP server for task episodes on the dupe, the hand-written replica or the real app."""
+    from dupe.envs.server import serve
+
+    serve(port=port, trajectory_dir=trajectories)
+
+
 @app.command("shrink")
 def shrink_cmd(trace_file: Path, sequence_id: str) -> None:
     """Minimize one diverging recorded sequence (re-runs real app + replica for each attempt)."""
