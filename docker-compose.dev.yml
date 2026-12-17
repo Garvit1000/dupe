@@ -1,0 +1,26 @@
+# Development container for Dupe's Python code.
+# Windows Smart App Control on the dev machine blocks local Python binaries,
+# so all Python runs here. Usage:
+#   docker compose -f docker-compose.dev.yml run --rm dev uv run pytest
+services:
+  dev:
+    image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+    working_dir: /work
+    volumes:
+      - .:/work
+      - venv:/opt/venv
+      - uv-cache:/root/.cache/uv
+    environment:
+      UV_PROJECT_ENVIRONMENT: /opt/venv   # keep the Linux venv out of the Windows folder
+      UV_LINK_MODE: copy
+      # For `dupe repair` only. Put ANTHROPIC_API_KEY=... in ./.env (git-ignored); compose reads it automatically.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      DUPE_GEMINI_MODEL: ${DUPE_GEMINI_MODEL:-gemini-4-carbon}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # lets the driver reach Medusa on the host ports
+    command: ["sh", "-c", "uv sync --extra dev && exec sh"]
+
+volumes:
+  venv:
+  uv-cache:
