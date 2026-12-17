@@ -74,14 +74,28 @@ class Row:
     played_on: str
     logged_reward: float
     rewards: dict[str, float]
+    agent: str = "unknown"  # model or agent family that produced the trajectory
 
 
-def run(trajectories: Path, log=print) -> list[Row]:
+def load_agent_labels(episodes_tsv: Path | None) -> dict[str, str]:
+    """episodes.tsv rows: episode, backend, task[, agent label]. Returns episode -> agent label."""
+    if episodes_tsv is None or not episodes_tsv.exists():
+        return {}
+    out = {}
+    for line in episodes_tsv.read_text().splitlines():
+        parts = line.split("\t")
+        if len(parts) >= 4:
+            out[parts[0]] = parts[3]
+    return out
+
+
+def run(trajectories: Path, log=print, agents: dict[str, str] | None = None) -> list[Row]:
     rows = []
     for line in trajectories.read_text().splitlines():
         t = json.loads(line)
         rewards = {be: replay(t["task"], t["actions"], t["backend"], be) for be in BACKENDS}
-        rows.append(Row(t["episode"], t["task"], t["backend"], t["reward"], rewards))
+        rows.append(Row(t["episode"], t["task"], t["backend"], t["reward"], rewards,
+                        (agents or {}).get(t["episode"], "unknown")))
         log(f"{t['backend']:11s} {t['task']:30s} logged {t['reward']:.0f} | "
             + " ".join(f"{be} {r:.0f}" for be, r in rewards.items()))
     return rows
@@ -107,6 +121,26 @@ def _wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     return (max(0.0, c - h), min(1.0, c + h))
 
 
+def _breakdown(rows: list[Row], name: str, key) -> list[str]:
+    groups: dict[str, list[Row]] = {}
+    for r in rows:
+        groups.setdefault(key(r), []).append(r)
+    if len(groups) < 2:
+        return []
+    out = ["", f"## By {name}", "",
+           f"| {name} | trajectories | real pass rate | hand-written: agree / false pass / false fail | dupe: agree / false pass / false fail |",
+           "|---|---|---|---|---|"]
+    for g, rs in sorted(groups.items()):
+        cells = []
+        for sim in ("handwritten", "dupe"):
+            agree = sum(r.rewards[sim] == r.rewards["real"] for r in rs)
+            fp = sum(r.rewards[sim] == 1 and r.rewards["real"] == 0 for r in rs)
+            ff = sum(r.rewards[sim] == 0 and r.rewards["real"] == 1 for r in rs)
+            cells.append(f"{agree}/{len(rs)} / {fp} / {ff}")
+        out.append(f"| {g} | {len(rs)} | {sum(r.rewards['real'] for r in rs) / len(rs):.0%} | " + " | ".join(cells) + " |")
+    return out
+
+
 def summarize(rows: list[Row]) -> str:
     lines = ["# Trust gap: simulation verdict vs real-app verdict on identical agent trajectories", "",
              f"{len(rows)} agent trajectories ({sum(r.played_on == 'handwritten' for r in rows)} played on the hand-written "
@@ -129,6 +163,9 @@ def summarize(rows: list[Row]) -> str:
         rs = [r for r in rows if r.played_on == sim]
         lines.append(f"| {sim} | {len(rs)} | {sum(r.rewards[sim] for r in rs):.0f} | {sum(r.rewards['real'] for r in rs):.0f} | "
                      f"{sum(r.rewards[sim] == 1 and r.rewards['real'] == 0 for r in rs)} |")
+    lines += _breakdown(rows, "agent", lambda r: r.agent)
+    from dupe.envs.tasks_medusa import TASKS
+    lines += _breakdown(rows, "task difficulty", lambda r: TASKS[r.task].difficulty if r.task in TASKS else "?")
     lines += ["", "## Disagreements", "", "| episode | task | played on | real | dupe | hand-written |", "|---|---|---|---|---|---|"]
     for r in rows:
         if len({r.rewards[b] for b in BACKENDS}) > 1:
