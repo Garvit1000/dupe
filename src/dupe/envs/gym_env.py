@@ -31,6 +31,22 @@ MAX_TEXT = 20_000
 ALLOWED_METHODS = {"GET", "POST", "PUT", "PATCH", "DELETE"}
 
 
+KEEP_KEYS = ("id", "status", "type", "message", "display_id", "amount", "quantity")
+
+
+def _shrink(value: Any, depth: int) -> Any:
+    """Keep the structure up to `depth`; below it, objects keep only identifying keys and lists keep their length."""
+    if isinstance(value, dict):
+        if depth <= 0:
+            return {k: value[k] for k in KEEP_KEYS if k in value and not isinstance(value[k], (dict, list))}
+        return {k: _shrink(v, depth - 1) for k, v in value.items()}
+    if isinstance(value, list):
+        if depth <= 0:
+            return f"<{len(value)} items>"
+        return [_shrink(v, depth - 1) for v in value]
+    return value
+
+
 class DupeEnv(gym.Env):
     metadata = {"render_modes": []}
 
@@ -56,8 +72,17 @@ class DupeEnv(gym.Env):
         self.crashes = 0  # simulation exceptions in the current episode (each returned to the agent as a 500)
 
     def _obs(self, last: dict[str, Any] | None) -> str:
+        """Always valid JSON within MAX_TEXT: large response bodies (real orders are big) are shrunk from the deepest
+        level up, keeping ids, statuses and messages, instead of being cut mid-string."""
+        for depth in (None, 6, 4, 3, 2, 1):
+            shown = last if depth is None or not isinstance(last, dict) else {**last, "body": _shrink(last.get("body"), depth)}
+            text = json.dumps({"task": self.task.goal, "step": self._steps, "max_steps": self.max_steps,
+                               "last_response": shown, **({"body_shrunk": True} if depth else {})}, default=str)
+            if len(text) <= MAX_TEXT:
+                return text
         return json.dumps({"task": self.task.goal, "step": self._steps, "max_steps": self.max_steps,
-                           "last_response": last}, default=str)[:MAX_TEXT]
+                           "last_response": {k: last.get(k) for k in ("status", "error_type")} if isinstance(last, dict) else None,
+                           "body_shrunk": True})
 
     def reset(self, *, seed: int | None = None, options: dict | None = None):
         super().reset(seed=seed)

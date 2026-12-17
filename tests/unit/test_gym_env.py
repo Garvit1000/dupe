@@ -101,3 +101,16 @@ def test_simulation_crash_becomes_a_500_not_an_exception():
     obs = json.loads(env.step(act(g.return_items(1, "r1", "li2")))[0])
     assert obs["last_response"]["status"] == 500 and obs["last_response"]["error_type"] == "dupe_replica_crash"
     assert env.step('{"done": true}')[4]["crashes"] == 1
+
+
+def test_large_responses_stay_valid_json_and_keep_ids():
+    from dupe.envs.gym_env import MAX_TEXT, _shrink
+    big = {"return": {"id": "return_X", "items": [{"id": f"i{n}", "detail": "x" * 500} for n in range(200)]}}
+    env = DupeEnv("cancel_unpaid_order")
+    env.reset()
+    text = env._obs({"status": 200, "error_type": None, "body": big})
+    assert len(text) <= MAX_TEXT
+    obs = json.loads(text)  # must parse
+    assert obs["last_response"]["body"]["return"]["id"] == "return_X" and obs["body_shrunk"]
+    assert _shrink({"x": {"id": 1, "y": [1, 2], "z": {"id": 2}}}, 1) == {"x": {"id": 1}}
+    assert _shrink({"x": [{"id": 1}, {"id": 2}]}, 1) == {"x": "<2 items>"}
