@@ -273,6 +273,41 @@ def explore_compare(budget: int = 160, length: int = 8, seeds: int = 2,
     typer.echo(text + f"report: {report}")
 
 
+@app.command("tasks-verify")
+def tasks_verify(backends: list[str] = typer.Option(["real", "dupe", "handwritten"]),
+                 report: Path = typer.Option(Path("experiments/reports/tasks-verify.md"))) -> None:
+    """Run every task's reference solution (expect reward 1) and trap shortcuts (expect 0) on each backend."""
+    from dupe.envs.gym_env import DupeEnv
+    from dupe.envs.server import REPLICAS
+    from dupe.envs.tasks_medusa import TASKS
+
+    def play(env, actions) -> float:
+        env.reset()
+        for a in actions:
+            env.step(json.dumps({"method": a.method, "path": a.path, "body": a.body, "bind": a.bind}))
+        return env.step('{"done": true}')[1]
+
+    rows, bad = [], 0
+    for tid, task in TASKS.items():
+        cells = []
+        for be in backends:
+            env = DupeEnv(tid, backend="real") if be == "real" else DupeEnv(tid, backend="replica", replica=REPLICAS[be])
+            sol = play(env, task.solution)
+            traps = [play(env, t) for t in task.traps]
+            ok = sol == 1.0 and all(t == 0.0 for t in traps)
+            bad += be == "real" and not ok
+            cells.append(f"{'ok' if ok else 'X'} (sol {sol:.0f}, traps {''.join(f'{t:.0f}' for t in traps)})")
+        rows.append(f"| {tid} | " + " | ".join(cells) + " |")
+        typer.echo(rows[-1])
+    text = ("# Task verification: solution must earn 1, traps 0\n\n| task | " + " | ".join(backends) + " |\n|---|"
+            + "---|" * len(backends) + "\n" + "\n".join(rows) + "\n")
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(text)
+    typer.echo(f"tasks invalid on the real app: {bad}  report: {report}")
+    if bad:
+        raise typer.Exit(1)
+
+
 @app.command("serve-env")
 def serve_env(port: int = 8765,
               trajectories: Path = typer.Option(Path("experiments/trust_gap"), help="Where finished episodes are logged.")) -> None:
