@@ -171,8 +171,8 @@ def summarize(rows: list[Row]) -> str:
         lines.append(f"| {sim} | {len(rs)} | {sum(r.rewards[sim] for r in rs):.0f} | {sum(r.rewards['real'] for r in rs):.0f} | "
                      f"{sum(r.rewards[sim] == 1 and r.rewards['real'] == 0 for r in rs)} |")
     lines += _breakdown(rows, "agent", lambda r: r.agent)
-    from dupe.envs.tasks_medusa import TASKS
-    lines += _breakdown(rows, "task difficulty", lambda r: TASKS[r.task].difficulty if r.task in TASKS else "?")
+    from dupe.envs.tasks_medusa import get_task
+    lines += _breakdown(rows, "task difficulty", lambda r: get_task(r.task).difficulty)
     lines += ["", "## Disagreements", "", "| episode | task | played on | real | dupe | hand-written |", "|---|---|---|---|---|---|"]
     for r in rows:
         if len({r.rewards[b] for b in BACKENDS}) > 1:

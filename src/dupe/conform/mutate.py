@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Callable
 
 from dupe.conform.trust_gap import BACKENDS, Row, _breakdown, _kappa, _wilson, replay_detail
-from dupe.envs.tasks_medusa import TASKS
+from dupe.envs.tasks_medusa import get_task, task_ids
 
 Act = dict
 NUMBERS = (1, 2, 3, 5, 10, 20, 30, 40, 50)
@@ -117,7 +117,7 @@ def well_formed(acts: list[Act]) -> bool:
 
 def generate(task_id: str, per_task: int, seed: int) -> list[tuple[str, list[Act]]]:
     """Reference solution + traps + `per_task` distinct well-formed mutants, deterministic for a seed."""
-    task = TASKS[task_id]
+    task = get_task(task_id)
     rng = random.Random(f"{seed}:{task_id}")
     bases = [("reference", to_dicts(task.solution))] + [(f"trap{k}", to_dicts(t)) for k, t in enumerate(task.traps)]
     seen = {json.dumps(acts, sort_keys=True) for _, acts in bases}
@@ -138,7 +138,8 @@ def generate(task_id: str, per_task: int, seed: int) -> list[tuple[str, list[Act
     return out
 
 
-def evaluate(results: Path, per_task: int, seed: int, tasks: list[str] | None = None, log=print) -> list[Row]:
+def evaluate(results: Path, per_task: int, seed: int, tasks: list[str] | None = None, log=print,
+             suite: str = "core") -> list[Row]:
     """Grade every generated trajectory on all backends; appends to `results` and resumes if it exists."""
     done = {}
     if results.exists():
@@ -147,7 +148,7 @@ def evaluate(results: Path, per_task: int, seed: int, tasks: list[str] | None = 
             done[r["episode"]] = r
     rows: list[Row] = [Row(**{k: v for k, v in r.items() if k != "actions"}) for r in done.values()]
     results.parent.mkdir(parents=True, exist_ok=True)
-    for tid in tasks or list(TASKS):
+    for tid in tasks or task_ids(suite):
         for k, (kind, acts) in enumerate(generate(tid, per_task, seed)):
             key = f"{tid}#{k}"
             if key in done:
@@ -186,10 +187,10 @@ def summarize(rows: list[Row], per_task: int, seed: int) -> str:
         crashed = sum(1 for r in rows if (r.crashes or {}).get(sim))
         lines.append(f"\n{sim}: crashed (threw an exception) in {crashed} of {n} trajectories")
     lines += _breakdown(rows, "trajectory kind", lambda r: r.agent)
-    lines += _breakdown(rows, "task difficulty", lambda r: TASKS[r.task].difficulty)
+    lines += _breakdown(rows, "task difficulty", lambda r: get_task(r.task).difficulty)
     lines += ["", "## Tasks where a simulation disagrees with the real app", "",
               "| task | trajectories | hand-written wrong | dupe wrong |", "|---|---|---|---|"]
-    for tid in TASKS:
+    for tid in dict.fromkeys(r.task for r in rows):
         rs = [r for r in rows if r.task == tid]
         hw = sum(r.rewards["handwritten"] != r.rewards["real"] for r in rs)
         du = sum(r.rewards["dupe"] != r.rewards["real"] for r in rs)

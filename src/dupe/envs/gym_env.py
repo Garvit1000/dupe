@@ -25,7 +25,7 @@ import gymnasium as gym
 from gymnasium import spaces
 
 from dupe.contracts import Action
-from dupe.envs.tasks_medusa import TASKS
+from dupe.envs.tasks_medusa import get_task
 
 MAX_TEXT = 20_000
 ALLOWED_METHODS = {"GET", "POST", "PUT", "PATCH", "DELETE"}
@@ -52,9 +52,11 @@ class DupeEnv(gym.Env):
 
     def __init__(self, task_id: str, backend: str = "replica", replica: Path | None = None, seed_id: str = "s1",
                  max_steps: int = 20) -> None:
-        if task_id not in TASKS:
-            raise ValueError(f"unknown task {task_id!r}; available: {sorted(TASKS)}")
-        self.task, self.seed_id, self.max_steps, self.backend = TASKS[task_id], seed_id, max_steps, backend
+        try:
+            task = get_task(task_id)
+        except KeyError:
+            raise ValueError(f"unknown task {task_id!r}") from None
+        self.task, self.seed_id, self.max_steps, self.backend = task, seed_id, max_steps, backend
         if backend == "real":
             from dupe.adapters.medusa import MedusaDriver
             self.driver = MedusaDriver()
