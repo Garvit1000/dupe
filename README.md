@@ -2,7 +2,7 @@
 
 **Lightweight, verified simulations of real software, so AI agents can practice before they touch the real thing.**
 
-> Status: early development. The code is being cleaned up and will land here in small steps.
+> Status: early development. One reference app (Medusa) works end to end; APIs will change.
 
 ---
 
@@ -45,16 +45,48 @@ First target: [Medusa](https://github.com/medusajs/medusa) (open-source commerce
 - After 3 repair rounds, on 20 held-out sequences: **0% → 50%** fully matching, **32% → 78%** of steps
   matching before the first difference.
 
-These are early numbers on one app and small test sets, and the repairs were done interactively, not blind.
-They will be updated as the method matures.
+- The same 0% → 50% was reproduced with a blind repairer that saw only the per-round counterexamples.
+- Training rewards agree between the real app and the dupe on all 5 checked task cases.
+
+These are early numbers on one app and small test sets. They will be updated as the method matures.
+
+## Quickstart
+
+Needs Docker and git. All Python runs inside a dev container.
+
+```bash
+git clone https://github.com/Garvit1000/dupe && cd dupe
+
+# reference app: Medusa 2.24.1 starter, pinned
+git clone https://github.com/medusajs/dtc-starter apps/medusa/store
+git -C apps/medusa/store checkout dc969e21f053bd373ded1628b06f10cb7ffbbb3f
+
+# boot Medusa from zero, build a seed through real checkout, and run every check
+bash scripts/e2e_medusa.sh --fresh
+```
+
+Use a dupe as a training environment:
+
+```python
+from dupe.envs import DupeEnv
+
+env = DupeEnv("refund_damaged_item")          # or backend="real" for the live app
+obs, info = env.reset()
+obs, reward, terminated, truncated, info = env.step(
+    '{"method": "POST", "path": "/admin/payments/{p1}/capture", "body": {}}')
+```
+
+Other commands: `dupe --help` (`golden`, `conform`, `shrink`, `repair`, `explore-compare`, `mutation-bench`).
 
 ## Roadmap
 
 - [x] Real-app harness: seeded state, sub-second resets, read-only state observer
 - [x] Differential comparison, minimal counterexamples, repair loop
 - [x] Exploration benchmark with planted bugs
-- [ ] Gymnasium-style `reset` / `step` interface and HTTP server for dupes
-- [ ] Blind, automated repair runs and a public fidelity benchmark
+- [x] Gymnasium-style `reset` / `step` interface with state-verified rewards
+- [x] Fixtures that survive a fresh rebuild of the app
+- [ ] HTTP server for dupes
+- [ ] Fully automated repair runs and a public fidelity benchmark
 - [ ] More apps beyond commerce
 
 ## License
