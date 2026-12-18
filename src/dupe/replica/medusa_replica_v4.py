@@ -5,6 +5,7 @@ v3 = the repaired replica plus rules confirmed on the real app on 2026-12-17 (ex
 order changes have a kind (request | receive); an active change blocks shipping, cancelling and new returns, and a
 request change also blocks refunds; return requests need >= 1 item; receiving needs an active change; an item from
 another order gets a 400 instead of crashing.
+IDs are realistic ULIDs, reproducible from `id_seed` (dupe.replica.ulid); earlier versions count up.
 
 Previous description:
 
@@ -36,6 +37,7 @@ from typing import Any, Callable
 
 from dupe.adapters.medusa import SEEDS_DIR, load_seed, substitute
 from dupe.contracts import Action, Observation, Response
+from dupe.replica.ulid import UlidGenerator
 
 Rows = list[dict[str, Any]]
 
@@ -57,10 +59,12 @@ def now() -> str:
 class MedusaReplica:
     """Implements the AppDriver protocol in memory."""
 
-    def __init__(self) -> None:
+    def __init__(self, id_seed: int = 0) -> None:
         self.state: dict[str, Rows] = {}
         self.bindings: dict[str, str] = {}
-        self._counter = 0
+        self.id_seed = id_seed  # takes effect at the next reset
+        self._ids: UlidGenerator | None = None
+        self._seed_text: dict[str, tuple[str, str]] = {}  # seed id -> (state, bindings) as JSON; files are read once
         # Hidden (unobserved) state the real app keeps in tables outside the scope.
         self._order_of_fulfillment: dict[str, str] = {}
         self._pending_return_items: dict[str, dict[str, int]] = {}
@@ -82,9 +86,11 @@ class MedusaReplica:
 
     # -- AppDriver ---------------------------------------------------------
     def reset(self, seed_id: str) -> None:
-        self.state = json.loads(seed_state_path(seed_id).read_text())
-        self.bindings = dict(load_seed(seed_id)["bindings"])
-        self._counter = 0
+        if seed_id not in self._seed_text:
+            self._seed_text[seed_id] = (seed_state_path(seed_id).read_text(), json.dumps(load_seed(seed_id)["bindings"]))
+        state, bindings = self._seed_text[seed_id]
+        self.state, self.bindings = json.loads(state), json.loads(bindings)
+        self._ids = UlidGenerator(state + bindings, self.id_seed)
         self._order_of_fulfillment.clear()
         self._pending_return_items.clear()
         self._receiving.clear()
@@ -119,9 +125,7 @@ class MedusaReplica:
 
     # -- helpers -----------------------------------------------------------
     def _new_id(self, prefix: str) -> str:
-        # Sorts after every seed ID (01M9...) and in creation order, like the real ULIDs.
-        self._counter += 1
-        return f"{prefix}_01Z{self._counter:023d}"
+        return self._ids.new(prefix)
 
     def _get(self, table: str, **match: Any) -> dict[str, Any] | None:
         return next((r for r in self.state[table] if all(r.get(k) == v for k, v in match.items())), None)

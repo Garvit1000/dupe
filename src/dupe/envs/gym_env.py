@@ -12,6 +12,9 @@ it creates: {"method": "POST", "path": "/admin/returns", "body": {...}, "bind": 
 
 Observations and actions are JSON strings (gymnasium Text spaces), the natural interface for LLM agents.
 The reward is 0 until the episode ends; then it is the task verifier's verdict on the final state.
+
+On a dupe, `env.reset(seed=n)` picks the IDs the app generates: the same seed gives the same IDs. Without a seed the
+previous one is kept (0 at first), so episodes are identical by default; pass different seeds to vary them in training.
 """
 
 from __future__ import annotations
@@ -88,6 +91,8 @@ class DupeEnv(gym.Env):
 
     def reset(self, *, seed: int | None = None, options: dict | None = None):
         super().reset(seed=seed)
+        if seed is not None and hasattr(self.driver, "id_seed"):
+            self.driver.id_seed = seed
         self.driver.reset(self.seed_id)
         self._initial = self.driver.observe().entities
         self._steps = 0
