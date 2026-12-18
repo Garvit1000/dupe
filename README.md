@@ -61,7 +61,7 @@ production the customer is refunded twice.
 You need Docker and git. The simulation runs on its own; the real application is not required.
 
 ```bash
-git clone https://github.com/Garvit1000/dupe && cd dupe
+git clone https://github.com/dupelabs/dupe && cd dupe
 docker compose -f docker-compose.dev.yml run --rm dev uv run --extra dev python
 ```
 
@@ -153,6 +153,20 @@ and return an explicit 501.
 already refunded the customer in full, and the order's own totals do not show the refund. An agent that believes the error
 acts on a wrong picture of the order. The dupe reproduces this.
 
+### Real agents
+
+Claude Haiku, Sonnet and Opus played 20 episodes of 10 hard tasks on dupe v4, told only that they were operating a store's API.
+Every episode was then replayed, action for action, on the real app.
+
+| | Verdict agrees with real app | Wrongly failed | Wrongly passed |
+|---|---|---|---|
+| Hand-written simulation | 13/20 | 7 | 0 |
+| **Dupe v4** | **20/20** | **0** | **0** |
+
+Of the 187 responses the agents received, 182 matched the real app in every value; the other five shared one wrong field, since
+fixed. All 20 episodes were correct on the real app, so this round shows that v4 does not fail good agents, but says little
+about catching bad ones. The trajectory benchmark above covers that.
+
 ### Speed
 
 The same 26 correct episodes, run one at a time through the same interface, all earning full reward on both systems:
@@ -173,7 +187,7 @@ the real app is called over HTTP and in development mode, which may be slower th
 
 
 <details>
-<summary><b>Earlier results: the repair loop and LLM agents</b></summary>
+<summary><b>Earlier results: the repair loop and LLM agents on v2</b></summary>
 
 <br>
 
@@ -181,9 +195,9 @@ the real app is called over HTTP and in development mode, which may be slower th
   random test sequences matched all the way through. After 3 repair rounds, on 20 held-out sequences, full matches went
   from **0% to 50%** and steps before the first difference from **32% to 78%**. A blind repairer that saw only
   per-round counterexamples reproduced the same 0% to 50%.
-- **LLM agents** (Claude Haiku, Sonnet and Opus), every episode replayed on the real app. On 40 standard episodes the
-  hand-written simulation got 2 verdicts wrong and dupe v2 none; on 36 hard episodes, 4 and 3. All of v2's wrong
-  verdicts came from one rule, which v3 models. Agents have not yet been run on v3 or v4.
+- **LLM agents on earlier versions** (Claude Haiku, Sonnet and Opus), every episode replayed on the real app. On 40 standard
+  episodes the hand-written simulation got 2 verdicts wrong and dupe v2 none; on 36 hard episodes, 4 and 3. All of v2's
+  wrong verdicts came from one rule, which v3 models.
 
 </details>
 
@@ -275,7 +289,7 @@ docker compose -f docker-compose.dev.yml run --rm dev uv run --extra dev pytest
   title  = {Dupe: Verified Simulations of Real Software for AI Agents},
   author = {{Dupe Labs}},
   year   = {2026},
-  url    = {https://github.com/Garvit1000/dupe}
+  url    = {https://github.com/dupelabs/dupe}
 }
 ```
 
