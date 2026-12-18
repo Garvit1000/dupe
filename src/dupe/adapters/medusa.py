@@ -71,6 +71,16 @@ def dig(body: Any, path: str) -> Any:
     return cur
 
 
+def bind_symbols(bindings: dict[str, str], bind: dict[str, str], body: Any) -> None:
+    """Name values of a successful response. A path that is not in the response is skipped: the request itself worked, and
+    using the name later fails as an unbound symbol."""
+    for sym, path in bind.items():
+        try:
+            bindings[sym] = str(dig(body, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            continue
+
+
 @dataclass
 class MedusaDriver:
     base_url: str = os.environ.get("DUPE_MEDUSA_URL", "http://host.docker.internal:9000")
@@ -136,8 +146,7 @@ class MedusaDriver:
             payload = r.text
         error_type = payload.get("type") if r.status_code >= 400 and isinstance(payload, dict) else None
         if r.status_code < 400:
-            for sym, p in action.bind.items():
-                self.bindings[sym] = str(dig(payload, p))
+            bind_symbols(self.bindings, action.bind, payload)
         return Response(status=r.status_code, body=payload, error_type=error_type)
 
     def observe(self) -> Observation:

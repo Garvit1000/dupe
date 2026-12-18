@@ -28,10 +28,10 @@ def _env(task: str, backend: str) -> DupeEnv:
     return DupeEnv(task, backend="replica", replica=REPLICAS[backend], max_steps=10_000)
 
 
-def _created_return_ids(task: str, backend: str, actions: list[dict]) -> list[str | None]:
+def _created_return_ids(task: str, backend: str, actions: list[dict], seed: int | None = None) -> list[str | None]:
     """Play actions on `backend` and collect the id of each return created, in order (None if creation failed)."""
     env = _env(task, backend)
-    env.reset()
+    env.reset(seed=seed)
     out: list[str | None] = []
     for a in actions:
         if a.get("done"):
@@ -43,14 +43,15 @@ def _created_return_ids(task: str, backend: str, actions: list[dict]) -> list[st
     return out
 
 
-def replay(task: str, actions: list[dict], source: str, target: str) -> float:
+def replay(task: str, actions: list[dict], source: str, target: str, seed: int | None = None) -> float:
     """Reward the target backend gives to the exact action sequence the agent produced on `source`."""
-    return replay_detail(task, actions, source, target)[0]
+    return replay_detail(task, actions, source, target, seed)[0]
 
 
-def replay_detail(task: str, actions: list[dict], source: str, target: str) -> tuple[float, int]:
-    """(reward, number of simulation crashes) for the action sequence replayed on `target`."""
-    src_ids = _created_return_ids(task, source, actions)
+def replay_detail(task: str, actions: list[dict], source: str, target: str, seed: int | None = None) -> tuple[float, int]:
+    """(reward, number of simulation crashes) for the action sequence replayed on `target`.
+    `seed` is the episode's ID seed, needed to recognise the return IDs the agent saw."""
+    src_ids = _created_return_ids(task, source, actions, seed)
     env = _env(task, target)
     env.reset()
     created = 0
@@ -100,7 +101,7 @@ def run(trajectories: Path, log=print, agents: dict[str, str] | None = None) -> 
     rows = []
     for line in trajectories.read_text().splitlines():
         t = json.loads(line)
-        rewards = {be: replay(t["task"], t["actions"], t["backend"], be) for be in BACKENDS}
+        rewards = {be: replay(t["task"], t["actions"], t["backend"], be, t.get("seed")) for be in BACKENDS}
         rows.append(Row(t["episode"], t["task"], t["backend"], t["reward"], rewards,
                         (agents or {}).get(t["episode"], "unknown")))
         log(f"{t['backend']:11s} {t['task']:30s} logged {t['reward']:.0f} | "

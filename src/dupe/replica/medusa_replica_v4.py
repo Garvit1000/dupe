@@ -34,7 +34,7 @@ import re
 from pathlib import Path
 from typing import Any, Callable
 
-from dupe.adapters.medusa import SEEDS_DIR, load_seed, substitute
+from dupe.adapters.medusa import SEEDS_DIR, bind_symbols, load_seed, substitute
 from dupe.contracts import Action, Observation, Response
 from dupe.replica.medusa_bodies import MedusaBodies
 from dupe.replica.ulid import UlidGenerator
@@ -128,11 +128,7 @@ class MedusaReplica:
                     payload = handler(*m.groups(), body)
                 except ReplicaError as e:
                     return Response(status=e.status, body={"type": e.type, "message": e.message}, error_type=e.type)
-                for sym, p in action.bind.items():
-                    cur: Any = payload
-                    for part in p.split("."):
-                        cur = cur[part]
-                    self.bindings[sym] = str(cur)
+                bind_symbols(self.bindings, action.bind, payload)
                 return Response(status=200, body=payload)
         return Response(status=501, body={"message": f"{action.method} {path} not modelled"}, error_type="dupe_unmodeled")
 

@@ -4,6 +4,7 @@
 
     POST /episodes                {"task": "refund_damaged_item", "backend": "dupe" | "handwritten" | "real"}
                                   -> {"episode": "<id>", "observation": {...}}
+                                  Optional "seed": the IDs a dupe generates. Random by default, so they differ per episode.
     POST /episodes/<id>/step      {"action": {"method": ..., "path": ..., "body": ..., "bind": ...}} or {"action": {"done": true}}
                                   -> {"observation": {...}, "reward": 0|1, "terminated": bool, "truncated": bool, "info": {...}}
     GET  /episodes/<id>           -> the recorded actions so far (the trajectory)
@@ -37,7 +38,7 @@ class EpisodeStore:
         self.trajectory_dir = trajectory_dir
         self.active_real: str | None = None  # only one real-app episode may be open at a time
 
-    def create(self, task: str, backend: str, max_steps: int = 20) -> dict:
+    def create(self, task: str, backend: str, max_steps: int = 20, seed: int | None = None) -> dict:
         if backend == "real":
             if self.active_real and not self.episodes[self.active_real]["done"]:
                 raise ValueError(f"a real-app episode is still open ({self.active_real}); finish it first")
@@ -46,9 +47,10 @@ class EpisodeStore:
             env = DupeEnv(task, backend="replica", replica=REPLICAS[backend], max_steps=max_steps)
         else:
             raise ValueError("backend must be one of: dupe, handwritten, real")
-        obs, info = env.reset()
         eid = uuid.uuid4().hex[:10]
-        self.episodes[eid] = {"env": env, "task": task, "backend": backend, "actions": [], "done": False}
+        seed = int(eid[:8], 16) if seed is None else seed
+        obs, info = env.reset(seed=seed)
+        self.episodes[eid] = {"env": env, "task": task, "backend": backend, "seed": seed, "actions": [], "done": False}
         if backend == "real":
             self.active_real = eid
         return {"episode": eid, "observation": json.loads(obs), "info": info}
@@ -72,7 +74,7 @@ class EpisodeStore:
         if self.trajectory_dir is None:
             return
         self.trajectory_dir.mkdir(parents=True, exist_ok=True)
-        record = {"episode": eid, "task": ep["task"], "backend": ep["backend"], "reward": ep["reward"],
+        record = {"episode": eid, "task": ep["task"], "backend": ep["backend"], "seed": ep["seed"], "reward": ep["reward"],
                   "actions": ep["actions"]}
         with (self.trajectory_dir / "trajectories.jsonl").open("a", encoding="utf-8") as f:
             f.write(json.dumps(record) + "\n")
@@ -108,7 +110,7 @@ def make_handler(store: EpisodeStore):
                 with store.lock:
                     if parts == ["episodes"]:
                         return self._send(200, store.create(body["task"], body.get("backend", "dupe"),
-                                                            int(body.get("max_steps", 20))))
+                                                            int(body.get("max_steps", 20)), body.get("seed")))
                     if len(parts) == 3 and parts[0] == "episodes" and parts[2] == "step":
                         return self._send(200, store.step(parts[1], body["action"]))
                 self._send(404, {"error": "not found"})
