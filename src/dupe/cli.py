@@ -356,6 +356,28 @@ def rescore(replica: list[Path] = typer.Option([], help="Simulator file(s) to sc
     typer.echo(text + f"({time.perf_counter() - t0:.1f}s, no real-app calls) report: {report}")
 
 
+@app.command()
+def medusa_seed_bodies(seed_id: str = "s1") -> None:
+    """Record the real response bodies of the seed state, the templates for the dupe's full responses."""
+    from dupe.adapters.medusa import MedusaDriver, record_seed_bodies
+
+    typer.echo(f"saved {record_seed_bodies(MedusaDriver(), seed_id)}")
+
+
+@app.command()
+def conform_bodies(traces: list[Path] = typer.Argument(..., help="Recorded real traces (JSONL) with full responses."),
+                   replica: Path = typer.Option(Path("src/dupe/replica/medusa_replica_v4.py")),
+                   report: Path = typer.Option(Path("experiments/reports/bodies.md"))) -> None:
+    """Compare full response bodies of a replica with recorded real ones, value by value."""
+    from dupe.conform.bodies import score_files
+    from dupe.conform.evaluate import load_replica_class
+
+    text = score_files(load_replica_class(replica)(), traces).markdown(f"Response bodies: {replica.stem} vs real Medusa 2.24.1")
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(text)
+    typer.echo(text + f"report: {report}")
+
+
 @app.command("speed-bench")
 def speed_bench(budget: float = typer.Option(30.0, help="Seconds to spend on the real app (at least one pass over the core tasks)."),
                 workers: list[int] = typer.Option([1, 2, 4, 8], help="Dupe process counts for the scaling test."),
