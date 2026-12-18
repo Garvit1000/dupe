@@ -1,125 +1,262 @@
-# Dupe
+<p align="center">
+  <img src="assets/dupelabs-banner.png" alt="Dupe Labs" width="100%">
+</p>
 
-**Lightweight, verified simulations of real software, so AI agents can practice before they touch the real thing.**
+<h1 align="center">Dupe</h1>
 
-> Status: early development. One reference app (Medusa) works end to end; APIs will change.
+<p align="center">
+  <b>Fast, verified simulations of real software for training and evaluating AI agents.</b>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-ff6a13" alt="License: Apache 2.0"></a>
+  <img src="https://img.shields.io/badge/python-3.12%2B-05050f" alt="Python 3.12+">
+  <img src="https://img.shields.io/badge/interface-Gymnasium-05050f" alt="Gymnasium interface">
+  <img src="https://img.shields.io/badge/status-early%20development-8a8a94" alt="Status: early development">
+</p>
+
+<p align="center">
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#results">Results</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#limitations">Limitations</a> ·
+  <a href="#roadmap">Roadmap</a>
+</p>
 
 ---
 
-## The problem
+AI agents now issue refunds, change orders and update accounts. They need to practice thousands of times before they
+touch a live system, and a simulation that is *slightly* wrong teaches the wrong habits.
 
-AI agents now do real work inside apps: issuing refunds, changing orders, updating accounts. Before an agent is
-trusted with that, it has to practice thousands of times, and it can't practice on the live system.
+Dupe builds an in-memory copy (a "dupe") of a real application and **measures how closely it matches the original**,
+using the real application as the judge.
 
-The usual options each fall short:
+- **Verified.** In a 1,050-trajectory test, a frozen dupe gave the same pass/fail verdict as the real app 99.9% of the time.
+- **Fast.** About 5,100 steps per second in one process, with resets in about 0.1 ms. On the same episodes that is roughly
+  1,500x faster than the real app.
 
-| Where agents practice today | Behaves like the real app? | Fast and resettable? | Runs thousands of times in parallel? |
+- **Reproducible.** Every episode starts from the same state, and the same seed gives the same IDs.
+- **Standard interface.** Gymnasium `reset` / `step`, or HTTP for any agent in any language.
+- **Ready to use.** 176 tasks with rewards checked against the final state, not against a model's opinion.
+
+Dupe is developed by **Dupe Labs**, an AI lab working on environments that agents can be trusted to learn from.
+
+## Why fidelity matters
+
+In [Medusa](https://github.com/medusajs/medusa), an open-source commerce platform, cancelling a paid order **refunds
+the customer automatically**. A simulation that misses this teaches the agent to refund manually as well, so in
+production the customer is refunded twice.
+
+| Where agents practice | Behaves like the real app? | Fast to reset? | Easy to run in parallel? |
 |---|---|---|---|
-| Staging / test environment | Yes | No | No |
+| Staging environment | Yes | No | No |
 | Hand-written mocks | Unchecked | Yes | Yes |
 | LLM-generated tool responses | Unchecked | Yes | Yes |
-
-A simulation that is *slightly* wrong is worse than it looks: the agent learns the wrong rules. For example, in a real
-open-source store, cancelling a paid order **refunds the customer automatically**. A simulation that misses this
-teaches the agent to refund manually, so in production the customer gets refunded twice.
-
-## What Dupe does
-
-Dupe builds a fast simulation (a "dupe") of your app **and proves how closely it matches the real one**:
-
-1. Runs the same actions on the real app (in an isolated test environment) and on the dupe
-2. Compares responses, errors and every database change, step by step
-3. Shrinks each difference to the smallest sequence that reproduces it
-4. Repairs the dupe's rules and re-checks that nothing else broke
-5. Reports a fidelity score, measured on tests the repair never saw
-
-The real app stays the reference. The dupe is what agents train and get evaluated on: in memory, deterministic,
-resettable in milliseconds.
-
-## Results
-
-First target: [Medusa](https://github.com/medusajs/medusa) 2.24.1 (open-source commerce), order / payment / return
-workflows. Every number below is graded by the **real app**, not by a model.
-
-### Does the simulation judge agents the same way the real app does?
-
-We generate agent trajectories without any LLM calls: correct solutions for each task, known traps, and seeded
-mutations of them (dropped, duplicated, reordered, retargeted or extra steps, changed amounts). Each trajectory runs on
-the real Medusa and on each simulation, and we compare the pass/fail verdicts.
-
-**Out-of-sample test: 1,050 trajectories over 150 generated tasks that the dupe had never seen** (real pass rate 41%):
-
-| Simulation | Agrees with real app | Says pass, real says fail | Says fail, real says pass | Crashes | Cohen's κ |
-|---|---|---|---|---|---|
-| Hand-written simulation | 93.0% (977/1050) | 34 | 39 | 17 | 0.86 |
-| Dupe v2 (after automated repair) | 94.6% (993/1050) | 52 | 5 | 17 | 0.89 |
-| **Dupe v3 (frozen before this test)** | **99.9% (1049/1050)** | **0** | **1** | **0** | **1.00** |
-
-- The difference is not chance: McNemar exact test on the same trajectories, v3 vs hand-written p = 4×10⁻²², v3 vs v2
-  p = 3×10⁻¹⁷.
-- The one remaining miss exposed a real Medusa rule nobody had written down: while a return is open, a refund may not
-  exceed the value of the returned items (20 allowed, 21 rejected; confirmed by direct probes). Dupe v4 adds it and
-  agrees on **all 1,440 trajectories** (these 1,050 plus 390 on the 26 core tasks), all golden sequences, with 0 crashes.
-  The fair headline is v3's 99.9% on unseen tasks; v4's 100% includes the case it was fixed on.
-- Re-grading any simulation against the stored real-app verdicts takes about a minute for 1,050 trajectories and makes
-  no calls to the real app (`dupe rescore`).
-
-### Earlier results
-
-- A carefully hand-written simulation disagreed with the real app in **12 distinct ways**; 0 of 20 random test
-  sequences matched all the way through. After 3 repair rounds, on 20 held-out sequences: **0% → 50%** fully
-  matching, **32% → 78%** of steps matching before the first difference. A blind repairer that saw only per-round
-  counterexamples reproduced the same 0% → 50%.
-- Real LLM agents (Claude Haiku, Sonnet and Opus), every episode replayed on the real app: on 40 standard episodes
-  the hand-written simulation got 2 verdicts wrong and dupe v2 none; on 36 hard episodes, 4 and 3. All of dupe v2's
-  wrong verdicts came from one rule (refunding during an open return request), which v3 models.
-
-Caveats: one app, one seed state, a scoped set of workflows. More apps are next.
+| **Dupe** | **Measured** | **Yes** | **Yes** |
 
 ## Quickstart
 
-Needs Docker and git. All Python runs inside a dev container.
+You need Docker and git. The simulation runs on its own; the real application is not required.
 
 ```bash
 git clone https://github.com/Garvit1000/dupe && cd dupe
+docker compose -f docker-compose.dev.yml run --rm dev uv run --extra dev python
+```
 
-# reference app: Medusa 2.24.1 starter, pinned
+```python
+import json
+from dupe.envs import DupeEnv
+
+env = DupeEnv("refund_damaged_item")
+obs, info = env.reset(seed=0)
+print(json.loads(obs)["task"])          # the goal, in plain English
+
+obs, reward, terminated, truncated, info = env.step(json.dumps(
+    {"method": "POST", "path": "/admin/payments/{p1}/capture", "body": {}}))
+print(json.loads(obs)["last_response"]) # {'status': 200, ...}
+
+obs, reward, terminated, truncated, info = env.step('{"done": true}')
+print(reward)                           # 0.0: the refund and the return are still missing
+```
+
+Serve episodes over HTTP instead:
+
+```bash
+docker compose -f docker-compose.dev.yml run --rm -p 8765:8765 dev uv run --extra dev dupe serve-env
+```
+
+```bash
+curl -X POST localhost:8765/episodes -d '{"task": "refund_damaged_item"}'
+```
+
+<details>
+<summary><b>Reproduce the checks against the real application</b></summary>
+
+<br>
+
+This boots Medusa 2.24.1 from zero, builds a seed state through real checkouts and runs the end-to-end checks.
+
+```bash
 git clone https://github.com/medusajs/dtc-starter apps/medusa/store
 git -C apps/medusa/store checkout dc969e21f053bd373ded1628b06f10cb7ffbbb3f
-
-# boot Medusa from zero, build a seed through real checkout, and run every check
 bash scripts/e2e_medusa.sh --fresh
 ```
 
-Use a dupe as a training environment:
+</details>
 
-```python
-from dupe.envs import DupeEnv
+## Results
 
-env = DupeEnv("refund_damaged_item")          # or backend="real" for the live app
-obs, info = env.reset()
-obs, reward, terminated, truncated, info = env.step(
-    '{"method": "POST", "path": "/admin/payments/{p1}/capture", "body": {}}')
+The first target is Medusa 2.24.1: order, payment and return workflows. Every verdict below is graded by the
+**real application**.
+
+### Fidelity
+
+Does the simulation judge an agent the same way the real app does? We generate trajectories without any LLM calls:
+correct solutions, known traps, and seeded mutations of both (dropped, duplicated, reordered, retargeted or extra
+steps, changed amounts). Each one runs on the real app and on each simulation.
+
+**1,050 trajectories over 150 generated tasks, with dupe v3 frozen beforehand** (real pass rate 41%):
+
+| Simulation | Agrees with real app | False pass | False fail | Crashes | Cohen's κ |
+|---|---|---|---|---|---|
+| Hand-written simulation | 93.0% (977/1050) | 34 | 39 | 17 | 0.86 |
+| Dupe v2 (after the repair loop) | 94.6% (993/1050) | 52 | 5 | 17 | 0.89 |
+| **Dupe v3 (frozen before this test)** | **99.9% (1049/1050)** | **0** | **1** | **0** | **1.00** |
+
+*False pass: the simulation says the agent succeeded and the real app says it failed. McNemar exact test on the same
+trajectories: v3 vs hand-written p = 4×10⁻²², v3 vs v2 p = 3×10⁻¹⁷.*
+
+- **What was new to v3:** the mutated trajectories and all real-app verdicts. The task templates were written by the
+  same author as v3, and each task's reference solution had been run on v3 offline (all passed) before the test.
+- **What the one miss taught us:** while an order change is active (such as receiving a return), total refunds may not
+  exceed the value of the confirmed return requests. Direct probes confirmed it: 20 is allowed, 21 is rejected.
+- **Dupe v4, the default,** adds that rule and agrees on all 1,440 stored trajectories (these 1,050 plus 390 on the 26
+  core tasks). That includes the case it was fixed on, so v3's 99.9% remains the fair headline.
+
+### Speed
+
+The same 26 correct episodes, run one at a time through the same interface, all earning full reward on both systems:
+
+| | Real app | Dupe v4 | Ratio |
+|---|---|---|---|
+| **Steps per second, full episodes** | **3.3** | **5,104** | **~1,500x** |
+| Steps per second, app calls only | 5.3 | 29,152 | ~5,500x |
+| One call, median | 163 ms | 0.03 ms | ~5,200x |
+| One reset, median | 431 ms | 0.09 ms | ~4,800x |
+
+Dupes also run side by side: 8 processes reached about 29,700 steps per second in total.
+
+*Measured on one laptop. Full episodes include resets and reward checks, and leave out the time our harness waits for
+the real app's background work (with it, the real app does 1.4 steps per second). The comparison favours the dupe in
+three ways: it runs inside the caller's process while the real app is called over HTTP, it returns only IDs, and Medusa
+runs in development mode, which may be slower than production. Reproduce with `dupe speed-bench`.*
+
+
+<details>
+<summary><b>Earlier results: the repair loop and LLM agents</b></summary>
+
+<br>
+
+- **Repair loop.** A carefully hand-written simulation disagreed with the real app in 12 distinct ways, and 0 of 20
+  random test sequences matched all the way through. After 3 repair rounds, on 20 held-out sequences, full matches went
+  from **0% to 50%** and steps before the first difference from **32% to 78%**. A blind repairer that saw only
+  per-round counterexamples reproduced the same 0% to 50%.
+- **LLM agents** (Claude Haiku, Sonnet and Opus), every episode replayed on the real app. On 40 standard episodes the
+  hand-written simulation got 2 verdicts wrong and dupe v2 none; on 36 hard episodes, 4 and 3. All of v2's wrong
+  verdicts came from one rule, which v3 models. Agents have not yet been run on v3 or v4.
+
+</details>
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Action sequences] --> R[Real app<br>isolated instance]
+    A --> D[Dupe<br>in memory]
+    R --> C{Compare status, errors<br>and database changes}
+    D --> C
+    C -- differs --> S[Shrink to the<br>smallest example]
+    S --> F[Repair the rules]
+    F --> D
+    C -- matches --> M[Fidelity score<br>on held-out tests]
 ```
 
-Other commands: `dupe --help`. Main ones: `golden`, `conform`, `shrink`, `repair` (find and fix differences);
-`mutate-bench` (token-free trajectories graded on the real app); `rescore` (grade any simulation against stored
-real-app verdicts); `tasks-verify`, `tasks-export`; `serve-env` (HTTP episode server).
+1. **Run** the same actions on the real app, in an isolated test instance, and on the dupe.
+2. **Compare** status codes, errors and changes to the tracked database tables, step by step.
+3. **Shrink** each difference to the smallest sequence that reproduces it.
+4. **Repair** the dupe's rules and check that nothing else broke.
+5. **Score** the result on sequences the repair never saw.
+
+### Commands
+
+| Command | What it does |
+|---|---|
+| `dupe conform` | Replay recorded real behaviour on a simulation and report differences |
+| `dupe shrink` | Reduce a failing sequence to a minimal example |
+| `dupe repair` | Run the model-driven repair loop |
+| `dupe mutate-bench` | Generate trajectories and grade them on the real app |
+| `dupe rescore` | Grade any simulation against verdicts stored by `mutate-bench`, with no real-app calls |
+| `dupe speed-bench` | Compare the speed of the dupe and the real app |
+| `dupe tasks-export` | Export the core tasks as JSON |
+| `dupe serve-env` | Serve episodes over HTTP |
+
+Run `dupe --help` inside the dev container for the full list.
+
+### Repository layout
+
+```
+src/dupe/
+  adapters/   connection to the real application
+  replica/    the simulations (v4 is the default)
+  conform/    comparison, shrinking, benchmarks
+  synth/      repair loop
+  envs/       tasks, Gymnasium environment, HTTP server
+apps/medusa/  the reference application and its seed state
+tests/        unit tests and recorded golden sequences
+```
+
+## Limitations
+
+- One application, one seed state and a scoped set of workflows so far.
+- Successful responses from a dupe contain only IDs, while the real app returns full objects. Response bodies are not
+  compared yet, and an agent could use this to tell the two apart.
+- The first version of the Medusa dupe was written by hand. Generating one automatically is on the roadmap.
+- We have not yet shown that training on a dupe improves an agent on the real app.
 
 ## Roadmap
 
-- [x] Real-app harness: seeded state, sub-second resets, read-only state observer
-- [x] Differential comparison, minimal counterexamples, repair loop
-- [x] Exploration benchmark with planted bugs
-- [x] Gymnasium-style `reset` / `step` interface with state-verified rewards
-- [x] Fixtures that survive a fresh rebuild of the app
-- [x] HTTP episode server for dupes
-- [x] Token-free benchmark: 176 tasks (26 hand-written + 150 generated), 1,440 trajectories graded by the real app
-- [x] Paired statistics (Cohen's κ, Wilson intervals, McNemar) and offline re-grading
-- [ ] Realistic IDs in dupes (agents should not be able to tell they are in a simulation)
-- [ ] Fully automated repair runs and a public fidelity benchmark
-- [ ] More apps beyond commerce
+- [x] Real-app harness with sub-second resets
+- [x] Differential testing, minimal counterexamples and a repair loop
+- [x] Gymnasium environment and HTTP episode server
+- [x] 176 tasks and 1,440 trajectories graded by the real app
+- [x] Realistic, reproducible IDs
+- [x] Speed benchmark
+- [ ] Full response bodies
+- [ ] A second application, outside commerce
+- [ ] Automatic dupe generation from an app's API
+- [ ] DupeBench: a public fidelity benchmark for simulations
+- [ ] Evidence that training on a dupe transfers to the real app
+
+## Contributing
+
+Issues and pull requests are welcome. Useful places to start are a behaviour the dupe gets wrong (include the action
+sequence) and suggestions for the next application. Run the tests before opening a pull request:
+
+```bash
+docker compose -f docker-compose.dev.yml run --rm dev uv run --extra dev pytest
+```
+
+## Citation
+
+```bibtex
+@software{dupe2026,
+  title  = {Dupe: Verified Simulations of Real Software for AI Agents},
+  author = {{Dupe Labs}},
+  year   = {2026},
+  url    = {https://github.com/Garvit1000/dupe}
+}
+```
 
 ## License
 
-[Apache-2.0](LICENSE)
+[Apache 2.0](LICENSE). Medusa is a separate project with its own license; Dupe is not affiliated with it.
