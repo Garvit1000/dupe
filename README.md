@@ -32,10 +32,12 @@ Dupe builds an in-memory copy (a "dupe") of a real application and **measures ho
 using the real application as the judge.
 
 - **Verified.** In a 1,050-trajectory test, a frozen dupe gave the same pass/fail verdict as the real app 99.9% of the time.
-- **Fast.** About 5,100 steps per second in one process, with resets in about 0.1 ms. On the same episodes that is roughly
-  1,500x faster than the real app.
+- **Fast.** About 1,900 steps per second in one process, with resets in about 0.1 ms. On the same episodes that is roughly
+  300x faster than the real app.
 
-- **Reproducible.** Every episode starts from the same state, and the same seed gives the same IDs.
+- **Realistic.** Responses are full Medusa objects, not stubs: 98.9% of bodies matched the real app in every value on
+  recordings the dupe had never seen.
+- **Reproducible.** Every episode starts from the same state, and the same seed gives the same IDs and timestamps.
 - **Standard interface.** Gymnasium `reset` / `step`, or HTTP for any agent in any language.
 - **Ready to use.** 176 tasks with rewards checked against the final state, not against a model's opinion.
 
@@ -133,23 +135,41 @@ trajectories: v3 vs hand-written p = 4×10⁻²², v3 vs v2 p = 3×10⁻¹⁷.*
 - **Dupe v4, the default,** adds that rule and agrees on all 1,440 stored trajectories (these 1,050 plus 390 on the 26
   core tasks). That includes the case it was fixed on, so v3's 99.9% remains the fair headline.
 
+### Response bodies
+
+Do the dupe's answers look like the real app's? Every value in a response is compared: keys, amounts, statuses, texts, and
+whether IDs point to the same things. A body counts only if all of it matches.
+
+| Recordings from the real app | Bodies matching in every value |
+|---|---|
+| **18 sequences recorded after the code was frozen** | **98.9% (264/267)** |
+| All recordings, including those used to build it | 100% |
+
+The three misses had one cause (a partly received return), since fixed. Covered: the order, payment and return actions, plus
+`GET` for orders, order previews, payments, returns and stock locations. `GET` query options such as `fields` are not modelled
+and return an explicit 501.
+
+**What this turned up.** If a paid order has an open return, Medusa 2.24.1 rejects `cancel` with a 400 error, but it has
+already refunded the customer in full, and the order's own totals do not show the refund. An agent that believes the error
+acts on a wrong picture of the order. The dupe reproduces this.
+
 ### Speed
 
 The same 26 correct episodes, run one at a time through the same interface, all earning full reward on both systems:
 
 | | Real app | Dupe v4 | Ratio |
 |---|---|---|---|
-| **Steps per second, full episodes** | **3.3** | **5,104** | **~1,500x** |
-| Steps per second, app calls only | 5.3 | 29,152 | ~5,500x |
-| One call, median | 163 ms | 0.03 ms | ~5,200x |
-| One reset, median | 431 ms | 0.09 ms | ~4,800x |
+| **Steps per second, full episodes** | **5.8** | **1,900** | **~330x** |
+| Steps per second, app calls only | 9.7 | 3,224 | ~330x |
+| One call, median | 85 ms | 0.38 ms | ~225x |
+| One reset, median | 258 ms | 0.12 ms | ~2,250x |
 
-Dupes also run side by side: 8 processes reached about 29,700 steps per second in total.
+Dupes also run side by side: 8 processes reached about 8,900 steps per second in total.
 
 *Measured on one laptop. Full episodes include resets and reward checks, and leave out the time our harness waits for
-the real app's background work (with it, the real app does 1.4 steps per second). The comparison favours the dupe in
-three ways: it runs inside the caller's process while the real app is called over HTTP, it returns only IDs, and Medusa
-runs in development mode, which may be slower than production. Reproduce with `dupe speed-bench`.*
+the real app's background work (with it, the real app does 1.9 steps per second). The real app's speed varied between
+3.3 and 5.8 steps per second across runs; the table uses its fastest run. The dupe runs inside the caller's process while
+the real app is called over HTTP and in development mode, which may be slower than production. Reproduce with `dupe speed-bench`.*
 
 
 <details>
@@ -192,6 +212,7 @@ flowchart LR
 | Command | What it does |
 |---|---|
 | `dupe conform` | Replay recorded real behaviour on a simulation and report differences |
+| `dupe conform-bodies` | Compare full responses with recorded real ones, value by value |
 | `dupe shrink` | Reduce a failing sequence to a minimal example |
 | `dupe repair` | Run the model-driven repair loop |
 | `dupe mutate-bench` | Generate trajectories and grade them on the real app |
@@ -218,8 +239,8 @@ tests/        unit tests and recorded golden sequences
 ## Limitations
 
 - One application, one seed state and a scoped set of workflows so far.
-- Successful responses from a dupe contain only IDs, while the real app returns full objects. Response bodies are not
-  compared yet, and an agent could use this to tell the two apart.
+- `GET` query options (`fields`, filters, paging) and other routes are not modelled, so an agent that explores beyond the
+  covered workflows can tell a dupe from the real app.
 - The first version of the Medusa dupe was written by hand. Generating one automatically is on the roadmap.
 - We have not yet shown that training on a dupe improves an agent on the real app.
 
@@ -231,7 +252,8 @@ tests/        unit tests and recorded golden sequences
 - [x] 176 tasks and 1,440 trajectories graded by the real app
 - [x] Realistic, reproducible IDs
 - [x] Speed benchmark
-- [ ] Full response bodies
+- [x] Full response bodies, compared value by value
+- [ ] `GET` query options
 - [ ] A second application, outside commerce
 - [ ] Automatic dupe generation from an app's API
 - [ ] DupeBench: a public fidelity benchmark for simulations

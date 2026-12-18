@@ -144,8 +144,8 @@ def report(real: Timing, dupe: Timing, scaling: dict[int, float]) -> str:
                  med(real, "reset") / med(dupe, "reset")), "",
              "| dupe processes | total steps/s (full episodes) |", "|---|---|"]
     lines += [f"| {n} | {v:,.0f} |" for n, v in scaling.items()]
-    lines += ["", "Read with care: the dupe runs in the caller's process and returns only IDs; the real app is called over HTTP "
-              "through Docker, returns full objects, and runs in development mode (`medusa develop`), which may be slower "
+    lines += ["", "Read with care: the dupe runs in the caller's process; the real app is called over HTTP through Docker "
+              "and runs in development mode (`medusa develop`), which may be slower "
               "than production. One laptop, small store."]
     return "\n".join(lines) + "\n"
 
