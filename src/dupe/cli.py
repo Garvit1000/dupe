@@ -356,6 +356,16 @@ def rescore(replica: list[Path] = typer.Option([], help="Simulator file(s) to sc
     typer.echo(text + f"({time.perf_counter() - t0:.1f}s, no real-app calls) report: {report}")
 
 
+@app.command("speed-bench")
+def speed_bench(budget: float = typer.Option(30.0, help="Seconds to spend on the real app (at least one pass over the core tasks)."),
+                workers: list[int] = typer.Option([1, 2, 4, 8], help="Dupe process counts for the scaling test."),
+                report: Path = typer.Option(Path("experiments/reports/speed.md"))) -> None:
+    """Steps per second of the dupe vs the real app on the same correct episodes."""
+    from dupe.conform.speed import run
+
+    typer.echo(run(budget, workers, report, log=typer.echo) + f"report: {report}")
+
+
 @app.command("tasks-export")
 def tasks_export(out: Path = typer.Option(Path("tasks/medusa_s1.json"))) -> None:
     """Export the task suite as JSON (goal, difficulty, targeted rules, reference solution) for external pipelines."""
