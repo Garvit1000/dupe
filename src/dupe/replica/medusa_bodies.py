@@ -178,8 +178,8 @@ class MedusaBodies:
         new_credit = sum(c["amount"] for c in m["credit_lines"] if c["metadata"]["created_in_version"] == version)
         difference = order["total"] - (paid - refunded)
         original = m["original_total"]
-        if pending and m["change"]:  # a live preview starts from the order as it is now
-            original = self._value(order_id)
+        if pending and m["change"]:  # a live preview starts from the order as it is now, with no new credits
+            original, new_credit = self._value(order_id), 0
         else:  # the stored summary already deducts confirmed return requests
             difference -= sum(r["unit_price"] * r["return_requested_quantity"] for r in self._priced(order_id))
         summary: Row = {}
