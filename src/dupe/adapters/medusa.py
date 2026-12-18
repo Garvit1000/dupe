@@ -239,3 +239,30 @@ def build_seed(d: MedusaDriver, seed_id: str) -> dict[str, Any]:
     SEEDS_DIR.mkdir(parents=True, exist_ok=True)
     seed_path(seed_id).write_text(json.dumps(seed, indent=2) + "\n")
     return seed
+
+
+def record_seed_bodies(d: MedusaDriver, seed_id: str) -> Path:
+    """Save the real response bodies of the untouched seed state; replicas use them as templates (medusa_bodies.py)."""
+    def ok(method: str, path: str, body: dict | None = None) -> Any:
+        r = d.call(Action(method=method, path=path, body=body, label="seed_bodies"))
+        if r.status >= 400:
+            raise RuntimeError(f"{method} {path} failed: {r.status} {r.body}")
+        return r.body
+
+    d.reset(seed_id)
+    numbers = sorted(k[1:] for k in d.bindings if re.fullmatch(r"o\d+", k))
+    out: dict[str, Any] = {"orders": {}, "user_id": ok("GET", "/admin/users/me")["user"]["id"],
+                           "stock_locations": ok("GET", "/admin/stock-locations")["stock_locations"]}
+    for n in numbers:
+        out["orders"][d.bindings[f"o{n}"]] = {"admin": ok("GET", f"/admin/orders/{{o{n}}}")["order"],
+                                              "preview": ok("GET", f"/admin/orders/{{o{n}}}/preview")["order"],
+                                              "payment": ok("GET", f"/admin/payments/{{p{n}}}")["payment"]}
+    for n in numbers:  # this shape only appears when a return is opened; the reset below undoes it
+        core = ok("POST", "/admin/returns", {"order_id": f"{{o{n}}}", "location_id": "{loc1}"})["order"]
+        preview = ok("GET", f"/admin/orders/{{o{n}}}/preview")["order"]
+        out["orders"][d.bindings[f"o{n}"]].update(core={**core, "order_change": None},
+                                                  summary_id=preview["order_change"]["order"]["summary"][0]["id"])
+    d.reset(seed_id)
+    path = SEEDS_DIR / f"{seed_id}.bodies.json"
+    path.write_text(json.dumps(out, indent=1) + "\n")
+    return path

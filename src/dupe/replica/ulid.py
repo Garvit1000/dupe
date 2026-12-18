@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import random
 import re
+from datetime import datetime, timezone
 
 ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"  # Crockford base32: no I, L, O, U; sorts in ASCII order
 _ULID = re.compile(r"_([0-7][0-9A-HJKMNP-TV-Z]{25})\b")
@@ -38,6 +39,14 @@ class UlidGenerator:
         self._random = random.Random(seed)
         self._ms = _time_ms(newest) + self._random.randint(60_000, 3_600_000)
 
+    def tick(self) -> None:
+        """Time passes between two requests."""
+        self._ms += self._random.randint(200, 3_000)
+
+    def now(self) -> str:
+        """The same clock as a timestamp, so created_at agrees with the time inside an ID, as in the real app."""
+        return datetime.fromtimestamp(self._ms / 1000, timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
     def new(self, prefix: str) -> str:
-        self._ms += self._random.randint(5, 3_000)
+        self._ms += self._random.randint(1, 12)
         return f"{prefix}_{_encode(self._ms, 10)}{_encode(self._random.getrandbits(80), 16)}"
