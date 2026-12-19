@@ -96,6 +96,26 @@ def build_submit(run: Path) -> None:
     typer.echo(json.dumps(Build(run).submit(), indent=1))
 
 
+@app.command("exam")
+def exam(name: str, dupe: Path = typer.Option(None, help="Another dupe to examine; default: the AI-built one of this app.")) -> None:
+    """Score a dupe on recordings of a store its writer never saw. Needs no real app."""
+    from dupe.build.feedback import render
+    from dupe.build.judge import judge, load_tests
+    from dupe.conform.bodies import score_files
+    from dupe.conform.evaluate import load_replica_class
+
+    folder = Path(os.environ.get("DUPE_APPS_DIR", "apps")) / name
+    recordings = folder / "exam.jsonl.gz"
+    cls = load_replica_class(dupe or folder / "dupe.py")
+    v, b = judge(cls, load_tests([recordings])), score_files(cls(), [recordings])
+    typer.echo(f"full answers equal to the real app: {sum(b.matching.values())} of {sum(b.responses.values())}"
+               + (f" ({b.diverged} sequences stopped early)" if b.diverged else ""))
+    typer.echo(f"strict tests passed (status, error, database rows and answer): {len(v.passed)} of {v.total}"
+               + (f" ({v.bad_cuts} more set aside: right in the full recording, wrong only in the shortened test)" if v.bad_cuts else ""))
+    if v.mistakes:
+        typer.echo(render(v, 5))
+
+
 @app.command("app-base")
 def app_base(name: str, force: bool = typer.Option(False, help="Replace an existing base.")) -> None:
     """Save the freshly installed app as the base of all its seeds."""

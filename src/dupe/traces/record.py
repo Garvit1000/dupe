@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import time
 from pathlib import Path
 
@@ -32,4 +33,5 @@ def append_jsonl(path: Path, trace: Trace) -> None:
 
 
 def read_jsonl(path: Path) -> list[Trace]:
-    return [Trace.model_validate_json(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    text = gzip.decompress(path.read_bytes()).decode("utf-8") if path.suffix == ".gz" else path.read_text(encoding="utf-8")
+    return [Trace.model_validate_json(line) for line in text.splitlines() if line.strip()]

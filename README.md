@@ -34,7 +34,8 @@ using the real application as the judge.
 - **Verified.** In a 1,050-trajectory test, a frozen dupe gave the same pass/fail verdict as the real app 99.9% of the time.
 - **Fast.** About 1,900 steps per second in one process, with resets in about 0.1 ms. On the same episodes that is roughly
   300x faster than the real app.
-
+- **Built by an AI.** An AI model wrote dupes of three real apps from recordings alone. On stores it had never seen, all 1,300
+  answers were identical to the real app's. [Check it yourself](#dupes-written-by-an-ai).
 - **Realistic.** Responses are full Medusa objects, not stubs: 98.9% of bodies matched the real app in every value on
   recordings the dupe had never seen.
 - **Reproducible.** Every episode starts from the same state, and the same seed gives the same IDs and timestamps.
@@ -108,8 +109,48 @@ bash scripts/e2e_medusa.sh --fresh
 
 ## Results
 
-The first target is Medusa 2.24.1: order, payment and return workflows. Every verdict below is graded by the
-**real application**.
+### Dupes written by an AI
+
+The `dupe` builder records a real app, choosing the requests that teach the most. An AI model (Claude) gets those recordings,
+the starting data and the test results, and writes the dupe from an empty file. It was told to use nothing outside that folder, and its
+commands were checked afterwards. It has no access to the app, its source code or its documentation.
+
+The exam is a new store with other data, recorded from the real app, never shown to the writer and opened once:
+
+| App | What it is | Full answers identical | Strict tests passed | Same exam before the repair round |
+|---|---|---|---|---|
+| [listmonk](https://github.com/knadh/listmonk) 6.2.0 | Newsletters | **400/400** | 188/188 | no repair needed |
+| [Vikunja](https://github.com/go-vikunja/vikunja) 2.9.1 | To-do lists | **400/400** | 225/225 | 174/225 |
+| [Medusa](https://github.com/medusajs/medusa) 2.24.1 | Online shop | **500/500** | 340/353 | 64/362 |
+
+| App | Recorded requests it learned from | Lines of code | Writing time | Tokens, about |
+|---|---|---|---|---|
+| listmonk | 1,500 | 408 | 3 min | 175,000 |
+| Vikunja | 2,550 | 420 | 7 min | 211,000 |
+| Medusa | 5,260 | 837 | 17 min | 256,000 |
+
+*An answer is identical when every value matches, apart from generated times and random IDs. A strict test also compares the
+status, the error and the changed database rows.*
+
+Run the exams yourself. They replay recordings, so no real app is needed:
+
+```bash
+docker compose -f docker-compose.dev.yml run --rm dev uv run --extra dev dupe exam vikunja   # or listmonk, medusa
+```
+
+- **A perfect score on familiar data means little.** Vikunja and Medusa first passed every hidden test on the stores they were
+  trained on, then failed on a new one: Vikunja's dupe had to guess who a project is shared with, and Medusa's had never seen
+  a decimal price. Each got recordings of that failure and one more round, and was then examined on yet another store.
+- **Medusa's 13 missed tests** are one case. Medusa leaves a deleted row beside the live one, and our database reader picked the
+  deleted one. On the real app the live row agrees with the dupe, but we count the tests as scored. Nine more tests were set
+  aside because shortening the recording broke them; the dupe is right in the full recording.
+- **What this does not show.** The dupes cover the 16 to 18 kinds of request we recorded, not whole apps. All three apps are open
+  source, so the model may know them from training.
+
+### The reference dupe
+
+The sections below are about dupe v4, the default for training and evaluating agents. It was written by hand and repaired
+against the real app. It covers Medusa 2.24.1: order, payment and return workflows. Every verdict is graded by the **real application**.
 
 ### Fidelity
 
@@ -228,6 +269,8 @@ flowchart LR
 | `dupe conform` | Replay recorded real behaviour on a simulation and report differences |
 | `dupe conform-bodies` | Compare full responses with recorded real ones, value by value |
 | `dupe record` | Record the real app, choosing requests where most can be learned |
+| `dupe build-init`, `build-check`, `build-submit` | Prepare a writer's folder, test its dupe, decide whether it is accepted |
+| `dupe exam` | Score an AI-built dupe on a store its writer never saw |
 | `dupe shrink` | Reduce a failing sequence to a minimal example |
 | `dupe repair` | Run the model-driven repair loop |
 | `dupe mutate-bench` | Generate trajectories and grade them on the real app |
@@ -246,20 +289,22 @@ src/dupe/
   replica/    the simulations (v4 is the default)
   conform/    comparison, shrinking, benchmarks
   synth/      repair loop
+  explore/    recorder that picks the next request
+  build/      the dupe builder: writer's folder, tests, acceptance
   envs/       tasks, Gymnasium environment, HTTP server
-apps/medusa/  the reference application and its seed state
+apps/<app>/   medusa, listmonk, vikunja: setup, starting data, AI-built dupe (dupe.py) and its exam
 tests/        unit tests and recorded golden sequences
 ```
 
 ## Limitations
 
-- One application and a scoped set of workflows so far.
-- The results above are from one store. On a second store that v4 was never adjusted for (other prices, quantities and stock,
+- Three applications and a scoped set of requests in each. Tasks with rewards exist for Medusa only.
+- The v4 results are from one store. On a second store that v4 was never adjusted for (other prices, quantities and stock,
   an order with two products), 82% of 542 responses matched in every value. The causes are few, such as a missing
-  "not enough stock" rule. Closing this gap automatically is what the dupe builder, now in progress, is for.
+  "not enough stock" rule. The AI-built Medusa dupe does not have this gap.
 - `GET` query options (`fields`, filters, paging) and other routes are not modelled, so an agent that explores beyond the
   covered workflows can tell a dupe from the real app.
-- The first version of the Medusa dupe was written by hand. Generating one automatically is on the roadmap.
+- Choosing which requests and database tables of an app matter is still done by hand, and so are the starting stores.
 - We have not yet shown that training on a dupe improves an agent on the real app.
 
 ## Roadmap
@@ -272,8 +317,10 @@ tests/        unit tests and recorded golden sequences
 - [x] Speed benchmark
 - [x] Full response bodies, compared value by value
 - [ ] `GET` query options
-- [ ] A second application, outside commerce
-- [ ] Automatic dupe generation from an app's API
+- [x] Two applications outside commerce
+- [x] Dupes written by an AI from recordings
+- [ ] Choosing an app's requests and starting data automatically
+- [ ] Tasks and rewards for the AI-built dupes
 - [ ] DupeBench: a public fidelity benchmark for simulations
 - [ ] Evidence that training on a dupe transfers to the real app
 
@@ -299,4 +346,4 @@ docker compose -f docker-compose.dev.yml run --rm dev uv run --extra dev pytest
 
 ## License
 
-[Apache 2.0](LICENSE). Medusa is a separate project with its own license; Dupe is not affiliated with it.
+[Apache 2.0](LICENSE). Medusa, listmonk and Vikunja are separate projects with their own licenses; Dupe is not affiliated with them.

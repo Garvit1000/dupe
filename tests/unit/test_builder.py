@@ -268,3 +268,12 @@ def test_the_writer_sees_dates_that_mean_something(shop):
     t = load_tests([shop.parent / "train.jsonl"])[0]
     assert shorten('{"at": "2026-12-19T10:00:00.12Z", "b": "2026-12-19T10:00:00+00:00", "never": "0001-01-01T00:00:00Z", "send": "2032-03-01T09:00:00Z"}', t) == (
         '{"at": <time>, "b": <time>, "never": "0001-01-01T00:00:00Z", "send": "2032-03-01T09:00:00Z"}')
+
+
+@pytest.mark.parametrize("name", ["listmonk", "vikunja", "medusa"])
+def test_the_published_dupes_give_every_answer_of_their_exam(name):
+    from dupe.conform.bodies import score_files
+    from dupe.conform.evaluate import load_replica_class
+
+    b = score_files(load_replica_class(Path(f"apps/{name}/dupe.py"))(), [Path(f"apps/{name}/exam.jsonl.gz")])
+    assert b.diverged == 0 and sum(b.matching.values()) == sum(b.responses.values()) >= 400
