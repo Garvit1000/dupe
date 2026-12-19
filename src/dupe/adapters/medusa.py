@@ -51,8 +51,9 @@ def load_seed(seed_id: str) -> dict[str, Any]:
     return json.loads(seed_path(seed_id).read_text())
 
 
-def _checkout(d: MedusaDriver, variant_id: str, quantity: int, email: str) -> str:
-    """Create an order through the storefront API (payment authorized, not captured). Returns order id."""
+def _checkout(d: MedusaDriver, items: list[tuple[str, int]], email: str, shipping: int = 0) -> str:
+    """Create an order through the storefront API (payment authorized, not captured). `items` = (variant id, quantity).
+    Returns order id."""
     def ok(action: Action) -> Any:
         r = d.call(action)
         if r.status >= 400:
@@ -61,13 +62,13 @@ def _checkout(d: MedusaDriver, variant_id: str, quantity: int, email: str) -> st
 
     region = ok(Action(method="GET", path="/store/regions", actor="store", label="regions"))["regions"][0]["id"]
     cart = ok(Action(method="POST", path="/store/carts", actor="store", label="create_cart", body={
-        "region_id": region, "email": email, "items": [{"variant_id": variant_id, "quantity": quantity}]}))["cart"]["id"]
+        "region_id": region, "email": email, "items": [{"variant_id": v, "quantity": q} for v, q in items]}))["cart"]["id"]
     addr = {"first_name": "Seed", "last_name": "Buyer", "address_1": "1 Main St", "city": "Berlin",
             "country_code": "de", "postal_code": "10115"}
     ok(Action(method="POST", path=f"/store/carts/{cart}", actor="store", label="set_address",
               body={"shipping_address": addr, "billing_address": addr}))
     option = ok(Action(method="GET", path="/store/shipping-options", actor="store", label="shipping_options",
-                       params={"cart_id": cart}))["shipping_options"][0]["id"]
+                       params={"cart_id": cart}))["shipping_options"][shipping]["id"]
     ok(Action(method="POST", path=f"/store/carts/{cart}/shipping-methods", actor="store", label="add_shipping",
               body={"option_id": option}))
     pc = ok(Action(method="POST", path="/store/payment-collections", actor="store", label="payment_collection",
@@ -80,38 +81,71 @@ def _checkout(d: MedusaDriver, variant_id: str, quantity: int, email: str) -> st
     return done["order"]["id"]
 
 
+# What each seed holds. items: (product slot, quantity); slot n is the n-th variant with tracked stock.
+# s2 exists to catch dupes that memorise s1: three orders, one with two products, four prices, little stock.
+SEEDS: dict[str, dict[str, Any]] = {
+    "s1": {"description": "o1: 3 units of v1, payment authorized, not fulfilled. o2: 2 units of v2, same state (unrelated order).",
+           "products": {0: {}, 1: {}},
+           "orders": [{"items": [(0, 3)]}, {"items": [(1, 2)]}]},
+    "s2": {"description": "o1: 5 units at 19 and 2 at 45 (two products). o2: 1 unit at 27. o3: 4 units at 68. Payments authorized, "
+                          "nothing fulfilled, little stock.",
+           "products": {4: {"price": 19, "stock": 9}, 9: {"price": 45, "stock": 2}, 12: {"price": 27, "stock": 40},
+                        17: {"price": 68, "stock": 6}},
+           "orders": [{"items": [(4, 5), (9, 2)]}, {"items": [(12, 1)], "shipping": 1}, {"items": [(17, 4)]}],
+           "values": {"amount": [1, 19, 45, 68, 195, 196, 999], "quantity": [1, 2, 4, 5, 6]}},
+}
+
+
 def build_seed(d: MedusaDriver, seed_id: str) -> dict[str, Any]:
-    """Seed "s1": two authorized orders on different variants (o1 = 3 units, o2 = 2 units, unrelated).
+    """Build a seed from its plan in SEEDS, through the real storefront and admin API.
 
     Starts from the base template (fresh Medusa after migrations + demo products), so seeds are reproducible.
     """
+    plan = SEEDS[seed_id]
     if not d.db.has_snapshot(BASE_TEMPLATE):
         raise LookupError(f"run `dupe medusa-base` on a freshly booted Medusa first ({BASE_TEMPLATE} missing)")
     d.db.restore(BASE_TEMPLATE)
     d.wait_ready()
 
     variants = d.db.query(
-        "SELECT pv.id FROM product_variant pv JOIN product_variant_inventory_item pvi ON pvi.variant_id = pv.id "
-        "WHERE pv.deleted_at IS NULL ORDER BY pv.id LIMIT 2")
-    v1, v2 = variants[0]["id"], variants[1]["id"]
-    o1 = _checkout(d, v1, 3, "buyer1@example.com")
-    o2 = _checkout(d, v2, 2, "buyer2@example.com")
-
-    def order_refs(order_id: str, n: int) -> dict[str, str]:
-        r = d.call(Action(method="GET", path=f"/admin/orders/{order_id}", label="get_order",
-                          params={"fields": "id,*items,*payment_collections.payments"}))
-        o = r.body["order"]
-        return {f"o{n}": order_id, f"li{n}": o["items"][0]["id"],
-                f"pc{n}": o["payment_collections"][0]["id"], f"p{n}": o["payment_collections"][0]["payments"][0]["id"]}
-
+        "SELECT pv.id, pv.product_id, pvi.inventory_item_id FROM product_variant pv "
+        "JOIN product_variant_inventory_item pvi ON pvi.variant_id = pv.id WHERE pv.deleted_at IS NULL ORDER BY pv.id")
     loc = d.db.query("SELECT id FROM stock_location WHERE deleted_at IS NULL ORDER BY id LIMIT 1")[0]["id"]
-    bindings = {**order_refs(o1, 1), **order_refs(o2, 2), "v1": v1, "v2": v2, "loc1": loc}
+
+    def admin(path: str, body: dict) -> None:
+        r = d.call(Action(method="POST", path=path, body=body, label="seed_setup"))
+        if r.status >= 400:
+            raise RuntimeError(f"{path} failed: {r.status} {r.body}")
+
+    bindings: dict[str, str] = {}
+    for n, (slot, setup) in enumerate(plan["products"].items(), 1):
+        v = variants[slot]
+        bindings[f"v{n}"] = v["id"]
+        if "price" in setup:
+            admin(f"/admin/products/{v['product_id']}/variants/{v['id']}",
+                  {"prices": [{"currency_code": c, "amount": setup["price"]} for c in ("eur", "usd")]})
+        if "stock" in setup:
+            admin(f"/admin/inventory-items/{v['inventory_item_id']}/location-levels/{loc}", {"stocked_quantity": setup["stock"]})
+
+    groups = []
+    for n, o in enumerate(plan["orders"], 1):
+        oid = _checkout(d, [(variants[slot]["id"], q) for slot, q in o["items"]], f"buyer{n}@example.com", o.get("shipping", 0))
+        r = d.call(Action(method="GET", path=f"/admin/orders/{oid}", label="get_order",
+                          params={"fields": "id,*items,*payment_collections.payments"}))
+        order = r.body["order"]
+        lines = {i["variant_id"]: i["id"] for i in order["items"]}
+        items = {f"li{n}" + ("" if k == 0 else "bcd"[k - 1]): lines[variants[slot]["id"]] for k, (slot, _) in enumerate(o["items"])}
+        pc = order["payment_collections"][0]
+        bindings.update({f"o{n}": oid, **items, f"pc{n}": pc["id"], f"p{n}": pc["payments"][0]["id"]})
+        groups.append({"order": f"o{n}", "item": list(items), "payment": f"p{n}"})
+    bindings["loc1"] = loc
+
     template = f"dupe_seed_{seed_id}"
     d.db.snapshot(template)
     d.wait_ready()
-    seed = {"seed_id": seed_id, "template": template, "app": "medusa", "app_version": "2.24.1",
-            "description": "o1: 3 units of v1, payment authorized, not fulfilled. o2: 2 units of v2, same state (unrelated order).",
-            "bindings": bindings}
+    seed = {"seed_id": seed_id, "template": template, "app": "medusa", "app_version": APP.version,
+            "description": plan["description"], "bindings": bindings, "groups": groups,
+            **({"values": plan["values"]} if "values" in plan else {})}
     SEEDS_DIR.mkdir(parents=True, exist_ok=True)
     seed_path(seed_id).write_text(json.dumps(seed, indent=2) + "\n")
     return seed

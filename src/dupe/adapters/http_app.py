@@ -90,7 +90,7 @@ class HttpAppDriver:
     def observe(self) -> Observation:
         return Observation(entities=self.db.observe())
 
-    def settle(self, timeout_s: float = 2.0, interval_s: float = 0.25) -> None:
+    def settle(self, timeout_s: float = 2.0, interval_s: float = 0.15) -> None:
         """Wait until two consecutive observations are identical (async effects done) or time out."""
         deadline = time.monotonic() + timeout_s
         prev = canonicalize(self.db.observe(), self.app.ids)

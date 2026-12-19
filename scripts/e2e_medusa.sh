@@ -45,7 +45,9 @@ fi
 if [ -z "$($PSQL "select 1 from pg_database where datname='dupe_seed_s1'")" ] || [ "${1:-}" = "--fresh" ]; then
   $DUPE medusa-seed --seed-id s1 >/dev/null && $DUPE medusa-seed-state --seed-id s1 >/dev/null \
     && $DUPE medusa-seed-bodies --seed-id s1 >/dev/null \
-    && pass "seed s1 built (2 orders via real checkout)" || fail "seed s1"
+    && $DUPE medusa-seed --seed-id s2 >/dev/null && $DUPE medusa-seed-state --seed-id s2 >/dev/null \
+    && $DUPE medusa-seed-bodies --seed-id s2 >/dev/null \
+    && pass "seeds s1 and s2 built (2 orders via real checkout)" || fail "seed s1"
 else
   pass "seed s1 exists"
 fi
