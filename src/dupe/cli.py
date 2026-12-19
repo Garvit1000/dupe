@@ -52,6 +52,25 @@ def app_check(name: str, seed_id: str = typer.Option("", help="Also reset to thi
     typer.echo("app file matches the running app")
 
 
+@app.command()
+def record(name: str, seed_id: str = "s1", budget: int = typer.Option(500, help="Requests to spend on the real app."),
+           out: Path = typer.Option(..., help="JSONL file for the recordings; must not exist yet."),
+           rng: int = typer.Option(0, help="Seed of the recorder's own choices.")) -> None:
+    """Record how the real app behaves, spending requests where most can be learned (see dupe.explore.smart)."""
+    from dupe.adapters.http_app import HttpAppDriver, load_seed_file
+    from dupe.app import load_app
+    from dupe.explore.smart import Recorder
+    from dupe.traces.record import append_jsonl
+
+    if out.exists():
+        raise typer.BadParameter(f"{out} exists already")
+    spec = load_app(name)
+    rec = Recorder(spec, load_seed_file(spec, seed_id), seed_id, lambda: HttpAppDriver(spec), rng_seed=rng, settle_s=1.0)
+    st = rec.run(budget, lambda t: append_jsonl(out, t), log=typer.echo)
+    typer.echo(f"{st.requests} requests in {st.sequences} sequences ({st.seconds:.0f}s): {st.situations} situations, "
+               f"{st.outcomes} different outcomes -> {out}")
+
+
 @app.command("medusa-base")
 def medusa_base(force: bool = typer.Option(False, help="Overwrite an existing base snapshot.")) -> None:
     """Snapshot the current (freshly booted) Medusa database as the base for all seeds."""

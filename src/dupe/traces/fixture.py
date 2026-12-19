@@ -20,7 +20,8 @@ def fixture_from_trace(trace: Trace, scope: dict[str, TableScope], ids: IdFormat
     """`error_text` reads the message out of a failed response; by default its "message" field."""
     # Seed-state IDs are named by structural role, so fixtures stay valid across fresh boots of the app;
     # IDs created during the trace are numbered by first appearance.
-    c = Canonicalizer(ids, premap=role_labels(trace.steps[0].before.entities if trace.steps else {}, ids.full))
+    start = trace.start or (trace.steps[0].before if trace.steps else None)
+    c = Canonicalizer(ids, premap=role_labels(start.entities if start else {}, ids.full))
     steps = []
     for s in trace.steps:
         changes = diff(s.before.entities, s.after.entities, scope)

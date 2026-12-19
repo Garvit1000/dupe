@@ -59,4 +59,5 @@ class Trace(BaseModel):
     seed_id: str
     sequence_id: str
     steps: list[Step] = Field(default_factory=list)
+    start: Observation | None = None  # the seed state, if the first step here was not the first one played (see traces/cases.py)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
