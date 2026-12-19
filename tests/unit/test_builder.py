@@ -260,3 +260,11 @@ def test_a_refused_request_that_mattered_is_named_and_not_held_against_a_right_d
     forgetful.write_text(queue.replace("        self.n = getattr_n(self) + 1\n", "").replace('        o["refunded"] +=', '        self.n += 1\n        o["refunded"] +='))
     wrong = judge(load_replica_class(forgetful), tests, workers=1)
     assert wrong.mistakes and "left out here" in render(wrong)
+
+
+def test_the_writer_sees_dates_that_mean_something(shop):
+    from dupe.build.workspace import shorten
+
+    t = load_tests([shop.parent / "train.jsonl"])[0]
+    assert shorten('{"at": "2026-12-19T10:00:00.12Z", "b": "2026-12-19T10:00:00+00:00", "never": "0001-01-01T00:00:00Z", "send": "2032-03-01T09:00:00Z"}', t) == (
+        '{"at": <time>, "b": <time>, "never": "0001-01-01T00:00:00Z", "send": "2032-03-01T09:00:00Z"}')

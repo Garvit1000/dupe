@@ -56,14 +56,14 @@ class Dupe(Replica):
 
 ## How it is judged
 Recordings of the real app are replayed as short tests. In each test every request must match in all of these:
-status, error type and text, changes to the watched rows, and **every value of the full answer**. {id_rule} Times only have
-to be times. A refused request answers `{error_shape}`; `error_body` already builds that. Whatever the real app does is right, even when it
+status, error type and text, changes to the watched rows, and **every value of the full answer**. {id_rule} Times the
+app makes itself (now) only have to be times of today; any other date must be equal. A refused request answers `{error_shape}`; `error_body` already builds that. Whatever the real app does is right, even when it
 looks like a bug. Hidden tests, partly from situations you have not seen, decide whether a version is accepted.
 
 ## Reading the observations
 Answers are long and mostly repeat themselves, so each example lists only what differs from an answer you already have: `~` changed,
 `+` added, `-` missing. "The first GET ..." is in `self.seed["reads"]`, so you can build answers from it the same way. {twins}
-IDs are shown as symbols or numbered in order of appearance (`ordch_#1`), times as <time>. The complete answers are in answers/; open one only when the short form is not enough.
+IDs are shown as symbols or numbered in order of appearance (`ordch_#1`), times the app made itself as <time> (other dates are shown, and must be equal). The complete answers are in answers/; open one only when the short form is not enough.
 
 ## Rules
 - Find the rule behind the examples; never handle a single example. Prices, quantities and the number of orders or products
@@ -102,6 +102,9 @@ def readable(text: str, test: Test) -> str:
     return re.sub(r"<r:[0-9a-f]+(?:\.\d+)?>", lambda m: table.get(m.group(0), m.group(0)), text)
 
 
+GENERATED_TIME = re.compile(r'"202[5-9]-\d{2}-\d{2}[T ][0-9:.]+(?:Z|[+-]\d{2}:?\d{2})?"')
+
+
 def shorten(text: str, test: Test) -> str:
     """IDs as their symbol or as prefix_#1, prefix_#2 in order of appearance, and times as <time>: long, and only their identity matters."""
     app = load_app(test.trace.app)
@@ -123,7 +126,8 @@ def shorten(text: str, test: Test) -> str:
             known[v] = f"{prefix}_#{counts[prefix]}"
         return known[v]
 
-    return re.sub(r"\"\d{4}-\d{2}-\d{2}T[0-9:.]+Z?\"", "<time>", app.ids.embedded.sub(name, text))
+    # only times the app made itself; a chosen date or the year 0001 is information
+    return GENERATED_TIME.sub("<time>", app.ids.embedded.sub(name, text))
 
 
 def _change_text(c: dict[str, Any]) -> str:
