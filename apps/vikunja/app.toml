@@ -1,0 +1,144 @@
+# Vikunja 2.9.1: projects and tasks.
+name = "vikunja"
+version = "2.9.1"
+
+[http]
+base_url = "http://host.docker.internal:3456"
+ready = { path = "/api/v1/projects" }
+
+[database]
+admin_dsn = "postgresql://vikunja:vikunja@host.docker.internal:5435/postgres"
+name = "vikunja"
+
+[auth.admin]     # local test instance only; the two users are registered in the base state (see README.md)
+request = { method = "POST", path = "/api/v1/login", body = { username = "dupeadmin", password = "dupe-local-only" } }
+token = "token"
+header = "Authorization"
+value = "Bearer {token}"
+after_reset = true
+
+[ids]
+style = "serial"
+numbers_in_body = true
+
+[errors]
+type = "code"
+message = "message"
+
+[tables]
+projects = { columns = ["id", "title", "parent_project_id", "is_archived", "deleted_at"] }
+tasks = { columns = ["id", "title", "project_id", "done", "done_at", "due_date", "repeat_after", "priority", "percent_done", "index", "deleted_at"] }
+task_relations = { columns = ["id", "task_id", "other_task_id", "relation_kind"] }
+label_tasks = { columns = ["id", "task_id", "label_id"] }
+task_assignees = { columns = ["id", "task_id", "user_id"] }
+task_comments = { columns = ["id", "comment", "task_id", "author_id"] }
+task_buckets = { columns = ["bucket_id", "task_id", "project_view_id"], key = ["task_id", "project_view_id"] }
+
+[entities]
+task = []
+project = []
+label = []
+user = []
+comment = []
+
+[values]
+title = ["Call the plumber", ""]
+done = [true, false]
+priority = [0, 4]
+percent = [0, 0.5, 1]
+relation = ["subtask", "blocking", "related", "nonsense"]
+archived = [true, false]
+
+[[operations]]
+name = "create_task"
+method = "PUT"
+path = "/api/v1/projects/{project}/tasks"
+body = { title = "{title}", priority = "{priority}" }
+creates = { entity = "task", symbol = "t_new", path = "id" }
+
+[[operations]]
+name = "set_done"
+path = "/api/v1/tasks/{task}"
+body = { done = "{done}" }
+
+[[operations]]
+name = "edit_task"
+path = "/api/v1/tasks/{task}"
+body = { title = "{title}", priority = "{priority}", percent_done = "{percent}" }
+
+[[operations]]
+name = "move_task"
+path = "/api/v1/tasks/{task}"
+body = { title = "Moved", project_id = "{project}" }
+
+[[operations]]
+name = "delete_task"
+method = "DELETE"
+path = "/api/v1/tasks/{task}"
+
+[[operations]]
+name = "get_task"
+method = "GET"
+path = "/api/v1/tasks/{task}"
+
+[[operations]]
+name = "add_label"
+method = "PUT"
+path = "/api/v1/tasks/{task}/labels"
+body = { label_id = "{label}" }
+
+[[operations]]
+name = "remove_label"
+method = "DELETE"
+path = "/api/v1/tasks/{task}/labels/{label}"
+
+[[operations]]
+name = "assign_user"
+method = "PUT"
+path = "/api/v1/tasks/{task}/assignees"
+body = { user_id = "{user}" }
+
+[[operations]]
+name = "unassign_user"
+method = "DELETE"
+path = "/api/v1/tasks/{task}/assignees/{user}"
+
+[[operations]]
+name = "relate_tasks"
+method = "PUT"
+path = "/api/v1/tasks/{task}/relations"
+body = { other_task_id = "{task_2}", relation_kind = "{relation}" }
+
+[[operations]]
+name = "unrelate_tasks"
+method = "DELETE"
+path = "/api/v1/tasks/{task}/relations/{relation}/{task_2}"
+
+[[operations]]
+name = "comment_task"
+method = "PUT"
+path = "/api/v1/tasks/{task}/comments"
+body = { comment = "{title}" }
+creates = { entity = "comment", symbol = "k_new", path = "id" }
+
+[[operations]]
+name = "create_project"
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "{title}", parent_project_id = "{project}" }
+creates = { entity = "project", symbol = "p_new", path = "id" }
+
+[[operations]]
+name = "archive_project"
+path = "/api/v1/projects/{project}"
+body = { title = "Renamed", is_archived = "{archived}" }
+
+[[operations]]
+name = "delete_project"
+method = "DELETE"
+path = "/api/v1/projects/{project}"
+
+[[operations]]
+name = "get_project"
+method = "GET"
+path = "/api/v1/projects/{project}"

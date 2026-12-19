@@ -29,10 +29,14 @@ class _Clock:
         return datetime.fromtimestamp(self._ms / 1000, timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
+    def uuid(self) -> str:
+        return str(uuid.UUID(int=self._random.getrandbits(128), version=4))
+
+
 class UuidGenerator(_Clock):
     def new(self, prefix: str = "") -> str:
         self._ms += 1
-        return prefix + str(uuid.UUID(int=self._random.getrandbits(128), version=4))
+        return prefix + self.uuid()
 
 
 class SerialGenerator(_Clock):

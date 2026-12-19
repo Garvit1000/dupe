@@ -1,0 +1,82 @@
+description = "Two projects (one shared with mia), four tasks: two open, one done, one with a subtask relation. Two labels."
+bindings = { me = 1, mia = 2 }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "House" }
+bind = { p1 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "Garden" }
+bind = { p2 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p1}/users"
+body = { username = "mia", permission = 1 }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/labels"
+body = { title = "urgent" }
+bind = { b1 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/labels"
+body = { title = "someday" }
+bind = { b2 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p1}/tasks"
+body = { title = "Paint wall", priority = 3 }
+bind = { t1 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p1}/tasks"
+body = { title = "Buy paint" }
+bind = { t2 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p2}/tasks"
+body = { title = "Plant tree" }
+bind = { t3 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p2}/tasks"
+body = { title = "Water lawn", repeat_after = 86400, due_date = "2031-06-01T08:00:00Z" }
+bind = { t4 = "id" }
+
+[[steps]]
+method = "POST"
+path = "/api/v1/tasks/{t3}"
+body = { title = "Plant tree", done = true }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t1}/relations"
+body = { other_task_id = "{t2}", relation_kind = "subtask" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t1}/labels"
+body = { label_id = "{b1}" }
+
+[[groups]]
+task = ["t1", "t2"]
+project = "p1"
+label = "b1"
+user = "mia"
+
+[[groups]]
+task = ["t3", "t4"]
+project = "p2"
+label = "b2"
+user = "me"

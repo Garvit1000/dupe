@@ -1,0 +1,73 @@
+description = "Two lists, three subscribers (one blocklisted), three campaigns: a draft, a scheduled and a finished one."
+[[steps]]
+method = "POST"
+path = "/api/lists"
+body = { name = "Weekly news", type = "public", optin = "single", tags = ["news"] }
+bind = { l1 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/lists"
+body = { name = "Partners", type = "private", optin = "single" }
+bind = { l2 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/subscribers"
+body = { email = "ana@example.com", name = "Ana Cruz", status = "enabled", lists = ["{l1}", "{l2}"], attribs = { city = "Lisbon" } }
+bind = { u1 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/subscribers"
+body = { email = "raj@example.com", name = "Raj Iyer", status = "enabled", lists = ["{l2}"] }
+bind = { u2 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/subscribers"
+body = { email = "mia@example.com", name = "Mia Fox", status = "blocklisted", lists = ["{l1}"] }
+bind = { u3 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/campaigns"
+body = { name = "May issue", subject = "News in May", lists = ["{l1}"], type = "regular", content_type = "plain", body = "Dear reader", messenger = "email" }
+bind = { c1 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/campaigns"
+body = { name = "Partner day", subject = "Join us", lists = ["{l1}", "{l2}"], type = "regular", content_type = "plain", body = "Save the date", messenger = "email", send_at = "2032-03-01T09:00:00Z" }
+bind = { c2 = "data.id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/campaigns/{c2}/status"
+body = { status = "scheduled" }
+
+[[steps]]
+method = "POST"
+path = "/api/campaigns"
+body = { name = "Old issue", subject = "Last year", lists = ["{l2}"], type = "regular", content_type = "plain", body = "Bye", messenger = "email" }
+bind = { c3 = "data.id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/campaigns/{c3}/status"
+body = { status = "finished" }
+
+[[groups]]
+campaign = "c1"
+list = "l1"
+subscriber = "u1"
+
+[[groups]]
+campaign = "c2"
+list = "l2"
+subscriber = "u2"
+
+[[groups]]
+campaign = "c3"
+list = "l2"
+subscriber = "u3"

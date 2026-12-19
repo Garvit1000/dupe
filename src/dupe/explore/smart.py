@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from itertools import product
 from typing import Any, Callable
 
-from dupe.app import AppSpec, Operation, made_up
+from dupe.app import AppSpec, Operation, kind_of, made_up
 from dupe.contracts import Action, Observation, Step, Trace
 from dupe.traces.canonical import ISO_TS_PATTERN
 from dupe.traces.cases import did_something
@@ -79,25 +79,25 @@ class Space:
 
     def _for(self, op: Operation, g: int, own: Group) -> list[Try]:
         names = op.placeholders
-        entities = [n for n in names if n in self.app.entities]
-        if not any(n in own for n in entities) and g > 0:
+        entities = [n for n in names if kind_of(n) in self.app.entities]
+        if not any(kind_of(n) in own for n in entities) and g > 0:
             return []  # touches nothing of this group (e.g. a list): offer it once
         options: list[list[tuple[str, Any, str]]] = []  # per placeholder: (name, symbol or value, role)
         for n in names:
-            if n in self.values and n not in self.app.entities:
+            if n in self.values and kind_of(n) not in self.app.entities:
                 options.append([(n, v, repr(v)) for v in self.values[n]])
-            elif n in self.shared:
-                options.append([(n, s, "shared") for s in self.shared[n]])
+            elif kind_of(n) in self.shared:
+                options.append([(n, s, "shared") for s in self.shared[kind_of(n)]])
             else:
-                syms = own.get(n, [])
+                syms = own.get(kind_of(n), [])
                 options.append([(n, s, f"{n}{i}") for i, s in enumerate(syms)])
         combos = [c for c in product(*options)]
         if len(entities) > 1:  # also once per entity: something that belongs to another group
             other = self.groups[(g + 1) % len(self.groups)]
             for i, n in enumerate(names):
-                if n in entities[1:] and n in other and len(self.groups) > 1:
+                if n in entities[1:] and kind_of(n) in other and len(self.groups) > 1:
                     mixed = [o[:1] for o in options]
-                    mixed[i] = [(n, other[n][0], "other")]
+                    mixed[i] = [(n, other[kind_of(n)][0], "other")]
                     combos += list(product(*mixed))
         return [Try(op.name, g, tuple((n, v) for n, v, _ in c), (op.name, *(r for _, _, r in c))) for c in combos]
 
@@ -108,12 +108,12 @@ class Space:
             return []  # the answer does not depend on the group
         first: dict[str, Any] = {}
         for n in op.placeholders:
-            known = [*own.get(n, []), *self.shared.get(n, [])] if n in self.app.entities else self.values.get(n, [])
+            known = [*own.get(kind_of(n), []), *self.shared.get(kind_of(n), [])] if kind_of(n) in self.app.entities else self.values.get(n, [])
             if not known:
                 return []
             first[n] = known[0]
         out = [Try(op.name, g, tuple({**first, n: made_up(bindings[first[n]])}.items()), (op.name, "unknown", n), True)
-               for n in op.placeholders if n in self.app.entities and first[n] in bindings]
+               for n in op.placeholders if kind_of(n) in self.app.entities and first[n] in bindings]
         return out + [Try(op.name, g, tuple(first.items()), (op.name, "empty", path), True, path) for path in op.lists]
 
 

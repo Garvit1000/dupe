@@ -1,0 +1,67 @@
+description = "Three lists (one empty), two subscribers with other subscriptions, two campaigns: one scheduled for three lists, one draft with a date."
+[[steps]]
+method = "POST"
+path = "/api/lists"
+body = { name = "Alumni", type = "private", optin = "single", tags = ["a", "b"], description = "Class of 2012" }
+bind = { l1 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/lists"
+body = { name = "Beta testers", type = "public", optin = "single" }
+bind = { l2 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/lists"
+body = { name = "Nobody yet", type = "public", optin = "single" }
+bind = { l3 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/subscribers"
+body = { email = "leo@example.org", name = "Leo Park", status = "enabled", lists = ["{l2}"] }
+bind = { u1 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/subscribers"
+body = { email = "sue@example.org", name = "Sue Lund", status = "enabled", lists = ["{l1}", "{l2}"] }
+bind = { u2 = "data.id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/subscribers/lists"
+body = { ids = ["{u2}"], action = "unsubscribe", target_list_ids = ["{l2}"], status = "unsubscribed" }
+
+[[steps]]
+method = "POST"
+path = "/api/campaigns"
+body = { name = "Reunion", subject = "See you soon", lists = ["{l1}", "{l2}", "{l3}"], type = "regular", content_type = "plain", body = "It has been a while", messenger = "email", send_at = "2033-09-09T18:30:00Z" }
+bind = { c1 = "data.id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/campaigns/{c1}/status"
+body = { status = "scheduled" }
+
+[[steps]]
+method = "POST"
+path = "/api/campaigns"
+body = { name = "Survey", subject = "Two minutes", lists = ["{l3}"], type = "regular", content_type = "plain", body = "Tell us", messenger = "email", send_at = "2032-01-15T07:00:00Z" }
+bind = { c2 = "data.id" }
+
+[[groups]]
+campaign = "c1"
+list = ["l1", "l3"]
+subscriber = "u2"
+
+[[groups]]
+campaign = "c2"
+list = "l2"
+subscriber = "u1"
+
+[values]
+name = ["Autumn", ""]
+email = ["kim@example.net", "sue@example.org", "nope"]
+send_at = ["2035-12-24T08:00:00Z", "2019-01-01T00:00:00Z"]

@@ -1,0 +1,131 @@
+{
+ "projects": [
+  {
+   "id": 1,
+   "title": "Inbox",
+   "parent_project_id": null,
+   "is_archived": false,
+   "deleted_at": null
+  },
+  {
+   "id": 2,
+   "title": "Inbox",
+   "parent_project_id": null,
+   "is_archived": false,
+   "deleted_at": null
+  },
+  {
+   "id": 3,
+   "title": "House",
+   "parent_project_id": null,
+   "is_archived": false,
+   "deleted_at": null
+  },
+  {
+   "id": 4,
+   "title": "Garden",
+   "parent_project_id": null,
+   "is_archived": false,
+   "deleted_at": null
+  }
+ ],
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Paint wall",
+   "project_id": 3,
+   "done": false,
+   "done_at": null,
+   "due_date": null,
+   "repeat_after": 0,
+   "priority": 3,
+   "percent_done": 0.0,
+   "index": 1,
+   "deleted_at": null
+  },
+  {
+   "id": 2,
+   "title": "Buy paint",
+   "project_id": 3,
+   "done": false,
+   "done_at": null,
+   "due_date": null,
+   "repeat_after": 0,
+   "priority": 0,
+   "percent_done": 0.0,
+   "index": 2,
+   "deleted_at": null
+  },
+  {
+   "id": 3,
+   "title": "Plant tree",
+   "project_id": 4,
+   "done": true,
+   "done_at": "2026-12-19T10:27:42",
+   "due_date": null,
+   "repeat_after": 0,
+   "priority": 0,
+   "percent_done": 0.0,
+   "index": 1,
+   "deleted_at": null
+  },
+  {
+   "id": 4,
+   "title": "Water lawn",
+   "project_id": 4,
+   "done": false,
+   "done_at": null,
+   "due_date": "2031-06-01T08:00:00",
+   "repeat_after": 86400,
+   "priority": 0,
+   "percent_done": 0.0,
+   "index": 2,
+   "deleted_at": null
+  }
+ ],
+ "task_relations": [
+  {
+   "id": 1,
+   "task_id": 1,
+   "other_task_id": 2,
+   "relation_kind": "subtask"
+  },
+  {
+   "id": 2,
+   "task_id": 2,
+   "other_task_id": 1,
+   "relation_kind": "parenttask"
+  }
+ ],
+ "label_tasks": [
+  {
+   "id": 1,
+   "task_id": 1,
+   "label_id": 1
+  }
+ ],
+ "task_assignees": [],
+ "task_comments": [],
+ "task_buckets": [
+  {
+   "bucket_id": 13,
+   "task_id": 1,
+   "project_view_id": 20
+  },
+  {
+   "bucket_id": 13,
+   "task_id": 2,
+   "project_view_id": 20
+  },
+  {
+   "bucket_id": 18,
+   "task_id": 3,
+   "project_view_id": 24
+  },
+  {
+   "bucket_id": 16,
+   "task_id": 4,
+   "project_view_id": 24
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+# Vikunja (tasks and projects), the third reference app. Local test instance only.
+name: dupe-vikunja
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: vikunja, POSTGRES_PASSWORD: vikunja, POSTGRES_DB: vikunja }
+    ports: ["127.0.0.1:5435:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U vikunja"], interval: 3s, retries: 20 }
+  app:
+    image: vikunja/vikunja:2.9.1
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["127.0.0.1:3456:3456"]
+    tmpfs: ["/app/vikunja/files:mode=1777"]
+    restart: on-failure
+    environment:
+      VIKUNJA_SERVICE_PUBLICURL: http://localhost:3456/
+      VIKUNJA_SERVICE_SECRET: dupe-local-only
+      VIKUNJA_SERVICE_ENABLEREGISTRATION: "true"
+      VIKUNJA_DATABASE_TYPE: postgres
+      VIKUNJA_DATABASE_HOST: db
+      VIKUNJA_DATABASE_USER: vikunja
+      VIKUNJA_DATABASE_PASSWORD: vikunja
+      VIKUNJA_DATABASE_DATABASE: vikunja
+      VIKUNJA_RATELIMIT_ENABLED: "false"
+      VIKUNJA_MAILER_ENABLED: "false"
+volumes:
+  pgdata:

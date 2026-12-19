@@ -1,0 +1,136 @@
+# listmonk 6.2.0: newsletters. Campaigns are never set to "running": sending happens in the background, which is out of scope.
+name = "listmonk"
+version = "6.2.0"
+
+[http]
+base_url = "http://host.docker.internal:9100"
+ready = { path = "/api/lists", params = { per_page = 1 } }
+
+[database]
+admin_dsn = "postgresql://listmonk:listmonk@host.docker.internal:5434/postgres"
+name = "listmonk"
+
+[auth.admin]     # an API user created in the base state (see README.md); local test instance only
+token = "dupe-local-only-token"
+header = "Authorization"
+value = "token dupe:{token}"
+
+[ids]
+style = "serial"
+numbers_in_body = true
+pattern = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"   # rows also have UUIDs
+
+[errors]
+type = ""
+message = "message"
+
+[tables]
+lists = { columns = ["id", "name", "type", "optin", "status", "tags", "description"] }
+subscribers = { columns = ["id", "email", "name", "status", "attribs"] }
+subscriber_lists = { columns = ["subscriber_id", "list_id", "status"], key = ["subscriber_id", "list_id"] }
+campaigns = { columns = ["id", "name", "subject", "status", "type", "content_type", "body", "send_at", "started_at", "to_send", "sent", "template_id", "tags", "archive"] }
+campaign_lists = { columns = ["id", "campaign_id", "list_id", "list_name"] }
+
+[entities]
+campaign = []
+list = []
+subscriber = []
+
+[values]
+status = ["draft", "scheduled", "paused", "cancelled", "finished"]
+name = ["Spring sale", ""]
+send_at = ["2031-05-01T10:00:00Z", "2020-05-01T10:00:00Z"]
+list_type = ["public", "private"]
+email = ["new.person@example.com", "ana@example.com", "not-an-email"]
+person_status = ["enabled", "blocklisted"]
+action = ["add", "remove", "unsubscribe"]
+subscription = ["confirmed", "unconfirmed"]
+
+[[operations]]
+name = "create_campaign"
+path = "/api/campaigns"
+body = { name = "{name}", subject = "Hello", lists = ["{list}"], type = "regular", content_type = "plain", body = "Hi there", messenger = "email" }
+creates = { entity = "campaign", symbol = "c_new", path = "data.id" }
+
+[[operations]]
+name = "create_dated_campaign"
+path = "/api/campaigns"
+body = { name = "Dated", subject = "Hello", lists = ["{list}"], type = "regular", content_type = "plain", body = "Hi there", messenger = "email", send_at = "{send_at}" }
+creates = { entity = "campaign", symbol = "c_new", path = "data.id" }
+
+[[operations]]
+name = "update_campaign"
+method = "PUT"
+path = "/api/campaigns/{campaign}"
+body = { name = "{name}", subject = "Changed", lists = ["{list}"], type = "regular", content_type = "plain", body = "New text", messenger = "email", send_at = "{send_at}" }
+
+[[operations]]
+name = "set_campaign_status"
+method = "PUT"
+path = "/api/campaigns/{campaign}/status"
+body = { status = "{status}" }
+
+[[operations]]
+name = "delete_campaign"
+method = "DELETE"
+path = "/api/campaigns/{campaign}"
+
+[[operations]]
+name = "get_campaign"
+method = "GET"
+path = "/api/campaigns/{campaign}"
+
+[[operations]]
+name = "create_list"
+path = "/api/lists"
+body = { name = "{name}", type = "{list_type}", optin = "single", tags = ["x"] }
+creates = { entity = "list", symbol = "l_new", path = "data.id" }
+
+[[operations]]
+name = "update_list"
+method = "PUT"
+path = "/api/lists/{list}"
+body = { name = "{name}", type = "{list_type}", optin = "single" }
+
+[[operations]]
+name = "delete_list"
+method = "DELETE"
+path = "/api/lists/{list}"
+
+[[operations]]
+name = "get_list"
+method = "GET"
+path = "/api/lists/{list}"
+
+[[operations]]
+name = "create_subscriber"
+path = "/api/subscribers"
+body = { email = "{email}", name = "New Person", status = "{person_status}", lists = ["{list}"] }
+creates = { entity = "subscriber", symbol = "u_new", path = "data.id" }
+
+[[operations]]
+name = "update_subscriber"
+method = "PUT"
+path = "/api/subscribers/{subscriber}"
+body = { email = "{email}", name = "Renamed", status = "{person_status}", lists = ["{list}"] }
+
+[[operations]]
+name = "change_subscriptions"
+method = "PUT"
+path = "/api/subscribers/lists"
+body = { ids = ["{subscriber}"], action = "{action}", target_list_ids = ["{list}"], status = "{subscription}" }
+
+[[operations]]
+name = "blocklist_subscriber"
+method = "PUT"
+path = "/api/subscribers/{subscriber}/blocklist"
+
+[[operations]]
+name = "delete_subscriber"
+method = "DELETE"
+path = "/api/subscribers/{subscriber}"
+
+[[operations]]
+name = "get_subscriber"
+method = "GET"
+path = "/api/subscribers/{subscriber}"

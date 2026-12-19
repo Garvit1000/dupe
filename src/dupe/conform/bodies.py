@@ -14,7 +14,7 @@ from typing import Any
 
 from dupe.app import load_app
 from dupe.contracts import Trace
-from dupe.traces.canonical import DEFAULT_IDS, ISO_TS_PATTERN, IdFormat
+from dupe.traces.canonical import DEFAULT_IDS, EMBEDDED_TS_PATTERN, ISO_TS_PATTERN, IdFormat
 from dupe.traces.record import read_jsonl
 
 
@@ -27,7 +27,7 @@ class IdMap:
         self.to_real: dict[str, str] = {}
 
     def same(self, real: str, rep: str) -> bool:
-        if real.rsplit("_", 1)[0] != rep.rsplit("_", 1)[0]:
+        if "_" in real + rep and real.rsplit("_", 1)[0] != rep.rsplit("_", 1)[0]:
             return False
         return self.to_replica.setdefault(real, rep) == rep and self.to_real.setdefault(rep, real) == real
 
@@ -52,6 +52,7 @@ def differences(real: Any, rep: Any, ids: IdMap, path: str = "") -> list[tuple[s
         return [d for i, (a, b) in enumerate(zip(real, rep)) for d in differences(a, b, ids, f"{path}[]")]
     if isinstance(real, str) and isinstance(rep, str):
         fmt = ids.format
+        real, rep = EMBEDDED_TS_PATTERN.sub("<ts>", real), EMBEDDED_TS_PATTERN.sub("<ts>", rep)
         if fmt.full.match(real) and fmt.full.match(rep):
             return [] if ids.same(real, rep) else [(path, real, rep)]
         if ISO_TS_PATTERN.match(real) and ISO_TS_PATTERN.match(rep):

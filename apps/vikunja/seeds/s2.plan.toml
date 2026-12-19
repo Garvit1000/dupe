@@ -1,0 +1,109 @@
+description = "Three projects (a parent, its child, an archived one), three tasks with assignees, comments and a blocking relation. Three labels."
+bindings = { me = 1, mia = 2 }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "Work" }
+bind = { p1 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "Launch", parent_project_id = "{p1}" }
+bind = { p2 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "Old stuff" }
+bind = { p3 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p2}/users"
+body = { username = "mia", permission = 0 }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/labels"
+body = { title = "bug" }
+bind = { b1 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/labels"
+body = { title = "idea" }
+bind = { b2 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/labels"
+body = { title = "wait" }
+bind = { b3 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p2}/tasks"
+body = { title = "Write post", priority = 5, due_date = "2032-02-02T12:00:00Z" }
+bind = { t1 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p1}/tasks"
+body = { title = "Pay invoice", percent_done = 0.25 }
+bind = { t2 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p3}/tasks"
+body = { title = "Archive me" }
+bind = { t3 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t1}/assignees"
+body = { user_id = "{me}" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t2}/comments"
+body = { comment = "Asked twice" }
+bind = { k1 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t2}/relations"
+body = { other_task_id = "{t1}", relation_kind = "blocking" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t1}/labels"
+body = { label_id = "{b2}" }
+
+[[steps]]
+method = "POST"
+path = "/api/v1/projects/{p3}"
+body = { title = "Old stuff", is_archived = true }
+
+[[groups]]
+task = "t1"
+project = "p2"
+label = "b1"
+user = "mia"
+
+[[groups]]
+task = "t2"
+project = "p1"
+label = ["b2", "b3"]
+user = "me"
+
+[[groups]]
+task = "t3"
+project = "p3"
+label = "b3"
+user = "mia"
+
+[values]
+title = ["Book a room", ""]
+priority = [1, 5]

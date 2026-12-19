@@ -1,0 +1,39 @@
+{
+  "seed_id": "s1",
+  "template": "dupe_seed_vikunja_s1",
+  "app": "vikunja",
+  "app_version": "2.9.1",
+  "description": "Two projects (one shared with mia), four tasks: two open, one done, one with a subtask relation. Two labels.",
+  "bindings": {
+    "me": "1",
+    "mia": "2",
+    "p1": "3",
+    "p2": "4",
+    "b1": "1",
+    "b2": "2",
+    "t1": "1",
+    "t2": "2",
+    "t3": "3",
+    "t4": "4"
+  },
+  "groups": [
+    {
+      "task": [
+        "t1",
+        "t2"
+      ],
+      "project": "p1",
+      "label": "b1",
+      "user": "mia"
+    },
+    {
+      "task": [
+        "t3",
+        "t4"
+      ],
+      "project": "p2",
+      "label": "b2",
+      "user": "me"
+    }
+  ]
+}

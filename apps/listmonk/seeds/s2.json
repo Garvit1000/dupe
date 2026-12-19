@@ -1,0 +1,46 @@
+{
+  "seed_id": "s2",
+  "template": "dupe_seed_listmonk_s2",
+  "app": "listmonk",
+  "app_version": "6.2.0",
+  "description": "Three lists (one empty), two subscribers with other subscriptions, two campaigns: one scheduled for three lists, one draft with a date.",
+  "bindings": {
+    "l1": "3",
+    "l2": "4",
+    "l3": "5",
+    "u1": "3",
+    "u2": "4",
+    "c1": "3",
+    "c2": "4"
+  },
+  "groups": [
+    {
+      "campaign": "c1",
+      "list": [
+        "l1",
+        "l3"
+      ],
+      "subscriber": "u2"
+    },
+    {
+      "campaign": "c2",
+      "list": "l2",
+      "subscriber": "u1"
+    }
+  ],
+  "values": {
+    "name": [
+      "Autumn",
+      ""
+    ],
+    "email": [
+      "kim@example.net",
+      "sue@example.org",
+      "nope"
+    ],
+    "send_at": [
+      "2035-12-24T08:00:00Z",
+      "2019-01-01T00:00:00Z"
+    ]
+  }
+}

@@ -20,7 +20,12 @@ DEFAULT_ID_PATTERN = re.compile(r"^[a-z]+(?:[a-z_]*[a-z])?_[0-9A-HJKMNP-TV-Z]{26
 # The same IDs embedded in longer text, e.g. error messages ("... for item ordli_01J...").
 EMBEDDED_ID_PATTERN = re.compile(r"\b[a-z]+(?:[a-z_]*[a-z])?_[0-9A-HJKMNP-TV-Z]{26}\b")
 # The default format above; an app file sets its own ([ids] pattern).
-ISO_TS_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?$")
+# Only times the app makes itself (now) are unpredictable. Dates far away are data: a send date somebody chose, or the year 0001
+# that some apps write for "never". So recordings use chosen dates before 2025 or from 2030 on.
+ISO_TS_PATTERN = re.compile(r"^202[5-9]-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?$")
+
+# A time inside longer text, e.g. a database error that quotes a row.
+EMBEDDED_TS_PATTERN = re.compile(r"\b202[5-9]-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}(?::?\d{2})?)?")
 
 
 @dataclass(frozen=True)
@@ -30,6 +35,7 @@ class IdFormat:
 
     pattern: str | None = None
     style: str = "ulid"
+    numbers_in_body: bool = False  # numeric IDs are sent as numbers, not as text
     full: re.Pattern[str] = field(init=False)  # a string that is an ID
     embedded: re.Pattern[str] = field(init=False)  # IDs inside longer text
 
@@ -65,7 +71,7 @@ class Canonicalizer:
                 return self._id(value)
             if ISO_TS_PATTERN.match(value):
                 return "<ts>"
-            return self.ids.embedded.sub(lambda m: self._id(m.group(0)), value)
+            return EMBEDDED_TS_PATTERN.sub("<ts>", self.ids.embedded.sub(lambda m: self._id(m.group(0)), value))
         return value
 
 
@@ -112,7 +118,7 @@ def role_labels(entities: dict[str, list[dict[str, Any]]], id_pattern: re.Patter
         mentions: dict[str, list] = {i: [] for i in ids}
         for table, row in rows:
             for col, v in row.items():
-                if v in label:
+                if isinstance(v, str) and v in label:
                     others = tuple(sorted((c, label.get(w, _plain(w)) if isinstance(w, str) else w)
                                           for c, w in row.items() if c != col))
                     mentions[v].append((table, col, others))

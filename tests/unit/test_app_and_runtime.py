@@ -251,3 +251,33 @@ def test_plain_copies_share_nothing_that_can_change():
     b["x"][1]["y"].append(1)
     b["t"][0].append(3)
     assert a == {"x": [1, {"y": [None, True, "s"]}], "t": ([1], 2)}
+
+
+def test_a_request_can_name_two_entities_of_one_kind(desk):
+    from dupe.explore.smart import Space
+
+    app = parse_app(DESK.replace('ticket = ["t1"]', 'ticket = ["t1", "t2"]') + '[[operations]]\nname = "merge"\npath = "/tickets/{ticket}/merge"\nbody = { into = "{ticket_2}" }\n', Path("x"))
+    a = app.operations["merge"].action({"ticket": "t1", "ticket_2": "t2"})
+    assert (a.path, a.body) == ("/tickets/{t1}/merge", {"into": "{t2}"})
+    tries = [t for t in Space(app, {}).tries([], {"t1": "7", "t2": "8"}) if t.op == "merge" and not t.odd]
+    assert {tuple(v for _, v in t.choice) for t in tries} >= {("t1", "t1"), ("t1", "t2")}
+
+
+def test_numeric_ids_are_sent_as_numbers_when_the_app_wants_that():
+    from dupe.app import made_up
+    from dupe.symbols import substitute
+
+    assert substitute({"ids": ["{a}"], "text": "no {a}"}, {"a": "7"}, numbers=True) == {"ids": [7], "text": "no 7"}
+    assert substitute("{a}", {"a": "7"}) == "7"
+    app = parse_app(DESK.replace('style = "serial"', 'style = "serial"\nnumbers_in_body = true') + '[[operations]]\nname = "merge"\npath = "/tickets/{ticket}"\nbody = { into = "{ticket}" }\n', Path("x"))
+    a = app.operations["merge"].action({"ticket": made_up("7")})
+    assert (a.path, a.body) == ("/tickets/900007", {"into": 900007})
+
+
+def test_only_times_the_app_makes_itself_are_ignored():
+    from dupe.conform.bodies import IdMap, differences
+
+    now, later, chosen, never = "2026-12-19T10:00:00Z", "2026-12-19T10:05:00.123Z", "2031-05-01T10:00:00Z", "0001-01-01T00:00:00Z"
+    assert differences(now, later, IdMap()) == []
+    assert differences(f"row (3, {now})", f"row (3, {later})", IdMap()) == []
+    assert differences(chosen, "2032-05-01T10:00:00Z", IdMap()) and differences(never, now, IdMap())

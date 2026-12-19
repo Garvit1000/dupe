@@ -119,7 +119,7 @@ class Replica:
     def call(self, action: Action) -> Response:
         try:
             path = substitute(action.path, self.bindings)
-            body = substitute(action.body, self.bindings) if action.body is not None else {}
+            body = substitute(action.body, self.bindings, self.app.ids.numbers_in_body) if action.body is not None else {}
         except KeyError as e:
             return Response(status=0, body={"message": str(e)}, error_type="dupe_unbound_symbol")
         self._ids.tick()
@@ -148,6 +148,10 @@ class Replica:
         if self.app.ids.style == "serial" and not self._ids.started(name) and self.state.get(name):
             self._ids.start(name, max(int(r["id"]) for r in self.state[name]))
         return self._ids.new(name)
+
+    def _new_uuid(self) -> str:
+        """For apps whose rows have a UUID besides a numeric ID."""
+        return self._ids.uuid()
 
     def _now(self) -> str:
         return self._ids.now()

@@ -20,6 +20,11 @@ class AppFileError(ValueError):
     """The app file is wrong; the message says where."""
 
 
+def kind_of(placeholder: str) -> str:
+    """{task_2} is a second entity of the kind "task" in the same request."""
+    return placeholder[:-2] if placeholder.endswith("_2") else placeholder
+
+
 class Literal(str):
     """An ID written out in a request instead of a symbol, such as one that does not exist."""
 
@@ -42,6 +47,7 @@ class Operation:
     body: Any = None
     actor: str = "admin"
     creates: dict[str, str] | None = None  # {"entity": kind, "symbol": prefix, "path": where the new ID is}
+    numbers: bool = False  # a made-up numeric ID in the body is sent as a number
     entities: frozenset[str] = frozenset()  # which placeholders are filled with symbols; the others get plain values
 
     @property
@@ -82,13 +88,16 @@ class Operation:
         of the body to send empty."""
         def one(name: str) -> Any:
             v = choice[name]
-            return str(v) if isinstance(v, Literal) else "{%s}" % v if name in self.entities else v
+            return str(v) if isinstance(v, Literal) else "{%s}" % v if kind_of(name) in self.entities else v
 
         def fill(v: Any, path: str = "") -> Any:
             if isinstance(v, str):
                 whole = SYMBOL.fullmatch(v)
                 if whole:
-                    return one(whole.group(1))  # keep numbers and true/false as they are
+                    v = one(whole.group(1))
+                    if path and self.numbers and isinstance(choice[whole.group(1)], Literal) and v.isdigit():
+                        return int(v)
+                    return v  # keep numbers and true/false as they are
                 return SYMBOL.sub(lambda m: str(one(m.group(1))), v)
             if isinstance(v, dict):
                 return {k: fill(x, f"{path}.{k}" if path else k) for k, x in v.items()}
@@ -145,7 +154,7 @@ def _check(spec: AppSpec) -> None:
                 raise AppFileError(f"tables.{table}: key column {col!r} is not in columns")
     for op in spec.operations.values():
         for p in op.placeholders:
-            if p not in spec.entities and p not in spec.values:
+            if kind_of(p) not in spec.entities and p not in spec.values:
                 raise AppFileError(f"operation {op.name}: {{{p}}} is neither in [entities] nor in [values]")
         if op.creates and op.creates.get("entity") not in spec.entities:
             raise AppFileError(f"operation {op.name}: creates unknown entity {op.creates.get('entity')!r}")
@@ -165,9 +174,9 @@ def parse_app(text: str, root: Path) -> AppSpec:
                 raise AppFileError(f"operation {o['name']} is listed twice")
             method = o.get("method", "POST")
             ops[o["name"]] = Operation(o["name"], method, o["path"], o.get("body", None if method == "GET" else {}),
-                                       o.get("actor", "admin"), o.get("creates"), frozenset(d.get("entities", {})))
+                                       o.get("actor", "admin"), o.get("creates"), bool(ids.get("numbers_in_body", False)), frozenset(d.get("entities", {})))
         spec = AppSpec(name=d["name"], version=d["version"], root=root, http=d["http"], database=d["database"],
-                       auth=d.get("auth", {}), ids=IdFormat(ids.get("pattern"), ids.get("style", "serial")), tables=tables,
+                       auth=d.get("auth", {}), ids=IdFormat(ids.get("pattern"), ids.get("style", "serial"), bool(ids.get("numbers_in_body", False))), tables=tables,
                        operations=ops, entities=d.get("entities", {}), values=d.get("values", {}),
                        error_type=d.get("errors", {}).get("type", "type"),
                        error_message=d.get("errors", {}).get("message", "message"),

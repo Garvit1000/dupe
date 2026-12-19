@@ -51,6 +51,9 @@ class HttpAppDriver:
         seed = load_seed_file(self.app, seed_id)
         self.db.restore(seed["template"])
         self.bindings = dict(seed["bindings"])
+        for actor, rule in self.app.auth.items():
+            if rule.get("after_reset"):  # the login is kept in the database that was just replaced
+                self._auth.pop(actor, None)
         self.wait_ready()
 
     def wait_ready(self, timeout_s: float = 60.0) -> None:
@@ -60,7 +63,10 @@ class HttpAppDriver:
         last = ""
         while time.monotonic() < deadline:
             try:
-                r = self.http.get(ready["path"], params=ready.get("params"), headers=self._headers(ready.get("actor", "admin")))
+                actor = ready.get("actor", "admin")
+                r = self.http.get(ready["path"], params=ready.get("params"), headers=self._headers(actor))
+                if r.status_code == 401 and self.app.auth.get(actor, {}).get("after_reset"):
+                    self._auth.pop(actor, None)
                 if r.status_code == 200:
                     return
                 last = f"HTTP {r.status_code}"
@@ -73,7 +79,7 @@ class HttpAppDriver:
         try:
             path = substitute(action.path, self.bindings)
             params = substitute(action.params, self.bindings)
-            body = substitute(action.body, self.bindings) if action.body is not None else None
+            body = substitute(action.body, self.bindings, self.app.ids.numbers_in_body) if action.body is not None else None
         except KeyError as e:
             # An earlier step that should have created this entity failed; nothing is sent to the app.
             return Response(status=0, body={"message": str(e)}, error_type="dupe_unbound_symbol")

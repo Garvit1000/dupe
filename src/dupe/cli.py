@@ -96,6 +96,28 @@ def build_submit(run: Path) -> None:
     typer.echo(json.dumps(Build(run).submit(), indent=1))
 
 
+@app.command("app-base")
+def app_base(name: str, force: bool = typer.Option(False, help="Replace an existing base.")) -> None:
+    """Save the freshly installed app as the base of all its seeds."""
+    from dupe.adapters.http_app import HttpAppDriver
+    from dupe.adapters.seeding import save_base
+    from dupe.app import load_app
+
+    typer.echo(f"saved {save_base(HttpAppDriver(load_app(name)), force)}")
+
+
+@app.command("seed-build")
+def seed_build(name: str, seed_id: str) -> None:
+    """Build a seed from its plan file through the app's API, with its state and facts."""
+    from dupe.adapters.http_app import HttpAppDriver, save_seed_facts, save_seed_state
+    from dupe.adapters.seeding import build_seed
+    from dupe.app import load_app
+
+    d = HttpAppDriver(load_app(name))
+    seed = build_seed(d, seed_id)
+    typer.echo(f"{seed['description']}\n{seed['bindings']}\nsaved {save_seed_state(d, seed_id)}\nsaved {save_seed_facts(d, seed_id)}")
+
+
 @app.command("seed-facts")
 def seed_facts(name: str, seed_id: str = "s1") -> None:
     """Save what a dupe may know about a seed besides its state: first answers, full rows and named facts."""

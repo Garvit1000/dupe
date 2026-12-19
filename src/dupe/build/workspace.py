@@ -219,7 +219,8 @@ def create(run: Path, app_name: str, stores: list[str], train: list[Path], check
             at = at.setdefault(k, {})
         if keys:
             at[keys[-1]] = word
-    id_help = ("`self._new_id(table)` gives the next number of that table (it goes on after the highest one; a refused request still uses it up)."
+    id_help = ("`self._new_id(table)` gives the next number of that table (it goes on after the highest one; a refused request still uses it up); "
+               "`self._new_uuid()` makes a UUID."
                if serial else "`self._new_id(prefix)` makes an ID such as `prefix_01J...`.")
     id_rule = ("IDs are plain numbers and must be equal." if serial else
                "IDs count as equal when they stand for the same thing and have the same prefix.")

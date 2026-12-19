@@ -1,0 +1,525 @@
+{
+ "reads": {
+  "/api/campaigns/3": {
+   "data": {
+    "id": 3,
+    "created_at": "2026-12-19T10:22:28.773912Z",
+    "updated_at": "2026-12-19T10:22:28.87714Z",
+    "views": 0,
+    "clicks": 0,
+    "bounces": 0,
+    "lists": [
+     {
+      "id": 3,
+      "name": "Alumni"
+     },
+     {
+      "id": 4,
+      "name": "Beta testers"
+     },
+     {
+      "id": 5,
+      "name": "Nobody yet"
+     }
+    ],
+    "media": [],
+    "started_at": null,
+    "to_send": 0,
+    "sent": 0,
+    "uuid": "8249435a-d2ba-447a-931b-a7eafa8fa612",
+    "type": "regular",
+    "name": "Reunion",
+    "subject": "See you soon",
+    "from_email": "listmonk <noreply@listmonk.yoursite.com>",
+    "body": "It has been a while",
+    "body_source": null,
+    "altbody": null,
+    "send_at": "2033-09-09T18:30:00Z",
+    "status": "scheduled",
+    "content_type": "plain",
+    "tags": [],
+    "headers": [],
+    "attribs": {},
+    "template_id": 1,
+    "messenger": "email",
+    "archive": false,
+    "archive_slug": null,
+    "archive_template_id": null,
+    "archive_meta": {}
+   }
+  },
+  "/api/campaigns/4": {
+   "data": {
+    "id": 4,
+    "created_at": "2026-12-19T10:22:28.934146Z",
+    "updated_at": "2026-12-19T10:22:28.934146Z",
+    "views": 0,
+    "clicks": 0,
+    "bounces": 0,
+    "lists": [
+     {
+      "id": 5,
+      "name": "Nobody yet"
+     }
+    ],
+    "media": [],
+    "started_at": null,
+    "to_send": 0,
+    "sent": 0,
+    "uuid": "5f40f435-42e4-4eea-9483-9d5ca1dc0aec",
+    "type": "regular",
+    "name": "Survey",
+    "subject": "Two minutes",
+    "from_email": "listmonk <noreply@listmonk.yoursite.com>",
+    "body": "Tell us",
+    "body_source": null,
+    "altbody": null,
+    "send_at": "2032-01-15T07:00:00Z",
+    "status": "draft",
+    "content_type": "plain",
+    "tags": [],
+    "headers": [],
+    "attribs": {},
+    "template_id": 1,
+    "messenger": "email",
+    "archive": false,
+    "archive_slug": null,
+    "archive_template_id": null,
+    "archive_meta": {}
+   }
+  },
+  "/api/lists/3": {
+   "data": {
+    "id": 3,
+    "created_at": "2026-12-19T10:22:28.308364Z",
+    "updated_at": "2026-12-19T10:22:28.308364Z",
+    "uuid": "0fa859ce-ab7f-4041-af3c-a2f33d40c493",
+    "name": "Alumni",
+    "type": "private",
+    "optin": "single",
+    "status": "active",
+    "tags": [
+     "a",
+     "b"
+    ],
+    "description": "Class of 2012",
+    "subscriber_count": 2,
+    "subscriber_statuses": {
+     "unconfirmed": 1
+    },
+    "subscription_created_at": null,
+    "subscription_updated_at": null
+   }
+  },
+  "/api/lists/5": {
+   "data": {
+    "id": 5,
+    "created_at": "2026-12-19T10:22:28.454603Z",
+    "updated_at": "2026-12-19T10:22:28.454603Z",
+    "uuid": "c92db0d8-97ee-4661-8a50-97289cafb9f1",
+    "name": "Nobody yet",
+    "type": "public",
+    "optin": "single",
+    "status": "active",
+    "tags": [],
+    "description": "",
+    "subscriber_count": 0,
+    "subscriber_statuses": {},
+    "subscription_created_at": null,
+    "subscription_updated_at": null
+   }
+  },
+  "/api/lists/4": {
+   "data": {
+    "id": 4,
+    "created_at": "2026-12-19T10:22:28.381677Z",
+    "updated_at": "2026-12-19T10:22:28.381677Z",
+    "uuid": "edd35dca-8bf7-498b-a001-d972989443f8",
+    "name": "Beta testers",
+    "type": "public",
+    "optin": "single",
+    "status": "active",
+    "tags": [],
+    "description": "",
+    "subscriber_count": 4,
+    "subscriber_statuses": {
+     "unconfirmed": 1,
+     "unsubscribed": 1
+    },
+    "subscription_created_at": null,
+    "subscription_updated_at": null
+   }
+  },
+  "/api/subscribers/4": {
+   "data": {
+    "id": 4,
+    "created_at": "2026-12-19T10:22:28.607345Z",
+    "updated_at": "2026-12-19T10:22:28.607345Z",
+    "uuid": "bc99a9ae-27a8-4cbc-8140-26887f0a4070",
+    "email": "sue@example.org",
+    "name": "Sue Lund",
+    "attribs": {},
+    "status": "enabled",
+    "lists": [
+     {
+      "subscription_status": "unconfirmed",
+      "subscription_created_at": "2026-12-19T10:22:28.607345+00:00",
+      "subscription_updated_at": "2026-12-19T10:22:28.607345+00:00",
+      "subscription_meta": {},
+      "id": 3,
+      "uuid": "0fa859ce-ab7f-4041-af3c-a2f33d40c493",
+      "name": "Alumni",
+      "type": "private",
+      "optin": "single",
+      "status": "active",
+      "tags": [
+       "a",
+       "b"
+      ],
+      "description": "Class of 2012",
+      "created_at": "2026-12-19T10:22:28.308364+00:00",
+      "updated_at": "2026-12-19T10:22:28.308364+00:00"
+     },
+     {
+      "subscription_status": "unsubscribed",
+      "subscription_created_at": "2026-12-19T10:22:28.607345+00:00",
+      "subscription_updated_at": "2026-12-19T10:22:28.715726+00:00",
+      "subscription_meta": {},
+      "id": 4,
+      "uuid": "edd35dca-8bf7-498b-a001-d972989443f8",
+      "name": "Beta testers",
+      "type": "public",
+      "optin": "single",
+      "status": "active",
+      "tags": null,
+      "description": "",
+      "created_at": "2026-12-19T10:22:28.381677+00:00",
+      "updated_at": "2026-12-19T10:22:28.381677+00:00"
+     }
+    ]
+   }
+  },
+  "/api/subscribers/3": {
+   "data": {
+    "id": 3,
+    "created_at": "2026-12-19T10:22:28.499238Z",
+    "updated_at": "2026-12-19T10:22:28.499238Z",
+    "uuid": "9a3edbef-9953-40c2-a7a7-238b4675c326",
+    "email": "leo@example.org",
+    "name": "Leo Park",
+    "attribs": {},
+    "status": "enabled",
+    "lists": [
+     {
+      "subscription_status": "unconfirmed",
+      "subscription_created_at": "2026-12-19T10:22:28.499238+00:00",
+      "subscription_updated_at": "2026-12-19T10:22:28.499238+00:00",
+      "subscription_meta": {},
+      "id": 4,
+      "uuid": "edd35dca-8bf7-498b-a001-d972989443f8",
+      "name": "Beta testers",
+      "type": "public",
+      "optin": "single",
+      "status": "active",
+      "tags": null,
+      "description": "",
+      "created_at": "2026-12-19T10:22:28.381677+00:00",
+      "updated_at": "2026-12-19T10:22:28.381677+00:00"
+     }
+    ]
+   }
+  }
+ },
+ "rows": {
+  "lists": [
+   {
+    "id": 1,
+    "uuid": "afe4199c-38b2-453f-a3b8-9c7f73cbffe4",
+    "name": "Default list",
+    "type": "private",
+    "optin": "single",
+    "status": "active",
+    "tags": [
+     "test"
+    ],
+    "description": "",
+    "created_at": "2026-12-19T10:18:51.333040+00:00",
+    "updated_at": "2026-12-19T10:18:51.333040+00:00"
+   },
+   {
+    "id": 2,
+    "uuid": "9d1da5ae-b2e0-4277-aa50-672903af624c",
+    "name": "Opt-in list",
+    "type": "public",
+    "optin": "double",
+    "status": "active",
+    "tags": [
+     "test"
+    ],
+    "description": "",
+    "created_at": "2026-12-19T10:18:51.346420+00:00",
+    "updated_at": "2026-12-19T10:18:51.346420+00:00"
+   },
+   {
+    "id": 3,
+    "uuid": "0fa859ce-ab7f-4041-af3c-a2f33d40c493",
+    "name": "Alumni",
+    "type": "private",
+    "optin": "single",
+    "status": "active",
+    "tags": [
+     "a",
+     "b"
+    ],
+    "description": "Class of 2012",
+    "created_at": "2026-12-19T10:22:28.308364+00:00",
+    "updated_at": "2026-12-19T10:22:28.308364+00:00"
+   },
+   {
+    "id": 4,
+    "uuid": "edd35dca-8bf7-498b-a001-d972989443f8",
+    "name": "Beta testers",
+    "type": "public",
+    "optin": "single",
+    "status": "active",
+    "tags": null,
+    "description": "",
+    "created_at": "2026-12-19T10:22:28.381677+00:00",
+    "updated_at": "2026-12-19T10:22:28.381677+00:00"
+   },
+   {
+    "id": 5,
+    "uuid": "c92db0d8-97ee-4661-8a50-97289cafb9f1",
+    "name": "Nobody yet",
+    "type": "public",
+    "optin": "single",
+    "status": "active",
+    "tags": null,
+    "description": "",
+    "created_at": "2026-12-19T10:22:28.454603+00:00",
+    "updated_at": "2026-12-19T10:22:28.454603+00:00"
+   }
+  ],
+  "subscribers": [
+   {
+    "id": 1,
+    "uuid": "c3ca6fde-f4c4-401d-8088-93fca6ea86d0",
+    "email": "john@example.com",
+    "name": "John Doe",
+    "attribs": {
+     "city": "Bengaluru",
+     "good": true,
+     "type": "known"
+    },
+    "status": "enabled",
+    "created_at": "2026-12-19T10:18:51.363654+00:00",
+    "updated_at": "2026-12-19T10:18:51.363654+00:00"
+   },
+   {
+    "id": 2,
+    "uuid": "1bb26d34-0476-4a26-9e30-4b423903361c",
+    "email": "anon@example.com",
+    "name": "Anon Doe",
+    "attribs": {
+     "city": "Bengaluru",
+     "good": true,
+     "type": "unknown"
+    },
+    "status": "enabled",
+    "created_at": "2026-12-19T10:18:51.387540+00:00",
+    "updated_at": "2026-12-19T10:18:51.387540+00:00"
+   },
+   {
+    "id": 3,
+    "uuid": "9a3edbef-9953-40c2-a7a7-238b4675c326",
+    "email": "leo@example.org",
+    "name": "Leo Park",
+    "attribs": null,
+    "status": "enabled",
+    "created_at": "2026-12-19T10:22:28.499238+00:00",
+    "updated_at": "2026-12-19T10:22:28.499238+00:00"
+   },
+   {
+    "id": 4,
+    "uuid": "bc99a9ae-27a8-4cbc-8140-26887f0a4070",
+    "email": "sue@example.org",
+    "name": "Sue Lund",
+    "attribs": null,
+    "status": "enabled",
+    "created_at": "2026-12-19T10:22:28.607345+00:00",
+    "updated_at": "2026-12-19T10:22:28.607345+00:00"
+   }
+  ],
+  "subscriber_lists": [
+   {
+    "subscriber_id": 1,
+    "list_id": 1,
+    "meta": {},
+    "status": "unconfirmed",
+    "created_at": "2026-12-19T10:18:51.363654+00:00",
+    "updated_at": "2026-12-19T10:18:51.363654+00:00"
+   },
+   {
+    "subscriber_id": 2,
+    "list_id": 2,
+    "meta": {},
+    "status": "unconfirmed",
+    "created_at": "2026-12-19T10:18:51.387540+00:00",
+    "updated_at": "2026-12-19T10:18:51.387540+00:00"
+   },
+   {
+    "subscriber_id": 3,
+    "list_id": 4,
+    "meta": {},
+    "status": "unconfirmed",
+    "created_at": "2026-12-19T10:22:28.499238+00:00",
+    "updated_at": "2026-12-19T10:22:28.499238+00:00"
+   },
+   {
+    "subscriber_id": 4,
+    "list_id": 3,
+    "meta": {},
+    "status": "unconfirmed",
+    "created_at": "2026-12-19T10:22:28.607345+00:00",
+    "updated_at": "2026-12-19T10:22:28.607345+00:00"
+   },
+   {
+    "subscriber_id": 4,
+    "list_id": 4,
+    "meta": {},
+    "status": "unsubscribed",
+    "created_at": "2026-12-19T10:22:28.607345+00:00",
+    "updated_at": "2026-12-19T10:22:28.715726+00:00"
+   }
+  ],
+  "campaigns": [
+   {
+    "id": 1,
+    "uuid": "38fd6011-ce3d-467d-88ce-d276534aa8f0",
+    "name": "Test campaign",
+    "subject": "Welcome to listmonk",
+    "from_email": "No Reply <noreply@yoursite.com>",
+    "body": "<h3>Hi {{ .Subscriber.FirstName }}!</h3>\n\t\t<p>This is a test e-mail campaign. Your second name is {{ .Subscriber.LastName }} and you are from {{ .Subscriber.Attribs.city }}.</p>\n\t\t<p>Here is a <a href=\"https://listmonk.app@TrackLink\">tracked link</a>.</p>\n\t\t<p>Use the link icon in the editor toolbar or when writing raw HTML or Markdown,\n\t\t\tsimply suffix @TrackLink to the end of a URL to turn it into a tracking link. Example:</p>\n\t\t<pre>&lt;a href=&quot;https:/&zwnj;/listmonk.app&#064;TrackLink&quot;&gt;&lt;/a&gt;</pre>\n\t\t<p>For help, refer to the <a href=\"https://listmonk.app/docs\">documentation</a>.</p>\n\t\t",
+    "body_source": null,
+    "altbody": null,
+    "content_type": "richtext",
+    "send_at": null,
+    "headers": [],
+    "attribs": {},
+    "status": "draft",
+    "tags": [
+     "test-campaign"
+    ],
+    "type": "regular",
+    "messenger": "email",
+    "template_id": 1,
+    "to_send": 0,
+    "sent": 0,
+    "max_subscriber_id": 0,
+    "last_subscriber_id": 0,
+    "archive": false,
+    "archive_slug": "welcome-to-listmonk",
+    "archive_template_id": 2,
+    "archive_meta": {
+     "name": "Subscriber"
+    },
+    "started_at": null,
+    "created_at": "2026-12-19T10:18:51.473762+00:00",
+    "updated_at": "2026-12-19T10:18:51.473762+00:00"
+   },
+   {
+    "id": 3,
+    "uuid": "8249435a-d2ba-447a-931b-a7eafa8fa612",
+    "name": "Reunion",
+    "subject": "See you soon",
+    "from_email": "listmonk <noreply@listmonk.yoursite.com>",
+    "body": "It has been a while",
+    "body_source": null,
+    "altbody": null,
+    "content_type": "plain",
+    "send_at": "2033-09-09T18:30:00+00:00",
+    "headers": [],
+    "attribs": null,
+    "status": "scheduled",
+    "tags": null,
+    "type": "regular",
+    "messenger": "email",
+    "template_id": 1,
+    "to_send": 0,
+    "sent": 0,
+    "max_subscriber_id": 0,
+    "last_subscriber_id": 0,
+    "archive": false,
+    "archive_slug": null,
+    "archive_template_id": null,
+    "archive_meta": {},
+    "started_at": null,
+    "created_at": "2026-12-19T10:22:28.773912+00:00",
+    "updated_at": "2026-12-19T10:22:28.877140+00:00"
+   },
+   {
+    "id": 4,
+    "uuid": "5f40f435-42e4-4eea-9483-9d5ca1dc0aec",
+    "name": "Survey",
+    "subject": "Two minutes",
+    "from_email": "listmonk <noreply@listmonk.yoursite.com>",
+    "body": "Tell us",
+    "body_source": null,
+    "altbody": null,
+    "content_type": "plain",
+    "send_at": "2032-01-15T07:00:00+00:00",
+    "headers": [],
+    "attribs": null,
+    "status": "draft",
+    "tags": null,
+    "type": "regular",
+    "messenger": "email",
+    "template_id": 1,
+    "to_send": 0,
+    "sent": 0,
+    "max_subscriber_id": 0,
+    "last_subscriber_id": 0,
+    "archive": false,
+    "archive_slug": null,
+    "archive_template_id": null,
+    "archive_meta": {},
+    "started_at": null,
+    "created_at": "2026-12-19T10:22:28.934146+00:00",
+    "updated_at": "2026-12-19T10:22:28.934146+00:00"
+   }
+  ],
+  "campaign_lists": [
+   {
+    "id": 1,
+    "campaign_id": 1,
+    "list_id": 1,
+    "list_name": "Default list"
+   },
+   {
+    "id": 3,
+    "campaign_id": 3,
+    "list_id": 3,
+    "list_name": "Alumni"
+   },
+   {
+    "id": 4,
+    "campaign_id": 3,
+    "list_id": 4,
+    "list_name": "Beta testers"
+   },
+   {
+    "id": 5,
+    "campaign_id": 3,
+    "list_id": 5,
+    "list_name": "Nobody yet"
+   },
+   {
+    "id": 6,
+    "campaign_id": 4,
+    "list_id": 5,
+    "list_name": "Nobody yet"
+   }
+  ]
+ },
+ "facts": {}
+}

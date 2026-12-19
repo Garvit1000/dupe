@@ -1,0 +1,205 @@
+{
+ "lists": [
+  {
+   "id": 1,
+   "name": "Default list",
+   "type": "private",
+   "optin": "single",
+   "status": "active",
+   "tags": [
+    "test"
+   ],
+   "description": ""
+  },
+  {
+   "id": 2,
+   "name": "Opt-in list",
+   "type": "public",
+   "optin": "double",
+   "status": "active",
+   "tags": [
+    "test"
+   ],
+   "description": ""
+  },
+  {
+   "id": 3,
+   "name": "Alumni",
+   "type": "private",
+   "optin": "single",
+   "status": "active",
+   "tags": [
+    "a",
+    "b"
+   ],
+   "description": "Class of 2012"
+  },
+  {
+   "id": 4,
+   "name": "Beta testers",
+   "type": "public",
+   "optin": "single",
+   "status": "active",
+   "tags": null,
+   "description": ""
+  },
+  {
+   "id": 5,
+   "name": "Nobody yet",
+   "type": "public",
+   "optin": "single",
+   "status": "active",
+   "tags": null,
+   "description": ""
+  }
+ ],
+ "subscribers": [
+  {
+   "id": 1,
+   "email": "john@example.com",
+   "name": "John Doe",
+   "status": "enabled",
+   "attribs": {
+    "city": "Bengaluru",
+    "good": true,
+    "type": "known"
+   }
+  },
+  {
+   "id": 2,
+   "email": "anon@example.com",
+   "name": "Anon Doe",
+   "status": "enabled",
+   "attribs": {
+    "city": "Bengaluru",
+    "good": true,
+    "type": "unknown"
+   }
+  },
+  {
+   "id": 3,
+   "email": "leo@example.org",
+   "name": "Leo Park",
+   "status": "enabled",
+   "attribs": null
+  },
+  {
+   "id": 4,
+   "email": "sue@example.org",
+   "name": "Sue Lund",
+   "status": "enabled",
+   "attribs": null
+  }
+ ],
+ "subscriber_lists": [
+  {
+   "subscriber_id": 1,
+   "list_id": 1,
+   "status": "unconfirmed"
+  },
+  {
+   "subscriber_id": 2,
+   "list_id": 2,
+   "status": "unconfirmed"
+  },
+  {
+   "subscriber_id": 3,
+   "list_id": 4,
+   "status": "unconfirmed"
+  },
+  {
+   "subscriber_id": 4,
+   "list_id": 3,
+   "status": "unconfirmed"
+  },
+  {
+   "subscriber_id": 4,
+   "list_id": 4,
+   "status": "unsubscribed"
+  }
+ ],
+ "campaigns": [
+  {
+   "id": 1,
+   "name": "Test campaign",
+   "subject": "Welcome to listmonk",
+   "status": "draft",
+   "type": "regular",
+   "content_type": "richtext",
+   "body": "<h3>Hi {{ .Subscriber.FirstName }}!</h3>\n\t\t<p>This is a test e-mail campaign. Your second name is {{ .Subscriber.LastName }} and you are from {{ .Subscriber.Attribs.city }}.</p>\n\t\t<p>Here is a <a href=\"https://listmonk.app@TrackLink\">tracked link</a>.</p>\n\t\t<p>Use the link icon in the editor toolbar or when writing raw HTML or Markdown,\n\t\t\tsimply suffix @TrackLink to the end of a URL to turn it into a tracking link. Example:</p>\n\t\t<pre>&lt;a href=&quot;https:/&zwnj;/listmonk.app&#064;TrackLink&quot;&gt;&lt;/a&gt;</pre>\n\t\t<p>For help, refer to the <a href=\"https://listmonk.app/docs\">documentation</a>.</p>\n\t\t",
+   "send_at": null,
+   "started_at": null,
+   "to_send": 0,
+   "sent": 0,
+   "template_id": 1,
+   "tags": [
+    "test-campaign"
+   ],
+   "archive": false
+  },
+  {
+   "id": 3,
+   "name": "Reunion",
+   "subject": "See you soon",
+   "status": "scheduled",
+   "type": "regular",
+   "content_type": "plain",
+   "body": "It has been a while",
+   "send_at": "2033-09-09T18:30:00+00:00",
+   "started_at": null,
+   "to_send": 0,
+   "sent": 0,
+   "template_id": 1,
+   "tags": null,
+   "archive": false
+  },
+  {
+   "id": 4,
+   "name": "Survey",
+   "subject": "Two minutes",
+   "status": "draft",
+   "type": "regular",
+   "content_type": "plain",
+   "body": "Tell us",
+   "send_at": "2032-01-15T07:00:00+00:00",
+   "started_at": null,
+   "to_send": 0,
+   "sent": 0,
+   "template_id": 1,
+   "tags": null,
+   "archive": false
+  }
+ ],
+ "campaign_lists": [
+  {
+   "id": 1,
+   "campaign_id": 1,
+   "list_id": 1,
+   "list_name": "Default list"
+  },
+  {
+   "id": 3,
+   "campaign_id": 3,
+   "list_id": 3,
+   "list_name": "Alumni"
+  },
+  {
+   "id": 4,
+   "campaign_id": 3,
+   "list_id": 4,
+   "list_name": "Beta testers"
+  },
+  {
+   "id": 5,
+   "campaign_id": 3,
+   "list_id": 5,
+   "list_name": "Nobody yet"
+  },
+  {
+   "id": 6,
+   "campaign_id": 4,
+   "list_id": 5,
+   "list_name": "Nobody yet"
+  }
+ ]
+}

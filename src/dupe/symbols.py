@@ -8,18 +8,20 @@ from typing import Any
 SYMBOL = re.compile(r"\{([a-z][a-z0-9_]*)\}")
 
 
-def substitute(value: Any, bindings: dict[str, str]) -> Any:
-    """Replace "{sym}" placeholders in strings (recursively) with bound concrete values."""
+def substitute(value: Any, bindings: dict[str, str], numbers: bool = False) -> Any:
+    """Replace "{sym}" placeholders in strings (recursively) with bound concrete values. With `numbers`, a string that is only
+    a placeholder of a numeric ID becomes a number, as APIs with numeric IDs expect in a body."""
     if isinstance(value, str):
         def rep(m: re.Match[str]) -> str:
             if m.group(1) not in bindings:
                 raise KeyError(f"unbound symbol {{{m.group(1)}}}")
             return bindings[m.group(1)]
-        return SYMBOL.sub(rep, value)
+        out = SYMBOL.sub(rep, value)
+        return int(out) if numbers and out.isdigit() and SYMBOL.fullmatch(value) else out
     if isinstance(value, dict):
-        return {k: substitute(v, bindings) for k, v in value.items()}
+        return {k: substitute(v, bindings, numbers) for k, v in value.items()}
     if isinstance(value, list):
-        return [substitute(v, bindings) for v in value]
+        return [substitute(v, bindings, numbers) for v in value]
     return value
 
 
