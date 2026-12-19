@@ -1,0 +1,112 @@
+description = "Four lists, four people with several lists each, four campaigns (two lists, scheduled, finished, dated)."
+[[steps]]
+method = "POST"
+path = "/api/lists"
+body = { name = "Zebra club", type = "public", optin = "single", tags = ["z"] }
+bind = { l1 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/lists"
+body = { name = "Alpine", type = "private", optin = "single", description = "Skiers" }
+bind = { l2 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/lists"
+body = { name = "Music", type = "public", optin = "single", tags = ["m", "n", "o"] }
+bind = { l3 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/lists"
+body = { name = "Empty one", type = "private", optin = "single" }
+bind = { l4 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/subscribers"
+body = { email = "zoe@example.net", name = "Zoe Hart", status = "enabled", lists = ["{l3}", "{l1}", "{l2}"], attribs = { age = 31, pets = ["cat"] } }
+bind = { u1 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/subscribers"
+body = { email = "ben@example.net", name = "Ben Ode", status = "blocklisted", lists = ["{l2}", "{l3}"] }
+bind = { u2 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/subscribers"
+body = { email = "ivy@example.net", name = "Ivy Stone", status = "enabled", lists = ["{l1}"] }
+bind = { u3 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/subscribers"
+body = { email = "tom@example.net", name = "Tom Reed", status = "enabled" }
+bind = { u4 = "data.id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/subscribers/lists"
+body = { ids = ["{u1}"], action = "add", target_list_ids = ["{l3}"], status = "confirmed" }
+
+[[steps]]
+method = "POST"
+path = "/api/campaigns"
+body = { name = "Two lists", subject = "Both", lists = ["{l2}", "{l1}"], type = "regular", content_type = "plain", body = "Hello all", messenger = "email" }
+bind = { c1 = "data.id" }
+
+[[steps]]
+method = "POST"
+path = "/api/campaigns"
+body = { name = "Planned", subject = "Later", lists = ["{l3}"], type = "regular", content_type = "plain", body = "Soon", messenger = "email", send_at = "2034-04-04T04:00:00Z" }
+bind = { c2 = "data.id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/campaigns/{c2}/status"
+body = { status = "scheduled" }
+
+[[steps]]
+method = "POST"
+path = "/api/campaigns"
+body = { name = "Over", subject = "Past", lists = ["{l1}", "{l3}"], type = "regular", content_type = "plain", body = "Was fun", messenger = "email" }
+bind = { c3 = "data.id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/campaigns/{c3}/status"
+body = { status = "finished" }
+
+[[steps]]
+method = "POST"
+path = "/api/campaigns"
+body = { name = "Dated draft", subject = "Maybe", lists = ["{l4}"], type = "regular", content_type = "plain", body = "Hm", messenger = "email", send_at = "2030-12-31T23:59:00Z" }
+bind = { c4 = "data.id" }
+
+[[groups]]
+campaign = "c1"
+list = ["l1", "l2"]
+subscriber = "u1"
+
+[[groups]]
+campaign = "c2"
+list = "l3"
+subscriber = "u2"
+
+[[groups]]
+campaign = "c3"
+list = "l3"
+subscriber = "u3"
+
+[[groups]]
+campaign = "c4"
+list = "l4"
+subscriber = "u4"
+
+[values]
+name = ["Winter", ""]
+email = ["pat@example.com", "ivy@example.net", "bad@"]
+send_at = ["2036-06-06T06:00:00Z", "2001-01-01T00:00:00Z"]

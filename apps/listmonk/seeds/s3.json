@@ -1,0 +1,61 @@
+{
+  "seed_id": "s3",
+  "template": "dupe_seed_listmonk_s3",
+  "app": "listmonk",
+  "app_version": "6.2.0",
+  "description": "Four lists, four people with several lists each, four campaigns (two lists, scheduled, finished, dated).",
+  "bindings": {
+    "l1": "3",
+    "l2": "4",
+    "l3": "5",
+    "l4": "6",
+    "u1": "3",
+    "u2": "4",
+    "u3": "5",
+    "u4": "6",
+    "c1": "3",
+    "c2": "4",
+    "c3": "5",
+    "c4": "6"
+  },
+  "groups": [
+    {
+      "campaign": "c1",
+      "list": [
+        "l1",
+        "l2"
+      ],
+      "subscriber": "u1"
+    },
+    {
+      "campaign": "c2",
+      "list": "l3",
+      "subscriber": "u2"
+    },
+    {
+      "campaign": "c3",
+      "list": "l3",
+      "subscriber": "u3"
+    },
+    {
+      "campaign": "c4",
+      "list": "l4",
+      "subscriber": "u4"
+    }
+  ],
+  "values": {
+    "name": [
+      "Winter",
+      ""
+    ],
+    "email": [
+      "pat@example.com",
+      "ivy@example.net",
+      "bad@"
+    ],
+    "send_at": [
+      "2036-06-06T06:00:00Z",
+      "2001-01-01T00:00:00Z"
+    ]
+  }
+}
