@@ -108,3 +108,32 @@ def save_seed_state(driver: HttpAppDriver, seed_id: str) -> Path:
     path = driver.app.seeds_dir / f"{seed_id}.state.json"
     path.write_text(json.dumps(driver.observe().entities, indent=1) + "\n")
     return path
+
+
+def save_seed_facts(driver: HttpAppDriver, seed_id: str) -> Path:
+    """What a dupe may know about a seed besides its state, collected the same way for every app:
+    reads = the answer to every GET operation on the untouched seed, rows = all columns of the watched rows,
+    facts = the values named in the app file."""
+    from itertools import product
+
+    app = driver.app
+    driver.reset(seed_id)
+    seed = load_seed_file(app, seed_id)
+    groups = seed.get("groups", [])
+    symbols = {k: list(dict.fromkeys([*(x for g in groups for v in [g.get(k, [])] for x in ([v] if isinstance(v, str) else v)),
+                                      *(x for x in app.entities[k] if x in driver.bindings)])) for k in app.entities}
+    reads: dict[str, Any] = {}
+    for op in app.operations.values():
+        if op.method != "GET":
+            continue
+        for combo in product(*[symbols.get(p, []) for p in op.placeholders]):
+            action = op.action(dict(zip(op.placeholders, combo)))
+            r = driver.call(action)
+            if r.status < 400:
+                reads[substitute(action.path, driver.bindings)] = r.body
+    facts = {}
+    for name, rule in app.facts.items():
+        facts[name] = dig(driver.call(Action(method="GET", path=rule["path"], label="fact")).body, rule["value"])
+    path = app.seeds_dir / f"{seed_id}.facts.json"
+    path.write_text(json.dumps({"reads": reads, "rows": driver.db.full_rows(), "facts": facts}, indent=1) + "\n")
+    return path

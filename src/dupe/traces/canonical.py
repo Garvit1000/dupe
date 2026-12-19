@@ -10,6 +10,7 @@ Timestamps are replaced by "<ts>"; their ordering is checked separately by invar
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from dataclasses import dataclass, field
 from typing import Any
@@ -77,6 +78,19 @@ def _plain(value: Any) -> Any:
     if isinstance(value, str) and ISO_TS_PATTERN.match(value):
         return "<ts>"
     return value
+
+
+_labels_cache: dict[tuple[str, str], dict[str, str]] = {}
+
+
+def seed_labels(entities: dict[str, list[dict[str, Any]]], id_pattern: re.Pattern[str] = DEFAULT_ID_PATTERN) -> dict[str, str]:
+    """role_labels, remembered: thousands of tests start from the same few seed states."""
+    key = (id_pattern.pattern, json.dumps(entities, sort_keys=True, default=str))
+    if key not in _labels_cache:
+        if len(_labels_cache) > 64:
+            _labels_cache.clear()
+        _labels_cache[key] = role_labels(entities, id_pattern)
+    return _labels_cache[key]
 
 
 def role_labels(entities: dict[str, list[dict[str, Any]]], id_pattern: re.Pattern[str] = DEFAULT_ID_PATTERN,

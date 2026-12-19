@@ -30,6 +30,7 @@ class Operation:
     body: Any = None
     actor: str = "admin"
     creates: dict[str, str] | None = None  # {"entity": kind, "symbol": prefix, "path": where the new ID is}
+    entities: frozenset[str] = frozenset()  # which placeholders are filled with symbols; the others get plain values
 
     @property
     def placeholders(self) -> list[str]:
@@ -50,14 +51,16 @@ class Operation:
         return found
 
     def action(self, choice: dict[str, Any], new_symbol: str | None = None) -> Action:
-        """`choice` maps each placeholder to a symbol (entities, str) or a plain value (values)."""
+        """`choice` maps each placeholder to a symbol (entities) or a plain value (values)."""
+        def one(name: str) -> Any:
+            return "{%s}" % choice[name] if name in self.entities else choice[name]
+
         def fill(v: Any) -> Any:
             if isinstance(v, str):
                 whole = SYMBOL.fullmatch(v)
-                if whole and not isinstance(choice[whole.group(1)], str):
-                    return choice[whole.group(1)]  # keep numbers as numbers
-                return SYMBOL.sub(lambda m: "{%s}" % choice[m.group(1)] if isinstance(choice[m.group(1)], str)
-                                  else str(choice[m.group(1)]), v)
+                if whole:
+                    return one(whole.group(1))  # keep numbers and true/false as they are
+                return SYMBOL.sub(lambda m: str(one(m.group(1))), v)
             if isinstance(v, dict):
                 return {k: fill(x) for k, x in v.items()}
             if isinstance(v, list):
@@ -85,6 +88,7 @@ class AppSpec:
     error_type: str = "type"  # dotted path to the error category in a failed response ("" = the app sends none)
     error_message: str = "message"  # dotted path to the error text
     time_fields: tuple[str, ...] = ()  # response fields that hold a time as a number
+    facts: dict[str, dict[str, str]] = field(default_factory=dict)  # name -> {"path": GET path, "value": where in the answer}
 
     def error_of(self, body: Any) -> tuple[str | None, Any]:
         """(category, text) of a failed response; None for what is not there."""
@@ -132,13 +136,13 @@ def parse_app(text: str, root: Path) -> AppSpec:
                 raise AppFileError(f"operation {o['name']} is listed twice")
             method = o.get("method", "POST")
             ops[o["name"]] = Operation(o["name"], method, o["path"], o.get("body", None if method == "GET" else {}),
-                                       o.get("actor", "admin"), o.get("creates"))
+                                       o.get("actor", "admin"), o.get("creates"), frozenset(d.get("entities", {})))
         spec = AppSpec(name=d["name"], version=d["version"], root=root, http=d["http"], database=d["database"],
                        auth=d.get("auth", {}), ids=IdFormat(ids.get("pattern"), ids.get("style", "serial")), tables=tables,
                        operations=ops, entities=d.get("entities", {}), values=d.get("values", {}),
                        error_type=d.get("errors", {}).get("type", "type"),
                        error_message=d.get("errors", {}).get("message", "message"),
-                       time_fields=tuple(d.get("responses", {}).get("time_fields", ())))
+                       time_fields=tuple(d.get("responses", {}).get("time_fields", ())), facts=d.get("facts", {}))
     except KeyError as e:
         raise AppFileError(f"{root / 'app.toml'}: missing {e}") from None
     except (tomllib.TOMLDecodeError, re.error) as e:

@@ -5,6 +5,7 @@ from __future__ import annotations
 import functools
 import hashlib
 import json
+import os
 import statistics
 import time
 from collections import Counter
@@ -50,6 +51,58 @@ def app_check(name: str, seed_id: str = typer.Option("", help="Also reset to thi
     for table, rows in d.observe().entities.items():
         typer.echo(f"  table {table}: {len(rows)} rows")
     typer.echo("app file matches the running app")
+
+
+@app.command("build-init")
+def build_init(name: str, run: Path = typer.Option(..., help="Folder for this build."), store: list[str] = typer.Option(["s1"]),
+               train: list[Path] = typer.Option(..., help="Recordings the writer learns from."),
+               check: list[Path] = typer.Option(..., help="Recordings kept hidden; they decide what is accepted.")) -> None:
+    """Prepare a build: the writer's workspace, and the hidden tests beside it."""
+    from dupe.build.workspace import create
+
+    up = "/".join([".."] * (len(run.parts) + 1))
+    extra = f"-e DUPE_APPS_DIR={os.environ['DUPE_APPS_DIR']} " if os.environ.get("DUPE_APPS_DIR") else ""
+    create(run, name, store, train, check, f'cd "$(dirname "$0")/{up}" && docker compose -f docker-compose.dev.yml run --rm -T {extra}sealed '
+                                           f"python -m dupe.cli build-check {run.as_posix()} 2>&1 | grep -v '^ Container'")
+    typer.echo(f"ready: {run / 'workspace'}")
+
+
+@app.command("build-add")
+def build_add(run: Path, train: list[Path] = typer.Option(..., help="New recordings to learn from.")) -> None:
+    """Give the writer more recordings. Their tests show where the accepted dupe is still wrong."""
+    from dupe.build.run import Build
+    from dupe.build.workspace import create
+
+    b, w = Build(run), run / "workspace"
+    script = (w / "check.sh").read_text().splitlines()[-1]
+    create(run, b.config["app"], b.config["stores"], [Path(p) for p in b.config["train"]] + list(train),
+           [Path(p) for p in b.config["check"]], script)
+    typer.echo(Build(run).check(3))
+
+
+@app.command("build-check")
+def build_check(run: Path, limit: int = 12) -> None:
+    """Test the current dupe.py against the known recordings and show the most important mistakes."""
+    from dupe.build.run import Build
+
+    typer.echo(Build(run).check(limit))
+
+
+@app.command("build-submit")
+def build_submit(run: Path) -> None:
+    """Decide whether the current dupe.py becomes the next accepted version (known and hidden tests)."""
+    from dupe.build.run import Build
+
+    typer.echo(json.dumps(Build(run).submit(), indent=1))
+
+
+@app.command("seed-facts")
+def seed_facts(name: str, seed_id: str = "s1") -> None:
+    """Save what a dupe may know about a seed besides its state: first answers, full rows and named facts."""
+    from dupe.adapters.http_app import HttpAppDriver, save_seed_facts
+    from dupe.app import load_app
+
+    typer.echo(f"saved {save_seed_facts(HttpAppDriver(load_app(name)), seed_id)}")
 
 
 @app.command()

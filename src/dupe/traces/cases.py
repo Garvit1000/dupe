@@ -20,6 +20,8 @@ def did_something(s: Step) -> bool:
         return False
     if s.response.status < 400:
         return s.response.status != 0
+    if s.action.bind:  # a refused attempt to create something can still use up a number (an ID or a "return #3")
+        return True
     return _touched_existing_rows(s)
 
 
@@ -47,15 +49,15 @@ def split(trace: Trace, full: bool = True) -> list[Trace]:
     return out
 
 
-def split_all(traces: list[Trace], full: bool = True) -> list[Trace]:
+def split_all(traces: list[Trace], full: bool = True, beginnings: bool = False) -> list[Trace]:
     """All tests from all recordings, each distinct sequence of requests once, shortest first. A test whose requests are
-    the beginning of another test is dropped: the longer one covers it."""
+    the beginning of another test is dropped (unless `beginnings`): the longer one covers it."""
     unique: dict[str, Trace] = {}
     for t in traces:
         for c in split(t, full):
             unique.setdefault(_key(c.steps), c)
     inner = {_key(c.steps[:-1]) for c in unique.values()}
-    return sorted((c for k, c in unique.items() if k not in inner), key=lambda c: len(c.steps))
+    return sorted((c for k, c in unique.items() if beginnings or k not in inner), key=lambda c: len(c.steps))
 
 
 def _key(steps: list[Step]) -> str:

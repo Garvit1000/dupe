@@ -79,6 +79,17 @@ class PgDatabase:
             c.read_only = True
             return [dict(r) for r in c.execute(statement, params).fetchall()]
 
+    def full_rows(self) -> dict[str, list[dict[str, Any]]]:
+        """Every column of the watched tables, for what never changes during a sequence (titles, owners, addresses)."""
+        out: dict[str, list[dict[str, Any]]] = {}
+        with psycopg.connect(self.app_dsn(), row_factory=dict_row) as c:
+            c.read_only = True
+            for table, ts in self.scope.items():
+                order = sql.SQL(", ").join(sql.Identifier(col) for col in ts.key)
+                rows = c.execute(sql.SQL("SELECT * FROM {t} ORDER BY {o}").format(t=sql.Identifier(table), o=order)).fetchall()
+                out[table] = [{k: normalize(v) for k, v in r.items()} for r in rows]
+        return out
+
     def observe(self) -> dict[str, list[dict[str, Any]]]:
         out: dict[str, list[dict[str, Any]]] = {}
         with psycopg.connect(self.app_dsn(), row_factory=dict_row) as c:

@@ -43,6 +43,10 @@ fulfillment = { columns = ["id", "location_id", "shipped_at", "delivered_at", "c
 reservation_item = { columns = ["id", "line_item_id", "inventory_item_id", "location_id", "quantity"] }
 inventory_level = { columns = ["inventory_item_id", "location_id", "stocked_quantity", "reserved_quantity", "incoming_quantity"], key = ["inventory_item_id", "location_id"] }
 
+# Values that appear in answers but in no watched table; read once per seed.
+[facts]
+admin_user_id = { path = "/admin/users/me", value = "user.id" }
+
 # What the placeholders in the operations below may be filled with.
 # Entities are seed symbols; the n-th entries of "order", "item" and "payment" belong together.
 [entities]

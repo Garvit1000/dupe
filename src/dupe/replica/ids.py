@@ -42,6 +42,9 @@ class SerialGenerator(_Clock):
         super().__init__(seed_text, seed)
         self._last: dict[str, int] = {}
 
+    def started(self, name: str) -> bool:
+        return name in self._last
+
     def start(self, name: str, last: int) -> None:
         self._last[name] = last
 

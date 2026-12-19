@@ -21,6 +21,21 @@ services:
       - "host.docker.internal:host-gateway"  # lets the driver reach Medusa on the host ports
     command: ["sh", "-c", "uv sync --extra dev && exec sh"]
 
+  # Runs dupes written by a model: no network, and the project is read-only.
+  sealed:
+    image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+    working_dir: /work
+    network_mode: none
+    volumes:
+      - .:/work:ro
+      - venv:/opt/venv:ro
+      - build-cache:/tmp
+    environment:
+      PATH: /opt/venv/bin:/usr/local/bin:/usr/bin:/bin
+      PYTHONPATH: /work/src
+      PYTHONDONTWRITEBYTECODE: "1"
+
 volumes:
+  build-cache:
   venv:
   uv-cache:

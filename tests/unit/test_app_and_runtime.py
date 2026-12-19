@@ -128,7 +128,7 @@ def _shape(v):
 
 def test_an_operation_fills_symbols_and_keeps_numbers(desk):
     a = desk.operations["add_note"].action({"ticket": "t1", "text": "t1", "count": 2}, "n1")
-    assert (a.path, a.body["n"], a.bind) == ("/tickets/{t1}/notes", 2, {"n1": "id"})
+    assert (a.path, a.body, a.bind) == ("/tickets/{t1}/notes", {"text": "t1", "n": 2}, {"n1": "id"})  # a text is not a symbol
 
 
 @pytest.mark.parametrize("old, new, message", [

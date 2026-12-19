@@ -12,7 +12,7 @@ from typing import Any, Callable
 from dupe.conform.diff import diff
 from dupe.contracts import Trace
 from dupe.probe.postgres import TableScope
-from dupe.traces.canonical import DEFAULT_IDS, Canonicalizer, IdFormat, role_labels
+from dupe.traces.canonical import DEFAULT_IDS, Canonicalizer, IdFormat, seed_labels
 
 
 def fixture_from_trace(trace: Trace, scope: dict[str, TableScope], ids: IdFormat = DEFAULT_IDS,
@@ -21,7 +21,7 @@ def fixture_from_trace(trace: Trace, scope: dict[str, TableScope], ids: IdFormat
     # Seed-state IDs are named by structural role, so fixtures stay valid across fresh boots of the app;
     # IDs created during the trace are numbered by first appearance.
     start = trace.start or (trace.steps[0].before if trace.steps else None)
-    c = Canonicalizer(ids, premap=role_labels(start.entities if start else {}, ids.full))
+    c = Canonicalizer(ids, premap=seed_labels(start.entities if start else {}, ids.full))
     steps = []
     for s in trace.steps:
         changes = diff(s.before.entities, s.after.entities, scope)

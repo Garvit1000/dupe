@@ -58,6 +58,7 @@ class Replica:
     """Implements the AppDriver protocol in memory."""
 
     app_name: str = ""
+    uses_facts = False  # load <seed>.facts.json into self.seed at every reset
     undo_failed = True  # a rejected request leaves no trace, unless it was raised with keep=True
 
     def __init__(self, id_seed: int = 0) -> None:
@@ -67,7 +68,8 @@ class Replica:
         self.hidden: dict[str, Any] = {}  # facts the rules need that no watched table shows; undone and reset like state
         self.id_seed = id_seed  # takes effect at the next reset
         self._ids: Any = None
-        self._files: dict[str, tuple[str, str, Any]] = {}  # seed id -> (state, bindings, templates); files are read once
+        self._files: dict[str, tuple[str, str, Any, str]] = {}  # seed id -> (state, bindings, templates, facts); read once
+        self.seed: dict[str, Any] = {}  # {"reads": GET path -> answer, "rows": table -> full rows, "facts": name -> value}
         self._routes = [(m, compile_route(p), h) for m, p, h in self.routes()]
 
     # -- to be written per app ---------------------------------------------
@@ -78,7 +80,15 @@ class Replica:
         """Clear app-specific memory. `templates` is <seed>.bodies.json if the app has one, else None."""
 
     def error_body(self, e: Rejected) -> Any:
-        return {"type": e.type, "message": e.message}
+        """The answer to a refused request: type and message where the app file says they are. Override for anything more."""
+        body: dict[str, Any] = {}
+        for path, value in ((self.app.error_type, e.type), (self.app.error_message, e.message)):
+            at, keys = body, path.split(".") if path else []
+            for k in keys[:-1]:
+                at = at.setdefault(k, {})
+            if keys:
+                at[keys[-1]] = value
+        return body
 
     def before_call(self, action: Action) -> None:
         """Runs before every request that reaches the rules."""
@@ -87,11 +97,15 @@ class Replica:
     def reset(self, seed_id: str) -> None:
         if seed_id not in self._files:
             folder = self.app.seeds_dir
-            bodies = folder / f"{seed_id}.bodies.json"
+            bodies, facts = folder / f"{seed_id}.bodies.json", folder / f"{seed_id}.facts.json"
             self._files[seed_id] = ((folder / f"{seed_id}.state.json").read_text(),
                                     json.dumps(json.loads((folder / f"{seed_id}.json").read_text())["bindings"]),
-                                    json.loads(bodies.read_text()) if bodies.is_file() else None)
-        state, bindings, templates = self._files[seed_id]
+                                    json.loads(bodies.read_text()) if bodies.is_file() else None,
+                                    facts.read_text() if facts.is_file() else "{}")
+            self.seed = {}
+        state, bindings, templates, facts_text = self._files[seed_id]
+        if self.uses_facts:
+            self.seed = json.loads(facts_text)
         self.state, self.bindings, self.hidden = json.loads(state), json.loads(bindings), {}
         self._ids = make_ids(self.app.ids.style, state + bindings, self.id_seed)
         self.on_reset(templates)
@@ -128,8 +142,12 @@ class Replica:
         return Response(status=501, body={"message": f"{action.method} {path} not modelled"}, error_type="dupe_unmodeled")
 
     # -- helpers for the rules ---------------------------------------------
-    def _new_id(self, prefix: str = "") -> str:
-        return self._ids.new(prefix)
+    def _new_id(self, name: str = "") -> Any:
+        """`name` is the prefix of an ID such as "order_01J...", or the table for plain numbers, which go on after the highest
+        number in that table. Like a database, a number used by a request that then fails is not given out again."""
+        if self.app.ids.style == "serial" and not self._ids.started(name) and self.state.get(name):
+            self._ids.start(name, max(int(r["id"]) for r in self.state[name]))
+        return self._ids.new(name)
 
     def _now(self) -> str:
         return self._ids.now()
