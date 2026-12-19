@@ -127,7 +127,10 @@ class PgDatabase:
 def normalize(value: Any) -> Any:
     """Make DB values JSON-friendly and comparable across systems."""
     if isinstance(value, Decimal):
-        return int(value) if value == value.to_integral_value() else str(value.normalize())
+        if value == value.to_integral_value():
+            return int(value)
+        number = float(value)  # as apps answer it in JSON; text only if digits would get lost
+        return number if Decimal(str(number)) == value else str(value.normalize())
     if isinstance(value, (dt.datetime, dt.date)):
         return value.isoformat()
     if isinstance(value, uuid.UUID):

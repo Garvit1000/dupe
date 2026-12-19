@@ -1,0 +1,188 @@
+description = "Six projects: a chain of three whose middle one is archived, a shared parent with a child, one alone. Six tasks, three labels."
+bindings = { me = 1, mia = 2 }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "Studio" }
+bind = { p1 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "Records", parent_project_id = "{p1}" }
+bind = { p2 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "Drafts", parent_project_id = "{p2}" }
+bind = { p3 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "Solo" }
+bind = { p4 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "Shop" }
+bind = { p5 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "Orders", parent_project_id = "{p5}" }
+bind = { p6 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p5}/users"
+body = { username = "mia", permission = 0 }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/labels"
+body = { title = "blue" }
+bind = { b1 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/labels"
+body = { title = "slow" }
+bind = { b2 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/labels"
+body = { title = "paid" }
+bind = { b3 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p1}/tasks"
+body = { title = "Tune piano", priority = 4 }
+bind = { t1 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p3}/tasks"
+body = { title = "Second verse", percent_done = 0.4 }
+bind = { t2 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p4}/tasks"
+body = { title = "Run 5 km", repeat_after = 172800, due_date = "2031-11-11T06:30:00Z" }
+bind = { t3 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p6}/tasks"
+body = { title = "Send parcel", priority = 1, due_date = "2035-05-05T15:00:00Z" }
+bind = { t4 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p5}/tasks"
+body = { title = "Count stock" }
+bind = { t5 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p2}/tasks"
+body = { title = "Find label" }
+bind = { t6 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t4}/assignees"
+body = { user_id = "{mia}" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t2}/assignees"
+body = { user_id = "{me}" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t4}/labels"
+body = { label_id = "{b3}" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t4}/labels"
+body = { label_id = "{b1}" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t2}/labels"
+body = { label_id = "{b2}" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t5}/relations"
+body = { other_task_id = "{t4}", relation_kind = "blocking" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t1}/relations"
+body = { other_task_id = "{t3}", relation_kind = "subtask" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t5}/comments"
+body = { comment = "By Friday" }
+bind = { k1 = "id" }
+
+[[steps]]
+method = "POST"
+path = "/api/v1/tasks/{t5}"
+body = { title = "Count stock", done = true }
+
+[[steps]]
+method = "POST"
+path = "/api/v1/projects/{p2}"
+body = { title = "Records", is_archived = true }
+
+[[groups]]
+task = "t4"
+project = "p6"
+label = "b1"
+user = "mia"
+
+[[groups]]
+task = "t2"
+project = "p3"
+label = "b2"
+user = "mia"
+
+[[groups]]
+task = "t1"
+project = "p1"
+label = "b3"
+user = "mia"
+
+[[groups]]
+task = "t3"
+project = "p4"
+label = "b1"
+user = "mia"
+
+[[groups]]
+task = "t5"
+project = "p5"
+label = "b2"
+user = "me"
+
+[[groups]]
+task = "t6"
+project = "p2"
+label = "b3"
+user = "me"
+
+[values]
+title = ["Order strings", ""]
+priority = [1, 2]

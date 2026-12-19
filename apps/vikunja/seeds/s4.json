@@ -1,0 +1,75 @@
+{
+  "seed_id": "s4",
+  "template": "dupe_seed_vikunja_s4",
+  "app": "vikunja",
+  "app_version": "2.9.1",
+  "description": "Six projects: a chain of three whose middle one is archived, a shared parent with a child, one alone. Six tasks, three labels.",
+  "bindings": {
+    "me": "1",
+    "mia": "2",
+    "p1": "3",
+    "p2": "4",
+    "p3": "5",
+    "p4": "6",
+    "p5": "7",
+    "p6": "8",
+    "b1": "1",
+    "b2": "2",
+    "b3": "3",
+    "t1": "1",
+    "t2": "2",
+    "t3": "3",
+    "t4": "4",
+    "t5": "5",
+    "t6": "6",
+    "k1": "1"
+  },
+  "groups": [
+    {
+      "task": "t4",
+      "project": "p6",
+      "label": "b1",
+      "user": "mia"
+    },
+    {
+      "task": "t2",
+      "project": "p3",
+      "label": "b2",
+      "user": "mia"
+    },
+    {
+      "task": "t1",
+      "project": "p1",
+      "label": "b3",
+      "user": "mia"
+    },
+    {
+      "task": "t3",
+      "project": "p4",
+      "label": "b1",
+      "user": "mia"
+    },
+    {
+      "task": "t5",
+      "project": "p5",
+      "label": "b2",
+      "user": "me"
+    },
+    {
+      "task": "t6",
+      "project": "p2",
+      "label": "b3",
+      "user": "me"
+    }
+  ],
+  "values": {
+    "title": [
+      "Order strings",
+      ""
+    ],
+    "priority": [
+      1,
+      2
+    ]
+  }
+}

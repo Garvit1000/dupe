@@ -25,7 +25,7 @@ def test_dig():
 
 def test_normalize_decimals():
     from decimal import Decimal
-    assert normalize(Decimal("40")) == 40 and normalize(Decimal("10.50")) == "10.5"
+    assert normalize(Decimal("40")) == 40 and normalize(Decimal("10.50")) == 10.5
 
 
 def test_embedded_ids_in_messages_are_canonicalized():

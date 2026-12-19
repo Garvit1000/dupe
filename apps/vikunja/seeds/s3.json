@@ -1,0 +1,64 @@
+{
+  "seed_id": "s3",
+  "template": "dupe_seed_vikunja_s3",
+  "app": "vikunja",
+  "app_version": "2.9.1",
+  "description": "Four projects three levels deep, one shared, one archived parent with a child. Five tasks: a repeating one with labels, a done one, a chain of relations.",
+  "bindings": {
+    "me": "1",
+    "mia": "2",
+    "p1": "3",
+    "p2": "4",
+    "p3": "5",
+    "p4": "6",
+    "p5": "7",
+    "b1": "1",
+    "b2": "2",
+    "t1": "1",
+    "t2": "2",
+    "t3": "3",
+    "t4": "4",
+    "t5": "5",
+    "k1": "1",
+    "k2": "2"
+  },
+  "groups": [
+    {
+      "task": [
+        "t1",
+        "t2"
+      ],
+      "project": "p3",
+      "label": "b1",
+      "user": "mia"
+    },
+    {
+      "task": "t3",
+      "project": "p2",
+      "label": "b2",
+      "user": "me"
+    },
+    {
+      "task": "t4",
+      "project": "p5",
+      "label": "b1",
+      "user": "mia"
+    },
+    {
+      "task": "t5",
+      "project": "p1",
+      "label": "b2",
+      "user": "mia"
+    }
+  ],
+  "values": {
+    "title": [
+      "Fix the roof",
+      ""
+    ],
+    "priority": [
+      2,
+      3
+    ]
+  }
+}

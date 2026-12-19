@@ -1,0 +1,245 @@
+{
+ "projects": [
+  {
+   "id": 1,
+   "title": "Inbox",
+   "parent_project_id": null,
+   "is_archived": false,
+   "deleted_at": null
+  },
+  {
+   "id": 2,
+   "title": "Inbox",
+   "parent_project_id": null,
+   "is_archived": false,
+   "deleted_at": null
+  },
+  {
+   "id": 3,
+   "title": "Studio",
+   "parent_project_id": null,
+   "is_archived": false,
+   "deleted_at": null
+  },
+  {
+   "id": 4,
+   "title": "Records",
+   "parent_project_id": 3,
+   "is_archived": true,
+   "deleted_at": null
+  },
+  {
+   "id": 5,
+   "title": "Drafts",
+   "parent_project_id": 4,
+   "is_archived": true,
+   "deleted_at": null
+  },
+  {
+   "id": 6,
+   "title": "Solo",
+   "parent_project_id": null,
+   "is_archived": false,
+   "deleted_at": null
+  },
+  {
+   "id": 7,
+   "title": "Shop",
+   "parent_project_id": null,
+   "is_archived": false,
+   "deleted_at": null
+  },
+  {
+   "id": 8,
+   "title": "Orders",
+   "parent_project_id": 7,
+   "is_archived": false,
+   "deleted_at": null
+  }
+ ],
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Tune piano",
+   "project_id": 3,
+   "done": false,
+   "done_at": null,
+   "due_date": null,
+   "repeat_after": 0,
+   "priority": 4,
+   "percent_done": 0.0,
+   "index": 1,
+   "deleted_at": null
+  },
+  {
+   "id": 2,
+   "title": "Second verse",
+   "project_id": 5,
+   "done": false,
+   "done_at": null,
+   "due_date": null,
+   "repeat_after": 0,
+   "priority": 0,
+   "percent_done": 0.4,
+   "index": 1,
+   "deleted_at": null
+  },
+  {
+   "id": 3,
+   "title": "Run 5 km",
+   "project_id": 6,
+   "done": false,
+   "done_at": null,
+   "due_date": "2031-11-11T06:30:00",
+   "repeat_after": 172800,
+   "priority": 0,
+   "percent_done": 0.0,
+   "index": 1,
+   "deleted_at": null
+  },
+  {
+   "id": 4,
+   "title": "Send parcel",
+   "project_id": 8,
+   "done": false,
+   "done_at": null,
+   "due_date": "2035-05-05T15:00:00",
+   "repeat_after": 0,
+   "priority": 1,
+   "percent_done": 0.0,
+   "index": 1,
+   "deleted_at": null
+  },
+  {
+   "id": 5,
+   "title": "Count stock",
+   "project_id": 7,
+   "done": true,
+   "done_at": "2026-12-19T11:32:48",
+   "due_date": null,
+   "repeat_after": 0,
+   "priority": 0,
+   "percent_done": 0.0,
+   "index": 1,
+   "deleted_at": null
+  },
+  {
+   "id": 6,
+   "title": "Find label",
+   "project_id": 4,
+   "done": false,
+   "done_at": null,
+   "due_date": null,
+   "repeat_after": 0,
+   "priority": 0,
+   "percent_done": 0.0,
+   "index": 1,
+   "deleted_at": null
+  }
+ ],
+ "task_relations": [
+  {
+   "id": 1,
+   "task_id": 5,
+   "other_task_id": 4,
+   "relation_kind": "blocking"
+  },
+  {
+   "id": 2,
+   "task_id": 4,
+   "other_task_id": 5,
+   "relation_kind": "blocked"
+  },
+  {
+   "id": 3,
+   "task_id": 1,
+   "other_task_id": 3,
+   "relation_kind": "subtask"
+  },
+  {
+   "id": 4,
+   "task_id": 3,
+   "other_task_id": 1,
+   "relation_kind": "parenttask"
+  }
+ ],
+ "label_tasks": [
+  {
+   "id": 1,
+   "task_id": 4,
+   "label_id": 3
+  },
+  {
+   "id": 2,
+   "task_id": 4,
+   "label_id": 1
+  },
+  {
+   "id": 3,
+   "task_id": 2,
+   "label_id": 2
+  }
+ ],
+ "task_assignees": [
+  {
+   "id": 1,
+   "task_id": 4,
+   "user_id": 2
+  },
+  {
+   "id": 2,
+   "task_id": 2,
+   "user_id": 1
+  }
+ ],
+ "task_comments": [
+  {
+   "id": 1,
+   "comment": "By Friday",
+   "task_id": 5,
+   "author_id": 1
+  }
+ ],
+ "task_buckets": [
+  {
+   "bucket_id": 13,
+   "task_id": 1,
+   "project_view_id": 20
+  },
+  {
+   "bucket_id": 4,
+   "task_id": 2,
+   "project_view_id": 8
+  },
+  {
+   "bucket_id": 19,
+   "task_id": 2,
+   "project_view_id": 28
+  },
+  {
+   "bucket_id": 22,
+   "task_id": 3,
+   "project_view_id": 32
+  },
+  {
+   "bucket_id": 10,
+   "task_id": 4,
+   "project_view_id": 16
+  },
+  {
+   "bucket_id": 28,
+   "task_id": 4,
+   "project_view_id": 40
+  },
+  {
+   "bucket_id": 27,
+   "task_id": 5,
+   "project_view_id": 36
+  },
+  {
+   "bucket_id": 16,
+   "task_id": 6,
+   "project_view_id": 24
+  }
+ ]
+}

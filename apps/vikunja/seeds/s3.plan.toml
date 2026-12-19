@@ -1,0 +1,164 @@
+description = "Four projects three levels deep, one shared, one archived parent with a child. Five tasks: a repeating one with labels, a done one, a chain of relations."
+bindings = { me = 1, mia = 2 }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "Company" }
+bind = { p1 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "Team", parent_project_id = "{p1}" }
+bind = { p2 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "Sprint", parent_project_id = "{p2}" }
+bind = { p3 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "Attic" }
+bind = { p4 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects"
+body = { title = "Box", parent_project_id = "{p4}" }
+bind = { p5 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p1}/users"
+body = { username = "mia", permission = 2 }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/labels"
+body = { title = "home" }
+bind = { b1 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/labels"
+body = { title = "fast" }
+bind = { b2 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p3}/tasks"
+body = { title = "Ship it", priority = 2, percent_done = 0.75, due_date = "2033-03-03T03:00:00Z" }
+bind = { t1 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p3}/tasks"
+body = { title = "Standup", repeat_after = 604800, due_date = "2030-01-07T09:00:00Z" }
+bind = { t2 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p2}/tasks"
+body = { title = "Hire someone", priority = 1 }
+bind = { t3 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p5}/tasks"
+body = { title = "Old lamp" }
+bind = { t4 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/projects/{p1}/tasks"
+body = { title = "Plan year" }
+bind = { t5 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t2}/labels"
+body = { label_id = "{b1}" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t2}/labels"
+body = { label_id = "{b2}" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t1}/assignees"
+body = { user_id = "{mia}" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t1}/assignees"
+body = { user_id = "{me}" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t5}/relations"
+body = { other_task_id = "{t3}", relation_kind = "subtask" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t3}/relations"
+body = { other_task_id = "{t1}", relation_kind = "subtask" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t1}/relations"
+body = { other_task_id = "{t2}", relation_kind = "related" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t1}/comments"
+body = { comment = "First" }
+bind = { k1 = "id" }
+
+[[steps]]
+method = "PUT"
+path = "/api/v1/tasks/{t1}/comments"
+body = { comment = "Second" }
+bind = { k2 = "id" }
+
+[[steps]]
+method = "POST"
+path = "/api/v1/tasks/{t3}"
+body = { title = "Hire someone", done = true }
+
+[[steps]]
+method = "POST"
+path = "/api/v1/projects/{p4}"
+body = { title = "Attic", is_archived = true }
+
+[[groups]]
+task = ["t1", "t2"]
+project = "p3"
+label = "b1"
+user = "mia"
+
+[[groups]]
+task = "t3"
+project = "p2"
+label = "b2"
+user = "me"
+
+[[groups]]
+task = "t4"
+project = "p5"
+label = "b1"
+user = "mia"
+
+[[groups]]
+task = "t5"
+project = "p1"
+label = "b2"
+user = "mia"
+
+[values]
+title = ["Fix the roof", ""]
+priority = [2, 3]

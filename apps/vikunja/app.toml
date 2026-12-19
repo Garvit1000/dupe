@@ -34,6 +34,10 @@ task_assignees = { columns = ["id", "task_id", "user_id"] }
 task_comments = { columns = ["id", "comment", "task_id", "author_id"] }
 task_buckets = { columns = ["bucket_id", "task_id", "project_view_id"], key = ["task_id", "project_view_id"] }
 
+[facts]
+labels = { path = "/api/v1/labels" }
+shared_with = { path = "/api/v1/projects/{id}/users", each = "projects" }
+
 [entities]
 task = []
 project = []

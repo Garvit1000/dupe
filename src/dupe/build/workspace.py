@@ -50,7 +50,7 @@ class Dupe(Replica):
   `Rejected(status, type, message)`. A rejected request is undone completely. `keep=True` keeps what was changed before it.
 - `self.hidden` is a dict for what the rules must remember but no watched table shows. It is undone and reset with the state.
 - `self.seed` (read only, do not change it) holds facts about the untouched store: `self.seed["reads"]` maps each GET path to its first
-  answer, `self.seed["rows"]` has the watched rows with all their columns, `self.seed["facts"]` has named values.
+  answer, `self.seed["rows"]` has the watched rows with all their columns, `self.seed["facts"]` has named values{facts}.
 - {id_help} `self._now()` is the current time; `self._get`, `self._all` and `self._insert` find and add rows.
   Copy with `from dupe.plain import copy_plain`. `on_reset(templates)` runs after every reset.
 
@@ -68,7 +68,8 @@ IDs are shown as symbols or numbered in order of appearance (`ordch_#1`), times 
 ## Rules
 - Find the rule behind the examples; never handle a single example. Prices, quantities and the number of orders or products
   differ between stores, and hidden tests use other combinations.
-- No value of a store may be in the code (names, IDs, emails, addresses). Read them from the state or `self.seed`.
+- No value of a store may be in the code (names, IDs, emails, addresses). Read them from the state or `self.seed`; `self.bindings` is not
+  allowed either. The same goes for dates the app uses for "never": take them from an answer.
 - Allowed imports: {imports}. No files, no network, no `getattr`, no `print`.
 - If you must guess, choose the simplest rule that fits all examples, and mark it with a comment `GUESS`.
 
@@ -235,7 +236,9 @@ def create(run: Path, app_name: str, stores: list[str], train: list[Path], check
                if serial else "`self._new_id(prefix)` makes an ID such as `prefix_01J...`.")
     id_rule = ("IDs are plain numbers and must be equal." if serial else
                "IDs count as equal when they stand for the same thing and have the same prefix.")
-    (work / "GUIDE.md").write_text(GUIDE.format(app=app_name, twins=("Fields starting with " + ", ".join(f"`{t}`" for t in sorted(twins))
+    named = "; ".join(f"`{n}` = " + (f"for each row of {r['each']} (key: its ID as text) " if "each" in r else "") + f"the answer to GET {r['path']}"
+                      + (f" at {r['value']}" if r.get("value") else "") for n, r in app.facts.items())
+    (work / "GUIDE.md").write_text(GUIDE.format(app=app_name, facts=f" ({named})" if named else "", twins=("Fields starting with " + ", ".join(f"`{t}`" for t in sorted(twins))
                                                                + " that only repeat their neighbour are left out of the lists (look at one complete answer for their form).") if twins else "", id_help=id_help, id_rule=id_rule, error_shape=json.dumps(shape), imports=", ".join(sorted(IMPORTS - {"__future__"})), operations=ops, tables=tables,
                                                 stores="\n".join(about), seconds=max(10, len(tests) // 150)), encoding="utf-8")
     if not (work / "dupe.py").exists():

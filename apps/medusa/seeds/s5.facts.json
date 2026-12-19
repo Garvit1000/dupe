@@ -1,0 +1,6466 @@
+{
+ "reads": {
+  "/admin/orders/order_01MA71TAP49BBK095760M1K24B": {
+   "order": {
+    "id": "order_01MA71TAP49BBK095760M1K24B",
+    "display_id": 1,
+    "custom_display_id": null,
+    "status": "pending",
+    "version": 1,
+    "summary": {
+     "paid_total": 0,
+     "raw_paid_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "refunded_total": 0,
+     "accounting_total": 12.45,
+     "credit_line_total": 0,
+     "transaction_total": 0,
+     "pending_difference": 12.45,
+     "raw_refunded_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "current_order_total": 12.45,
+     "original_order_total": 12.45,
+     "raw_accounting_total": {
+      "value": "12.45",
+      "precision": 20
+     },
+     "raw_credit_line_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_transaction_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_pending_difference": {
+      "value": "12.45",
+      "precision": 20
+     },
+     "raw_current_order_total": {
+      "value": "12.45",
+      "precision": 20
+     },
+     "raw_original_order_total": {
+      "value": "12.45",
+      "precision": 20
+     }
+    },
+    "total": 12.45,
+    "metadata": null,
+    "locale": null,
+    "created_at": "2026-12-19T11:43:25.893Z",
+    "updated_at": "2026-12-19T11:43:25.893Z",
+    "region_id": "reg_01MA1QS7GNDVC7F62HD71X8PYF",
+    "subtotal": 12.45,
+    "tax_total": 0,
+    "discount_total": 0,
+    "discount_tax_total": 0,
+    "original_total": 12.45,
+    "original_subtotal": 12.45,
+    "original_tax_total": 0,
+    "item_total": 2.45,
+    "item_subtotal": 2.45,
+    "item_tax_total": 0,
+    "original_item_total": 2.45,
+    "original_item_subtotal": 2.45,
+    "original_item_tax_total": 0,
+    "shipping_total": 10,
+    "shipping_subtotal": 10,
+    "shipping_tax_total": 0,
+    "original_shipping_tax_total": 0,
+    "original_shipping_subtotal": 10,
+    "original_shipping_total": 10,
+    "credit_line_total": 0,
+    "credit_line_subtotal": 0,
+    "credit_line_tax_total": 0,
+    "items": [
+     {
+      "id": "ordli_01MA71TAP4M6HD97T00KGRVPP9",
+      "title": "Medusa T-Shirt",
+      "subtitle": "M / White",
+      "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+      "variant_id": "variant_01MA1QS7ZYC9N1EWEWNHKVC044",
+      "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+      "product_title": "Medusa T-Shirt",
+      "product_description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+      "product_subtitle": null,
+      "product_type": null,
+      "product_type_id": null,
+      "product_collection": null,
+      "product_handle": "t-shirt",
+      "variant_sku": "SHIRT-M-WHITE",
+      "variant_barcode": null,
+      "variant_title": "M / White",
+      "variant_option_values": null,
+      "requires_shipping": true,
+      "is_giftcard": false,
+      "is_discountable": true,
+      "is_tax_inclusive": false,
+      "is_custom_price": false,
+      "metadata": {},
+      "raw_compare_at_unit_price": null,
+      "raw_unit_price": {
+       "value": "0.35",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:25.893Z",
+      "updated_at": "2026-12-19T11:43:25.893Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "compare_at_unit_price": null,
+      "unit_price": 0.35,
+      "quantity": 7,
+      "raw_quantity": {
+       "value": "7",
+       "precision": 20
+      },
+      "line_item_metadata": {},
+      "detail": {
+       "id": "orditem_01MA71TAP5SHBZTS4BH3MKPZY7",
+       "version": 1,
+       "metadata": {},
+       "order_id": "order_01MA71TAP49BBK095760M1K24B",
+       "raw_unit_price": null,
+       "raw_compare_at_unit_price": null,
+       "raw_quantity": {
+        "value": "7",
+        "precision": 20
+       },
+       "raw_fulfilled_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_delivered_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_shipped_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_requested_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_received_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_dismissed_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_written_off_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "created_at": "2026-12-19T11:43:25.893Z",
+       "updated_at": "2026-12-19T11:43:25.893Z",
+       "deleted_at": null,
+       "item_id": "ordli_01MA71TAP4M6HD97T00KGRVPP9",
+       "unit_price": null,
+       "compare_at_unit_price": null,
+       "quantity": 7,
+       "fulfilled_quantity": 0,
+       "delivered_quantity": 0,
+       "shipped_quantity": 0,
+       "return_requested_quantity": 0,
+       "return_received_quantity": 0,
+       "return_dismissed_quantity": 0,
+       "written_off_quantity": 0
+      },
+      "subtotal": 2.45,
+      "total": 2.45,
+      "original_subtotal": 2.45,
+      "original_total": 2.45,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "discount_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "refundable_total_per_unit": 0.35,
+      "refundable_total": 2.45,
+      "fulfilled_total": 0,
+      "shipped_total": 0,
+      "return_requested_total": 0,
+      "return_received_total": 0,
+      "return_dismissed_total": 0,
+      "write_off_total": 0,
+      "raw_subtotal": {
+       "value": "2.45",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "2.45",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "2.45",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "2.45",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refundable_total_per_unit": {
+       "value": "0.35",
+       "precision": 20
+      },
+      "raw_refundable_total": {
+       "value": "2.45",
+       "precision": 20
+      },
+      "raw_fulfilled_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_shipped_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_requested_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_received_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_dismissed_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_write_off_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "variant": {
+       "id": "variant_01MA1QS7ZYC9N1EWEWNHKVC044",
+       "title": "M / White",
+       "sku": "SHIRT-M-WHITE",
+       "barcode": null,
+       "ean": null,
+       "upc": null,
+       "allow_backorder": false,
+       "manage_inventory": true,
+       "hs_code": null,
+       "origin_country": null,
+       "mid_code": null,
+       "material": null,
+       "weight": null,
+       "length": null,
+       "height": null,
+       "width": null,
+       "metadata": null,
+       "variant_rank": 0,
+       "thumbnail": null,
+       "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+       "product": {
+        "id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+        "title": "Medusa T-Shirt",
+        "handle": "t-shirt",
+        "subtitle": null,
+        "description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+        "is_giftcard": false,
+        "status": "published",
+        "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+        "weight": 400,
+        "length": null,
+        "height": null,
+        "width": null,
+        "origin_country": null,
+        "hs_code": null,
+        "mid_code": null,
+        "material": null,
+        "discountable": true,
+        "external_id": null,
+        "metadata": null,
+        "type_id": null,
+        "type": null,
+        "collection_id": null,
+        "collection": null,
+        "created_at": "2026-12-17T10:11:52.310Z",
+        "updated_at": "2026-12-17T10:11:52.310Z",
+        "deleted_at": null
+       },
+       "created_at": "2026-12-17T10:11:52.451Z",
+       "updated_at": "2026-12-19T11:43:23.551Z",
+       "deleted_at": null
+      }
+     }
+    ],
+    "credit_lines": [],
+    "shipping_address": {
+     "id": "ordaddr_01MA71TAP3QS5JZKDYSJZFC5D2",
+     "customer_id": null,
+     "company": null,
+     "first_name": "Seed",
+     "last_name": "Buyer",
+     "address_1": "1 Main St",
+     "address_2": null,
+     "city": "Berlin",
+     "country_code": "de",
+     "province": null,
+     "postal_code": "10115",
+     "phone": null,
+     "metadata": null,
+     "created_at": "2026-12-19T11:43:24.829Z",
+     "updated_at": "2026-12-19T11:43:24.829Z",
+     "deleted_at": null
+    },
+    "billing_address": {
+     "id": "ordaddr_01MA71TAP3JTBDWDXRKPFH30QC",
+     "customer_id": null,
+     "company": null,
+     "first_name": "Seed",
+     "last_name": "Buyer",
+     "address_1": "1 Main St",
+     "address_2": null,
+     "city": "Berlin",
+     "country_code": "de",
+     "province": null,
+     "postal_code": "10115",
+     "phone": null,
+     "metadata": null,
+     "created_at": "2026-12-19T11:43:24.829Z",
+     "updated_at": "2026-12-19T11:43:24.829Z",
+     "deleted_at": null
+    },
+    "shipping_methods": [
+     {
+      "id": "ordsm_01MA71TAP4VVEYNCBAEET69FWC",
+      "name": "Standard Shipping",
+      "description": null,
+      "is_tax_inclusive": false,
+      "is_custom_amount": false,
+      "shipping_option_id": "so_01MA1QS7PN0D0BMDE2NR5VM4SV",
+      "data": {},
+      "metadata": null,
+      "raw_amount": {
+       "value": "10",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:25.893Z",
+      "updated_at": "2026-12-19T11:43:25.893Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "amount": 10,
+      "order_id": "order_01MA71TAP49BBK095760M1K24B",
+      "detail": {
+       "id": "ordspmv_01MA71TAP4RPB286JH6DJQYGAA",
+       "version": 1,
+       "order_id": "order_01MA71TAP49BBK095760M1K24B",
+       "return_id": null,
+       "exchange_id": null,
+       "claim_id": null,
+       "created_at": "2026-12-19T11:43:25.893Z",
+       "updated_at": "2026-12-19T11:43:25.893Z",
+       "deleted_at": null,
+       "shipping_method_id": "ordsm_01MA71TAP4VVEYNCBAEET69FWC"
+      },
+      "subtotal": 10,
+      "total": 10,
+      "original_subtotal": 10,
+      "original_total": 10,
+      "discount_total": 0,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "raw_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      }
+     }
+    ],
+    "payment_collections": [
+     {
+      "id": "pay_col_01MA71TAF7BFA03804E4BXPQGT",
+      "currency_code": "eur",
+      "completed_at": null,
+      "status": "authorized",
+      "metadata": null,
+      "raw_amount": {
+       "value": "12.45",
+       "precision": 20
+      },
+      "raw_authorized_amount": {
+       "value": "12.45",
+       "precision": 20
+      },
+      "raw_captured_amount": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refunded_amount": {
+       "value": "0",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:25.672Z",
+      "updated_at": "2026-12-19T11:43:26.046Z",
+      "deleted_at": null,
+      "payments": [
+       {
+        "id": "pay_01MA71TAT4TPQNCTTPSYW0XPT3",
+        "currency_code": "eur",
+        "provider_id": "pp_system_default",
+        "data": {},
+        "metadata": null,
+        "captured_at": null,
+        "canceled_at": null,
+        "payment_collection_id": "pay_col_01MA71TAF7BFA03804E4BXPQGT",
+        "payment_session": {
+         "id": "payses_01MA71TAHREZ7J6PMWJCY7R1NZ"
+        },
+        "raw_amount": {
+         "value": "12.45",
+         "precision": 20
+        },
+        "created_at": "2026-12-19T11:43:26.020Z",
+        "updated_at": "2026-12-19T11:43:26.020Z",
+        "deleted_at": null,
+        "payment_session_id": "payses_01MA71TAHREZ7J6PMWJCY7R1NZ",
+        "refunds": [],
+        "captures": [],
+        "amount": 12.45
+       }
+      ],
+      "amount": 12.45,
+      "authorized_amount": 12.45,
+      "captured_amount": 0,
+      "refunded_amount": 0
+     }
+    ],
+    "fulfillments": [],
+    "payment_status": "authorized",
+    "fulfillment_status": "not_fulfilled"
+   }
+  },
+  "/admin/orders/order_01MA71TBYR4TGFDBR51GHP3V4T": {
+   "order": {
+    "id": "order_01MA71TBYR4TGFDBR51GHP3V4T",
+    "display_id": 2,
+    "custom_display_id": null,
+    "status": "pending",
+    "version": 1,
+    "summary": {
+     "paid_total": 0,
+     "raw_paid_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "refunded_total": 0,
+     "accounting_total": 168.95,
+     "credit_line_total": 0,
+     "transaction_total": 0,
+     "pending_difference": 168.95,
+     "raw_refunded_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "current_order_total": 168.95,
+     "original_order_total": 168.95,
+     "raw_accounting_total": {
+      "value": "168.95",
+      "precision": 20
+     },
+     "raw_credit_line_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_transaction_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_pending_difference": {
+      "value": "168.95",
+      "precision": 20
+     },
+     "raw_current_order_total": {
+      "value": "168.95",
+      "precision": 20
+     },
+     "raw_original_order_total": {
+      "value": "168.95",
+      "precision": 20
+     }
+    },
+    "total": 168.95,
+    "metadata": null,
+    "locale": null,
+    "created_at": "2026-12-19T11:43:27.193Z",
+    "updated_at": "2026-12-19T11:43:27.193Z",
+    "region_id": "reg_01MA1QS7GNDVC7F62HD71X8PYF",
+    "subtotal": 168.95,
+    "tax_total": 0,
+    "discount_total": 0,
+    "discount_tax_total": 0,
+    "original_total": 168.95,
+    "original_subtotal": 168.95,
+    "original_tax_total": 0,
+    "item_total": 158.95,
+    "item_subtotal": 158.95,
+    "item_tax_total": 0,
+    "original_item_total": 158.95,
+    "original_item_subtotal": 158.95,
+    "original_item_tax_total": 0,
+    "shipping_total": 10,
+    "shipping_subtotal": 10,
+    "shipping_tax_total": 0,
+    "original_shipping_tax_total": 0,
+    "original_shipping_subtotal": 10,
+    "original_shipping_total": 10,
+    "credit_line_total": 0,
+    "credit_line_subtotal": 0,
+    "credit_line_tax_total": 0,
+    "items": [
+     {
+      "id": "ordli_01MA71TBYSNXBGZDX6YNN89HS0",
+      "title": "Medusa T-Shirt",
+      "subtitle": "L / White",
+      "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+      "variant_id": "variant_01MA1QS7ZZ1HP6Z9JN0ZT3F1QN",
+      "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+      "product_title": "Medusa T-Shirt",
+      "product_description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+      "product_subtitle": null,
+      "product_type": null,
+      "product_type_id": null,
+      "product_collection": null,
+      "product_handle": "t-shirt",
+      "variant_sku": "SHIRT-L-WHITE",
+      "variant_barcode": null,
+      "variant_title": "L / White",
+      "variant_option_values": null,
+      "requires_shipping": true,
+      "is_giftcard": false,
+      "is_discountable": true,
+      "is_tax_inclusive": false,
+      "is_custom_price": false,
+      "metadata": {},
+      "raw_compare_at_unit_price": null,
+      "raw_unit_price": {
+       "value": "149.95",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:27.194Z",
+      "updated_at": "2026-12-19T11:43:27.194Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "compare_at_unit_price": null,
+      "unit_price": 149.95,
+      "quantity": 1,
+      "raw_quantity": {
+       "value": "1",
+       "precision": 20
+      },
+      "line_item_metadata": {},
+      "detail": {
+       "id": "orditem_01MA71TBYSR6822D6FS8DYH4KN",
+       "version": 1,
+       "metadata": {},
+       "order_id": "order_01MA71TBYR4TGFDBR51GHP3V4T",
+       "raw_unit_price": null,
+       "raw_compare_at_unit_price": null,
+       "raw_quantity": {
+        "value": "1",
+        "precision": 20
+       },
+       "raw_fulfilled_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_delivered_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_shipped_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_requested_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_received_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_dismissed_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_written_off_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "created_at": "2026-12-19T11:43:27.194Z",
+       "updated_at": "2026-12-19T11:43:27.194Z",
+       "deleted_at": null,
+       "item_id": "ordli_01MA71TBYSNXBGZDX6YNN89HS0",
+       "unit_price": null,
+       "compare_at_unit_price": null,
+       "quantity": 1,
+       "fulfilled_quantity": 0,
+       "delivered_quantity": 0,
+       "shipped_quantity": 0,
+       "return_requested_quantity": 0,
+       "return_received_quantity": 0,
+       "return_dismissed_quantity": 0,
+       "written_off_quantity": 0
+      },
+      "subtotal": 149.95,
+      "total": 149.95,
+      "original_subtotal": 149.95,
+      "original_total": 149.95,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "discount_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "refundable_total_per_unit": 149.95,
+      "refundable_total": 149.95,
+      "fulfilled_total": 0,
+      "shipped_total": 0,
+      "return_requested_total": 0,
+      "return_received_total": 0,
+      "return_dismissed_total": 0,
+      "write_off_total": 0,
+      "raw_subtotal": {
+       "value": "149.95",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "149.95",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "149.95",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "149.95",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refundable_total_per_unit": {
+       "value": "149.95",
+       "precision": 20
+      },
+      "raw_refundable_total": {
+       "value": "149.95",
+       "precision": 20
+      },
+      "raw_fulfilled_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_shipped_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_requested_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_received_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_dismissed_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_write_off_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "variant": {
+       "id": "variant_01MA1QS7ZZ1HP6Z9JN0ZT3F1QN",
+       "title": "L / White",
+       "sku": "SHIRT-L-WHITE",
+       "barcode": null,
+       "ean": null,
+       "upc": null,
+       "allow_backorder": false,
+       "manage_inventory": true,
+       "hs_code": null,
+       "origin_country": null,
+       "mid_code": null,
+       "material": null,
+       "weight": null,
+       "length": null,
+       "height": null,
+       "width": null,
+       "metadata": null,
+       "variant_rank": 0,
+       "thumbnail": null,
+       "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+       "product": {
+        "id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+        "title": "Medusa T-Shirt",
+        "handle": "t-shirt",
+        "subtitle": null,
+        "description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+        "is_giftcard": false,
+        "status": "published",
+        "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+        "weight": 400,
+        "length": null,
+        "height": null,
+        "width": null,
+        "origin_country": null,
+        "hs_code": null,
+        "mid_code": null,
+        "material": null,
+        "discountable": true,
+        "external_id": null,
+        "metadata": null,
+        "type_id": null,
+        "type": null,
+        "collection_id": null,
+        "collection": null,
+        "created_at": "2026-12-17T10:11:52.310Z",
+        "updated_at": "2026-12-17T10:11:52.310Z",
+        "deleted_at": null
+       },
+       "created_at": "2026-12-17T10:11:52.451Z",
+       "updated_at": "2026-12-19T11:43:23.751Z",
+       "deleted_at": null
+      }
+     },
+     {
+      "id": "ordli_01MA71TBYSQ1P0WRDCSNB8FDF0",
+      "title": "Medusa T-Shirt",
+      "subtitle": "XL / Black",
+      "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+      "variant_id": "variant_01MA1QS7ZZ72ZQW78X7EHH90XH",
+      "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+      "product_title": "Medusa T-Shirt",
+      "product_description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+      "product_subtitle": null,
+      "product_type": null,
+      "product_type_id": null,
+      "product_collection": null,
+      "product_handle": "t-shirt",
+      "variant_sku": "SHIRT-XL-BLACK",
+      "variant_barcode": null,
+      "variant_title": "XL / Black",
+      "variant_option_values": null,
+      "requires_shipping": true,
+      "is_giftcard": false,
+      "is_discountable": true,
+      "is_tax_inclusive": false,
+      "is_custom_price": false,
+      "metadata": {},
+      "raw_compare_at_unit_price": null,
+      "raw_unit_price": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:27.194Z",
+      "updated_at": "2026-12-19T11:43:27.194Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "compare_at_unit_price": null,
+      "unit_price": 4.5,
+      "quantity": 2,
+      "raw_quantity": {
+       "value": "2",
+       "precision": 20
+      },
+      "line_item_metadata": {},
+      "detail": {
+       "id": "orditem_01MA71TBYSGDC5W41BVESM6FY3",
+       "version": 1,
+       "metadata": {},
+       "order_id": "order_01MA71TBYR4TGFDBR51GHP3V4T",
+       "raw_unit_price": null,
+       "raw_compare_at_unit_price": null,
+       "raw_quantity": {
+        "value": "2",
+        "precision": 20
+       },
+       "raw_fulfilled_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_delivered_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_shipped_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_requested_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_received_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_dismissed_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_written_off_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "created_at": "2026-12-19T11:43:27.194Z",
+       "updated_at": "2026-12-19T11:43:27.194Z",
+       "deleted_at": null,
+       "item_id": "ordli_01MA71TBYSQ1P0WRDCSNB8FDF0",
+       "unit_price": null,
+       "compare_at_unit_price": null,
+       "quantity": 2,
+       "fulfilled_quantity": 0,
+       "delivered_quantity": 0,
+       "shipped_quantity": 0,
+       "return_requested_quantity": 0,
+       "return_received_quantity": 0,
+       "return_dismissed_quantity": 0,
+       "written_off_quantity": 0
+      },
+      "subtotal": 9,
+      "total": 9,
+      "original_subtotal": 9,
+      "original_total": 9,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "discount_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "refundable_total_per_unit": 4.5,
+      "refundable_total": 9,
+      "fulfilled_total": 0,
+      "shipped_total": 0,
+      "return_requested_total": 0,
+      "return_received_total": 0,
+      "return_dismissed_total": 0,
+      "write_off_total": 0,
+      "raw_subtotal": {
+       "value": "9",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "9",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "9",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "9",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refundable_total_per_unit": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "raw_refundable_total": {
+       "value": "9",
+       "precision": 20
+      },
+      "raw_fulfilled_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_shipped_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_requested_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_received_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_dismissed_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_write_off_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "variant": {
+       "id": "variant_01MA1QS7ZZ72ZQW78X7EHH90XH",
+       "title": "XL / Black",
+       "sku": "SHIRT-XL-BLACK",
+       "barcode": null,
+       "ean": null,
+       "upc": null,
+       "allow_backorder": false,
+       "manage_inventory": true,
+       "hs_code": null,
+       "origin_country": null,
+       "mid_code": null,
+       "material": null,
+       "weight": null,
+       "length": null,
+       "height": null,
+       "width": null,
+       "metadata": null,
+       "variant_rank": 0,
+       "thumbnail": null,
+       "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+       "product": {
+        "id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+        "title": "Medusa T-Shirt",
+        "handle": "t-shirt",
+        "subtitle": null,
+        "description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+        "is_giftcard": false,
+        "status": "published",
+        "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+        "weight": 400,
+        "length": null,
+        "height": null,
+        "width": null,
+        "origin_country": null,
+        "hs_code": null,
+        "mid_code": null,
+        "material": null,
+        "discountable": true,
+        "external_id": null,
+        "metadata": null,
+        "type_id": null,
+        "type": null,
+        "collection_id": null,
+        "collection": null,
+        "created_at": "2026-12-17T10:11:52.310Z",
+        "updated_at": "2026-12-17T10:11:52.310Z",
+        "deleted_at": null
+       },
+       "created_at": "2026-12-17T10:11:52.451Z",
+       "updated_at": "2026-12-19T11:43:23.950Z",
+       "deleted_at": null
+      }
+     }
+    ],
+    "credit_lines": [],
+    "shipping_address": {
+     "id": "ordaddr_01MA71TBYQBTD8HN3VBQKQH1VP",
+     "customer_id": null,
+     "company": null,
+     "first_name": "Seed",
+     "last_name": "Buyer",
+     "address_1": "1 Main St",
+     "address_2": null,
+     "city": "Berlin",
+     "country_code": "de",
+     "province": null,
+     "postal_code": "10115",
+     "phone": null,
+     "metadata": null,
+     "created_at": "2026-12-19T11:43:26.440Z",
+     "updated_at": "2026-12-19T11:43:26.440Z",
+     "deleted_at": null
+    },
+    "billing_address": {
+     "id": "ordaddr_01MA71TBYQMCTXZWD1BYCFT5Y4",
+     "customer_id": null,
+     "company": null,
+     "first_name": "Seed",
+     "last_name": "Buyer",
+     "address_1": "1 Main St",
+     "address_2": null,
+     "city": "Berlin",
+     "country_code": "de",
+     "province": null,
+     "postal_code": "10115",
+     "phone": null,
+     "metadata": null,
+     "created_at": "2026-12-19T11:43:26.440Z",
+     "updated_at": "2026-12-19T11:43:26.440Z",
+     "deleted_at": null
+    },
+    "shipping_methods": [
+     {
+      "id": "ordsm_01MA71TBYRKZY485635Z05SC7N",
+      "name": "Express Shipping",
+      "description": null,
+      "is_tax_inclusive": false,
+      "is_custom_amount": false,
+      "shipping_option_id": "so_01MA1QS7PPTTB4KN7YMZCX3WR0",
+      "data": {},
+      "metadata": null,
+      "raw_amount": {
+       "value": "10",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:27.194Z",
+      "updated_at": "2026-12-19T11:43:27.194Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "amount": 10,
+      "order_id": "order_01MA71TBYR4TGFDBR51GHP3V4T",
+      "detail": {
+       "id": "ordspmv_01MA71TBYRYPRPX9QQQQ5RAT5W",
+       "version": 1,
+       "order_id": "order_01MA71TBYR4TGFDBR51GHP3V4T",
+       "return_id": null,
+       "exchange_id": null,
+       "claim_id": null,
+       "created_at": "2026-12-19T11:43:27.194Z",
+       "updated_at": "2026-12-19T11:43:27.194Z",
+       "deleted_at": null,
+       "shipping_method_id": "ordsm_01MA71TBYRKZY485635Z05SC7N"
+      },
+      "subtotal": 10,
+      "total": 10,
+      "original_subtotal": 10,
+      "original_total": 10,
+      "discount_total": 0,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "raw_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      }
+     }
+    ],
+    "payment_collections": [
+     {
+      "id": "pay_col_01MA71TBSC156DQ840XY72667Z",
+      "currency_code": "eur",
+      "completed_at": null,
+      "status": "authorized",
+      "metadata": null,
+      "raw_amount": {
+       "value": "168.95",
+       "precision": 20
+      },
+      "raw_authorized_amount": {
+       "value": "168.95",
+       "precision": 20
+      },
+      "raw_captured_amount": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refunded_amount": {
+       "value": "0",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:27.020Z",
+      "updated_at": "2026-12-19T11:43:27.303Z",
+      "deleted_at": null,
+      "payments": [
+       {
+        "id": "pay_01MA71TC1HZWVM6PMZQH14AKGX",
+        "currency_code": "eur",
+        "provider_id": "pp_system_default",
+        "data": {},
+        "metadata": null,
+        "captured_at": null,
+        "canceled_at": null,
+        "payment_collection_id": "pay_col_01MA71TBSC156DQ840XY72667Z",
+        "payment_session": {
+         "id": "payses_01MA71TBV38593MTAZ83MBR1MG"
+        },
+        "raw_amount": {
+         "value": "168.95",
+         "precision": 20
+        },
+        "created_at": "2026-12-19T11:43:27.281Z",
+        "updated_at": "2026-12-19T11:43:27.281Z",
+        "deleted_at": null,
+        "payment_session_id": "payses_01MA71TBV38593MTAZ83MBR1MG",
+        "refunds": [],
+        "captures": [],
+        "amount": 168.95
+       }
+      ],
+      "amount": 168.95,
+      "authorized_amount": 168.95,
+      "captured_amount": 0,
+      "refunded_amount": 0
+     }
+    ],
+    "fulfillments": [],
+    "payment_status": "authorized",
+    "fulfillment_status": "not_fulfilled"
+   }
+  },
+  "/admin/orders/order_01MA71TDAMQ102X1W966WXHMNA": {
+   "order": {
+    "id": "order_01MA71TDAMQ102X1W966WXHMNA",
+    "display_id": 3,
+    "custom_display_id": null,
+    "status": "pending",
+    "version": 1,
+    "summary": {
+     "paid_total": 0,
+     "raw_paid_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "refunded_total": 0,
+     "accounting_total": 190,
+     "credit_line_total": 0,
+     "transaction_total": 0,
+     "pending_difference": 190,
+     "raw_refunded_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "current_order_total": 190,
+     "original_order_total": 190,
+     "raw_accounting_total": {
+      "value": "190",
+      "precision": 20
+     },
+     "raw_credit_line_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_transaction_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_pending_difference": {
+      "value": "190",
+      "precision": 20
+     },
+     "raw_current_order_total": {
+      "value": "190",
+      "precision": 20
+     },
+     "raw_original_order_total": {
+      "value": "190",
+      "precision": 20
+     }
+    },
+    "total": 190,
+    "metadata": null,
+    "locale": null,
+    "created_at": "2026-12-19T11:43:28.597Z",
+    "updated_at": "2026-12-19T11:43:28.597Z",
+    "region_id": "reg_01MA1QS7GNDVC7F62HD71X8PYF",
+    "subtotal": 190,
+    "tax_total": 0,
+    "discount_total": 0,
+    "discount_tax_total": 0,
+    "original_total": 190,
+    "original_subtotal": 190,
+    "original_tax_total": 0,
+    "item_total": 180,
+    "item_subtotal": 180,
+    "item_tax_total": 0,
+    "original_item_total": 180,
+    "original_item_subtotal": 180,
+    "original_item_tax_total": 0,
+    "shipping_total": 10,
+    "shipping_subtotal": 10,
+    "shipping_tax_total": 0,
+    "original_shipping_tax_total": 0,
+    "original_shipping_subtotal": 10,
+    "original_shipping_total": 10,
+    "credit_line_total": 0,
+    "credit_line_subtotal": 0,
+    "credit_line_tax_total": 0,
+    "items": [
+     {
+      "id": "ordli_01MA71TDAMKGADNVYEMQD3Z8QC",
+      "title": "Medusa Sweatpants",
+      "subtitle": "XL",
+      "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-front.png",
+      "variant_id": "variant_01MA1QS8018NSJA0XWVQ3DSBR7",
+      "product_id": "prod_01MA1QS7VBNZKQRBHRSRHMGM7E",
+      "product_title": "Medusa Sweatpants",
+      "product_description": "Reimagine the feeling of classic sweatpants. With our cotton sweatpants, everyday essentials no longer have to be ordinary.",
+      "product_subtitle": null,
+      "product_type": null,
+      "product_type_id": null,
+      "product_collection": null,
+      "product_handle": "sweatpants",
+      "variant_sku": "SWEATPANTS-XL",
+      "variant_barcode": null,
+      "variant_title": "XL",
+      "variant_option_values": null,
+      "requires_shipping": true,
+      "is_giftcard": false,
+      "is_discountable": true,
+      "is_tax_inclusive": false,
+      "is_custom_price": false,
+      "metadata": {},
+      "raw_compare_at_unit_price": null,
+      "raw_unit_price": {
+       "value": "60",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:28.597Z",
+      "updated_at": "2026-12-19T11:43:28.597Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "compare_at_unit_price": null,
+      "unit_price": 60,
+      "quantity": 3,
+      "raw_quantity": {
+       "value": "3",
+       "precision": 20
+      },
+      "line_item_metadata": {},
+      "detail": {
+       "id": "orditem_01MA71TDAN9HESA05RDG527GT5",
+       "version": 1,
+       "metadata": {},
+       "order_id": "order_01MA71TDAMQ102X1W966WXHMNA",
+       "raw_unit_price": null,
+       "raw_compare_at_unit_price": null,
+       "raw_quantity": {
+        "value": "3",
+        "precision": 20
+       },
+       "raw_fulfilled_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_delivered_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_shipped_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_requested_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_received_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_dismissed_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_written_off_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "created_at": "2026-12-19T11:43:28.597Z",
+       "updated_at": "2026-12-19T11:43:28.597Z",
+       "deleted_at": null,
+       "item_id": "ordli_01MA71TDAMKGADNVYEMQD3Z8QC",
+       "unit_price": null,
+       "compare_at_unit_price": null,
+       "quantity": 3,
+       "fulfilled_quantity": 0,
+       "delivered_quantity": 0,
+       "shipped_quantity": 0,
+       "return_requested_quantity": 0,
+       "return_received_quantity": 0,
+       "return_dismissed_quantity": 0,
+       "written_off_quantity": 0
+      },
+      "subtotal": 180,
+      "total": 180,
+      "original_subtotal": 180,
+      "original_total": 180,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "discount_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "refundable_total_per_unit": 60,
+      "refundable_total": 180,
+      "fulfilled_total": 0,
+      "shipped_total": 0,
+      "return_requested_total": 0,
+      "return_received_total": 0,
+      "return_dismissed_total": 0,
+      "write_off_total": 0,
+      "raw_subtotal": {
+       "value": "180",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "180",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "180",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "180",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refundable_total_per_unit": {
+       "value": "60",
+       "precision": 20
+      },
+      "raw_refundable_total": {
+       "value": "180",
+       "precision": 20
+      },
+      "raw_fulfilled_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_shipped_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_requested_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_received_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_dismissed_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_write_off_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "variant": {
+       "id": "variant_01MA1QS8018NSJA0XWVQ3DSBR7",
+       "title": "XL",
+       "sku": "SWEATPANTS-XL",
+       "barcode": null,
+       "ean": null,
+       "upc": null,
+       "allow_backorder": false,
+       "manage_inventory": true,
+       "hs_code": null,
+       "origin_country": null,
+       "mid_code": null,
+       "material": null,
+       "weight": null,
+       "length": null,
+       "height": null,
+       "width": null,
+       "metadata": null,
+       "variant_rank": 0,
+       "thumbnail": null,
+       "product_id": "prod_01MA1QS7VBNZKQRBHRSRHMGM7E",
+       "product": {
+        "id": "prod_01MA1QS7VBNZKQRBHRSRHMGM7E",
+        "title": "Medusa Sweatpants",
+        "handle": "sweatpants",
+        "subtitle": null,
+        "description": "Reimagine the feeling of classic sweatpants. With our cotton sweatpants, everyday essentials no longer have to be ordinary.",
+        "is_giftcard": false,
+        "status": "published",
+        "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-front.png",
+        "weight": 400,
+        "length": null,
+        "height": null,
+        "width": null,
+        "origin_country": null,
+        "hs_code": null,
+        "mid_code": null,
+        "material": null,
+        "discountable": true,
+        "external_id": null,
+        "metadata": null,
+        "type_id": null,
+        "type": null,
+        "collection_id": null,
+        "collection": null,
+        "created_at": "2026-12-17T10:11:52.310Z",
+        "updated_at": "2026-12-17T10:11:52.310Z",
+        "deleted_at": null
+       },
+       "created_at": "2026-12-17T10:11:52.451Z",
+       "updated_at": "2026-12-19T11:43:24.131Z",
+       "deleted_at": null
+      }
+     }
+    ],
+    "credit_lines": [],
+    "shipping_address": {
+     "id": "ordaddr_01MA71TDAKSWNC9RQ0JR39NQK2",
+     "customer_id": null,
+     "company": null,
+     "first_name": "Seed",
+     "last_name": "Buyer",
+     "address_1": "1 Main St",
+     "address_2": null,
+     "city": "Berlin",
+     "country_code": "de",
+     "province": null,
+     "postal_code": "10115",
+     "phone": null,
+     "metadata": null,
+     "created_at": "2026-12-19T11:43:27.636Z",
+     "updated_at": "2026-12-19T11:43:27.636Z",
+     "deleted_at": null
+    },
+    "billing_address": {
+     "id": "ordaddr_01MA71TDAJSF3S08CT2X9CRVQ8",
+     "customer_id": null,
+     "company": null,
+     "first_name": "Seed",
+     "last_name": "Buyer",
+     "address_1": "1 Main St",
+     "address_2": null,
+     "city": "Berlin",
+     "country_code": "de",
+     "province": null,
+     "postal_code": "10115",
+     "phone": null,
+     "metadata": null,
+     "created_at": "2026-12-19T11:43:27.636Z",
+     "updated_at": "2026-12-19T11:43:27.636Z",
+     "deleted_at": null
+    },
+    "shipping_methods": [
+     {
+      "id": "ordsm_01MA71TDAM8347WFD3KNTAVAYF",
+      "name": "Standard Shipping",
+      "description": null,
+      "is_tax_inclusive": false,
+      "is_custom_amount": false,
+      "shipping_option_id": "so_01MA1QS7PN0D0BMDE2NR5VM4SV",
+      "data": {},
+      "metadata": null,
+      "raw_amount": {
+       "value": "10",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:28.597Z",
+      "updated_at": "2026-12-19T11:43:28.597Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "amount": 10,
+      "order_id": "order_01MA71TDAMQ102X1W966WXHMNA",
+      "detail": {
+       "id": "ordspmv_01MA71TDAMCX74VPJQ4WFWVQK0",
+       "version": 1,
+       "order_id": "order_01MA71TDAMQ102X1W966WXHMNA",
+       "return_id": null,
+       "exchange_id": null,
+       "claim_id": null,
+       "created_at": "2026-12-19T11:43:28.597Z",
+       "updated_at": "2026-12-19T11:43:28.597Z",
+       "deleted_at": null,
+       "shipping_method_id": "ordsm_01MA71TDAM8347WFD3KNTAVAYF"
+      },
+      "subtotal": 10,
+      "total": 10,
+      "original_subtotal": 10,
+      "original_total": 10,
+      "discount_total": 0,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "raw_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      }
+     }
+    ],
+    "payment_collections": [
+     {
+      "id": "pay_col_01MA71TD4T5HRR9TD3FWRBRS5V",
+      "currency_code": "eur",
+      "completed_at": null,
+      "status": "authorized",
+      "metadata": null,
+      "raw_amount": {
+       "value": "190",
+       "precision": 20
+      },
+      "raw_authorized_amount": {
+       "value": "190",
+       "precision": 20
+      },
+      "raw_captured_amount": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refunded_amount": {
+       "value": "0",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:28.410Z",
+      "updated_at": "2026-12-19T11:43:28.712Z",
+      "deleted_at": null,
+      "payments": [
+       {
+        "id": "pay_01MA71TDDE2MAC2Q216YJ9BVC3",
+        "currency_code": "eur",
+        "provider_id": "pp_system_default",
+        "data": {},
+        "metadata": null,
+        "captured_at": null,
+        "canceled_at": null,
+        "payment_collection_id": "pay_col_01MA71TD4T5HRR9TD3FWRBRS5V",
+        "payment_session": {
+         "id": "payses_01MA71TD6F8A9J9QRAE71GX2FK"
+        },
+        "raw_amount": {
+         "value": "190",
+         "precision": 20
+        },
+        "created_at": "2026-12-19T11:43:28.686Z",
+        "updated_at": "2026-12-19T11:43:28.686Z",
+        "deleted_at": null,
+        "payment_session_id": "payses_01MA71TD6F8A9J9QRAE71GX2FK",
+        "refunds": [],
+        "captures": [],
+        "amount": 190
+       }
+      ],
+      "amount": 190,
+      "authorized_amount": 190,
+      "captured_amount": 0,
+      "refunded_amount": 0
+     }
+    ],
+    "fulfillments": [],
+    "payment_status": "authorized",
+    "fulfillment_status": "not_fulfilled"
+   }
+  },
+  "/admin/orders/order_01MA71TEJQZ34MHAHBZ13X06YR": {
+   "order": {
+    "id": "order_01MA71TEJQZ34MHAHBZ13X06YR",
+    "display_id": 4,
+    "custom_display_id": null,
+    "status": "pending",
+    "version": 1,
+    "summary": {
+     "paid_total": 0,
+     "raw_paid_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "refunded_total": 0,
+     "accounting_total": 134.5,
+     "credit_line_total": 0,
+     "transaction_total": 0,
+     "pending_difference": 134.5,
+     "raw_refunded_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "current_order_total": 134.5,
+     "original_order_total": 134.5,
+     "raw_accounting_total": {
+      "value": "134.5",
+      "precision": 20
+     },
+     "raw_credit_line_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_transaction_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_pending_difference": {
+      "value": "134.5",
+      "precision": 20
+     },
+     "raw_current_order_total": {
+      "value": "134.5",
+      "precision": 20
+     },
+     "raw_original_order_total": {
+      "value": "134.5",
+      "precision": 20
+     }
+    },
+    "total": 134.5,
+    "metadata": null,
+    "locale": null,
+    "created_at": "2026-12-19T11:43:29.881Z",
+    "updated_at": "2026-12-19T11:43:29.881Z",
+    "region_id": "reg_01MA1QS7GNDVC7F62HD71X8PYF",
+    "subtotal": 134.5,
+    "tax_total": 0,
+    "discount_total": 0,
+    "discount_tax_total": 0,
+    "original_total": 134.5,
+    "original_subtotal": 134.5,
+    "original_tax_total": 0,
+    "item_total": 124.5,
+    "item_subtotal": 124.5,
+    "item_tax_total": 0,
+    "original_item_total": 124.5,
+    "original_item_subtotal": 124.5,
+    "original_item_tax_total": 0,
+    "shipping_total": 10,
+    "shipping_subtotal": 10,
+    "shipping_tax_total": 0,
+    "original_shipping_tax_total": 0,
+    "original_shipping_subtotal": 10,
+    "original_shipping_total": 10,
+    "credit_line_total": 0,
+    "credit_line_subtotal": 0,
+    "credit_line_tax_total": 0,
+    "items": [
+     {
+      "id": "ordli_01MA71TEJR447QJBBCFSCZV3ER",
+      "title": "Medusa T-Shirt",
+      "subtitle": "XL / Black",
+      "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+      "variant_id": "variant_01MA1QS7ZZ72ZQW78X7EHH90XH",
+      "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+      "product_title": "Medusa T-Shirt",
+      "product_description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+      "product_subtitle": null,
+      "product_type": null,
+      "product_type_id": null,
+      "product_collection": null,
+      "product_handle": "t-shirt",
+      "variant_sku": "SHIRT-XL-BLACK",
+      "variant_barcode": null,
+      "variant_title": "XL / Black",
+      "variant_option_values": null,
+      "requires_shipping": true,
+      "is_giftcard": false,
+      "is_discountable": true,
+      "is_tax_inclusive": false,
+      "is_custom_price": false,
+      "metadata": {},
+      "raw_compare_at_unit_price": null,
+      "raw_unit_price": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:29.881Z",
+      "updated_at": "2026-12-19T11:43:29.881Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "compare_at_unit_price": null,
+      "unit_price": 4.5,
+      "quantity": 1,
+      "raw_quantity": {
+       "value": "1",
+       "precision": 20
+      },
+      "line_item_metadata": {},
+      "detail": {
+       "id": "orditem_01MA71TEJRCTP7RNT6PN1PSFQV",
+       "version": 1,
+       "metadata": {},
+       "order_id": "order_01MA71TEJQZ34MHAHBZ13X06YR",
+       "raw_unit_price": null,
+       "raw_compare_at_unit_price": null,
+       "raw_quantity": {
+        "value": "1",
+        "precision": 20
+       },
+       "raw_fulfilled_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_delivered_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_shipped_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_requested_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_received_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_dismissed_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_written_off_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "created_at": "2026-12-19T11:43:29.881Z",
+       "updated_at": "2026-12-19T11:43:29.881Z",
+       "deleted_at": null,
+       "item_id": "ordli_01MA71TEJR447QJBBCFSCZV3ER",
+       "unit_price": null,
+       "compare_at_unit_price": null,
+       "quantity": 1,
+       "fulfilled_quantity": 0,
+       "delivered_quantity": 0,
+       "shipped_quantity": 0,
+       "return_requested_quantity": 0,
+       "return_received_quantity": 0,
+       "return_dismissed_quantity": 0,
+       "written_off_quantity": 0
+      },
+      "subtotal": 4.5,
+      "total": 4.5,
+      "original_subtotal": 4.5,
+      "original_total": 4.5,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "discount_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "refundable_total_per_unit": 4.5,
+      "refundable_total": 4.5,
+      "fulfilled_total": 0,
+      "shipped_total": 0,
+      "return_requested_total": 0,
+      "return_received_total": 0,
+      "return_dismissed_total": 0,
+      "write_off_total": 0,
+      "raw_subtotal": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refundable_total_per_unit": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "raw_refundable_total": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "raw_fulfilled_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_shipped_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_requested_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_received_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_dismissed_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_write_off_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "variant": {
+       "id": "variant_01MA1QS7ZZ72ZQW78X7EHH90XH",
+       "title": "XL / Black",
+       "sku": "SHIRT-XL-BLACK",
+       "barcode": null,
+       "ean": null,
+       "upc": null,
+       "allow_backorder": false,
+       "manage_inventory": true,
+       "hs_code": null,
+       "origin_country": null,
+       "mid_code": null,
+       "material": null,
+       "weight": null,
+       "length": null,
+       "height": null,
+       "width": null,
+       "metadata": null,
+       "variant_rank": 0,
+       "thumbnail": null,
+       "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+       "product": {
+        "id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+        "title": "Medusa T-Shirt",
+        "handle": "t-shirt",
+        "subtitle": null,
+        "description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+        "is_giftcard": false,
+        "status": "published",
+        "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+        "weight": 400,
+        "length": null,
+        "height": null,
+        "width": null,
+        "origin_country": null,
+        "hs_code": null,
+        "mid_code": null,
+        "material": null,
+        "discountable": true,
+        "external_id": null,
+        "metadata": null,
+        "type_id": null,
+        "type": null,
+        "collection_id": null,
+        "collection": null,
+        "created_at": "2026-12-17T10:11:52.310Z",
+        "updated_at": "2026-12-17T10:11:52.310Z",
+        "deleted_at": null
+       },
+       "created_at": "2026-12-17T10:11:52.451Z",
+       "updated_at": "2026-12-19T11:43:23.950Z",
+       "deleted_at": null
+      }
+     },
+     {
+      "id": "ordli_01MA71TEJR8K6Y6741DV3XB5TC",
+      "title": "Medusa Sweatpants",
+      "subtitle": "XL",
+      "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-front.png",
+      "variant_id": "variant_01MA1QS8018NSJA0XWVQ3DSBR7",
+      "product_id": "prod_01MA1QS7VBNZKQRBHRSRHMGM7E",
+      "product_title": "Medusa Sweatpants",
+      "product_description": "Reimagine the feeling of classic sweatpants. With our cotton sweatpants, everyday essentials no longer have to be ordinary.",
+      "product_subtitle": null,
+      "product_type": null,
+      "product_type_id": null,
+      "product_collection": null,
+      "product_handle": "sweatpants",
+      "variant_sku": "SWEATPANTS-XL",
+      "variant_barcode": null,
+      "variant_title": "XL",
+      "variant_option_values": null,
+      "requires_shipping": true,
+      "is_giftcard": false,
+      "is_discountable": true,
+      "is_tax_inclusive": false,
+      "is_custom_price": false,
+      "metadata": {},
+      "raw_compare_at_unit_price": null,
+      "raw_unit_price": {
+       "value": "60",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:29.881Z",
+      "updated_at": "2026-12-19T11:43:29.881Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "compare_at_unit_price": null,
+      "unit_price": 60,
+      "quantity": 2,
+      "raw_quantity": {
+       "value": "2",
+       "precision": 20
+      },
+      "line_item_metadata": {},
+      "detail": {
+       "id": "orditem_01MA71TEJRK2BKE3PBN1Q3WC3Z",
+       "version": 1,
+       "metadata": {},
+       "order_id": "order_01MA71TEJQZ34MHAHBZ13X06YR",
+       "raw_unit_price": null,
+       "raw_compare_at_unit_price": null,
+       "raw_quantity": {
+        "value": "2",
+        "precision": 20
+       },
+       "raw_fulfilled_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_delivered_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_shipped_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_requested_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_received_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_dismissed_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_written_off_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "created_at": "2026-12-19T11:43:29.881Z",
+       "updated_at": "2026-12-19T11:43:29.881Z",
+       "deleted_at": null,
+       "item_id": "ordli_01MA71TEJR8K6Y6741DV3XB5TC",
+       "unit_price": null,
+       "compare_at_unit_price": null,
+       "quantity": 2,
+       "fulfilled_quantity": 0,
+       "delivered_quantity": 0,
+       "shipped_quantity": 0,
+       "return_requested_quantity": 0,
+       "return_received_quantity": 0,
+       "return_dismissed_quantity": 0,
+       "written_off_quantity": 0
+      },
+      "subtotal": 120,
+      "total": 120,
+      "original_subtotal": 120,
+      "original_total": 120,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "discount_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "refundable_total_per_unit": 60,
+      "refundable_total": 120,
+      "fulfilled_total": 0,
+      "shipped_total": 0,
+      "return_requested_total": 0,
+      "return_received_total": 0,
+      "return_dismissed_total": 0,
+      "write_off_total": 0,
+      "raw_subtotal": {
+       "value": "120",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "120",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "120",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "120",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refundable_total_per_unit": {
+       "value": "60",
+       "precision": 20
+      },
+      "raw_refundable_total": {
+       "value": "120",
+       "precision": 20
+      },
+      "raw_fulfilled_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_shipped_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_requested_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_received_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_dismissed_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_write_off_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "variant": {
+       "id": "variant_01MA1QS8018NSJA0XWVQ3DSBR7",
+       "title": "XL",
+       "sku": "SWEATPANTS-XL",
+       "barcode": null,
+       "ean": null,
+       "upc": null,
+       "allow_backorder": false,
+       "manage_inventory": true,
+       "hs_code": null,
+       "origin_country": null,
+       "mid_code": null,
+       "material": null,
+       "weight": null,
+       "length": null,
+       "height": null,
+       "width": null,
+       "metadata": null,
+       "variant_rank": 0,
+       "thumbnail": null,
+       "product_id": "prod_01MA1QS7VBNZKQRBHRSRHMGM7E",
+       "product": {
+        "id": "prod_01MA1QS7VBNZKQRBHRSRHMGM7E",
+        "title": "Medusa Sweatpants",
+        "handle": "sweatpants",
+        "subtitle": null,
+        "description": "Reimagine the feeling of classic sweatpants. With our cotton sweatpants, everyday essentials no longer have to be ordinary.",
+        "is_giftcard": false,
+        "status": "published",
+        "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-front.png",
+        "weight": 400,
+        "length": null,
+        "height": null,
+        "width": null,
+        "origin_country": null,
+        "hs_code": null,
+        "mid_code": null,
+        "material": null,
+        "discountable": true,
+        "external_id": null,
+        "metadata": null,
+        "type_id": null,
+        "type": null,
+        "collection_id": null,
+        "collection": null,
+        "created_at": "2026-12-17T10:11:52.310Z",
+        "updated_at": "2026-12-17T10:11:52.310Z",
+        "deleted_at": null
+       },
+       "created_at": "2026-12-17T10:11:52.451Z",
+       "updated_at": "2026-12-19T11:43:24.131Z",
+       "deleted_at": null
+      }
+     }
+    ],
+    "credit_lines": [],
+    "shipping_address": {
+     "id": "ordaddr_01MA71TEJPPMQMXYVGDE52H1Z0",
+     "customer_id": null,
+     "company": null,
+     "first_name": "Seed",
+     "last_name": "Buyer",
+     "address_1": "1 Main St",
+     "address_2": null,
+     "city": "Berlin",
+     "country_code": "de",
+     "province": null,
+     "postal_code": "10115",
+     "phone": null,
+     "metadata": null,
+     "created_at": "2026-12-19T11:43:29.085Z",
+     "updated_at": "2026-12-19T11:43:29.085Z",
+     "deleted_at": null
+    },
+    "billing_address": {
+     "id": "ordaddr_01MA71TEJPZFW2MR97A1JA60XT",
+     "customer_id": null,
+     "company": null,
+     "first_name": "Seed",
+     "last_name": "Buyer",
+     "address_1": "1 Main St",
+     "address_2": null,
+     "city": "Berlin",
+     "country_code": "de",
+     "province": null,
+     "postal_code": "10115",
+     "phone": null,
+     "metadata": null,
+     "created_at": "2026-12-19T11:43:29.085Z",
+     "updated_at": "2026-12-19T11:43:29.085Z",
+     "deleted_at": null
+    },
+    "shipping_methods": [
+     {
+      "id": "ordsm_01MA71TEJQ0XDJMQ6TD7HEZG2T",
+      "name": "Standard Shipping",
+      "description": null,
+      "is_tax_inclusive": false,
+      "is_custom_amount": false,
+      "shipping_option_id": "so_01MA1QS7PN0D0BMDE2NR5VM4SV",
+      "data": {},
+      "metadata": null,
+      "raw_amount": {
+       "value": "10",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:29.881Z",
+      "updated_at": "2026-12-19T11:43:29.881Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "amount": 10,
+      "order_id": "order_01MA71TEJQZ34MHAHBZ13X06YR",
+      "detail": {
+       "id": "ordspmv_01MA71TEJQSGZF6TKRSKNP4X4E",
+       "version": 1,
+       "order_id": "order_01MA71TEJQZ34MHAHBZ13X06YR",
+       "return_id": null,
+       "exchange_id": null,
+       "claim_id": null,
+       "created_at": "2026-12-19T11:43:29.881Z",
+       "updated_at": "2026-12-19T11:43:29.881Z",
+       "deleted_at": null,
+       "shipping_method_id": "ordsm_01MA71TEJQ0XDJMQ6TD7HEZG2T"
+      },
+      "subtotal": 10,
+      "total": 10,
+      "original_subtotal": 10,
+      "original_total": 10,
+      "discount_total": 0,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "raw_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      }
+     }
+    ],
+    "payment_collections": [
+     {
+      "id": "pay_col_01MA71TECDBKKYERHJS8855K4Z",
+      "currency_code": "eur",
+      "completed_at": null,
+      "status": "authorized",
+      "metadata": null,
+      "raw_amount": {
+       "value": "134.5",
+       "precision": 20
+      },
+      "raw_authorized_amount": {
+       "value": "134.5",
+       "precision": 20
+      },
+      "raw_captured_amount": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refunded_amount": {
+       "value": "0",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:29.677Z",
+      "updated_at": "2026-12-19T11:43:29.986Z",
+      "deleted_at": null,
+      "payments": [
+       {
+        "id": "pay_01MA71TENC6PR83QBKQQKC524E",
+        "currency_code": "eur",
+        "provider_id": "pp_system_default",
+        "data": {},
+        "metadata": null,
+        "captured_at": null,
+        "canceled_at": null,
+        "payment_collection_id": "pay_col_01MA71TECDBKKYERHJS8855K4Z",
+        "payment_session": {
+         "id": "payses_01MA71TEES9TGBZ4BBACDFR7AP"
+        },
+        "raw_amount": {
+         "value": "134.5",
+         "precision": 20
+        },
+        "created_at": "2026-12-19T11:43:29.964Z",
+        "updated_at": "2026-12-19T11:43:29.964Z",
+        "deleted_at": null,
+        "payment_session_id": "payses_01MA71TEES9TGBZ4BBACDFR7AP",
+        "refunds": [],
+        "captures": [],
+        "amount": 134.5
+       }
+      ],
+      "amount": 134.5,
+      "authorized_amount": 134.5,
+      "captured_amount": 0,
+      "refunded_amount": 0
+     }
+    ],
+    "fulfillments": [],
+    "payment_status": "authorized",
+    "fulfillment_status": "not_fulfilled"
+   }
+  },
+  "/admin/orders/order_01MA71TAP49BBK095760M1K24B/preview": {
+   "order": {
+    "id": "order_01MA71TAP49BBK095760M1K24B",
+    "version": 1,
+    "email": "buyer1@example.com",
+    "summary": {
+     "paid_total": 0,
+     "raw_paid_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "refunded_total": 0,
+     "accounting_total": 12.45,
+     "credit_line_total": 0,
+     "transaction_total": 0,
+     "pending_difference": 12.45,
+     "raw_refunded_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "current_order_total": 12.45,
+     "original_order_total": 12.45,
+     "raw_accounting_total": {
+      "value": "12.45",
+      "precision": 20
+     },
+     "raw_credit_line_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_transaction_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_pending_difference": {
+      "value": "12.45",
+      "precision": 20
+     },
+     "raw_current_order_total": {
+      "value": "12.45",
+      "precision": 20
+     },
+     "raw_original_order_total": {
+      "value": "12.45",
+      "precision": 20
+     }
+    },
+    "items": [
+     {
+      "id": "ordli_01MA71TAP4M6HD97T00KGRVPP9",
+      "title": "Medusa T-Shirt",
+      "subtitle": "M / White",
+      "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+      "variant_id": "variant_01MA1QS7ZYC9N1EWEWNHKVC044",
+      "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+      "product_title": "Medusa T-Shirt",
+      "product_description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+      "product_subtitle": null,
+      "product_type": null,
+      "product_type_id": null,
+      "product_collection": null,
+      "product_handle": "t-shirt",
+      "variant_sku": "SHIRT-M-WHITE",
+      "variant_barcode": null,
+      "variant_title": "M / White",
+      "variant_option_values": null,
+      "requires_shipping": true,
+      "is_giftcard": false,
+      "is_discountable": true,
+      "is_tax_inclusive": false,
+      "is_custom_price": false,
+      "metadata": {},
+      "raw_compare_at_unit_price": null,
+      "raw_unit_price": {
+       "value": "0.35",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:25.893Z",
+      "updated_at": "2026-12-19T11:43:25.893Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "compare_at_unit_price": null,
+      "unit_price": 0.35,
+      "quantity": 7,
+      "raw_quantity": {
+       "value": "7",
+       "precision": 20
+      },
+      "line_item_metadata": {},
+      "detail": {
+       "id": "orditem_01MA71TAP5SHBZTS4BH3MKPZY7",
+       "version": 1,
+       "metadata": {},
+       "order_id": "order_01MA71TAP49BBK095760M1K24B",
+       "raw_unit_price": null,
+       "raw_compare_at_unit_price": null,
+       "raw_quantity": {
+        "value": "7",
+        "precision": 20
+       },
+       "raw_fulfilled_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_delivered_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_shipped_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_requested_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_received_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_dismissed_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_written_off_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "created_at": "2026-12-19T11:43:25.893Z",
+       "updated_at": "2026-12-19T11:43:25.893Z",
+       "deleted_at": null,
+       "item_id": "ordli_01MA71TAP4M6HD97T00KGRVPP9",
+       "unit_price": null,
+       "compare_at_unit_price": null,
+       "quantity": 7,
+       "fulfilled_quantity": 0,
+       "delivered_quantity": 0,
+       "shipped_quantity": 0,
+       "return_requested_quantity": 0,
+       "return_received_quantity": 0,
+       "return_dismissed_quantity": 0,
+       "written_off_quantity": 0
+      },
+      "subtotal": 2.45,
+      "total": 2.45,
+      "original_subtotal": 2.45,
+      "original_total": 2.45,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "discount_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "refundable_total_per_unit": 0.35,
+      "refundable_total": 2.45,
+      "fulfilled_total": 0,
+      "shipped_total": 0,
+      "return_requested_total": 0,
+      "return_received_total": 0,
+      "return_dismissed_total": 0,
+      "write_off_total": 0,
+      "raw_subtotal": {
+       "value": "2.45",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "2.45",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "2.45",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "2.45",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refundable_total_per_unit": {
+       "value": "0.35",
+       "precision": 20
+      },
+      "raw_refundable_total": {
+       "value": "2.45",
+       "precision": 20
+      },
+      "raw_fulfilled_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_shipped_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_requested_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_received_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_dismissed_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_write_off_total": {
+       "value": "0",
+       "precision": 20
+      }
+     }
+    ],
+    "shipping_methods": [
+     {
+      "id": "ordsm_01MA71TAP4VVEYNCBAEET69FWC",
+      "name": "Standard Shipping",
+      "description": null,
+      "is_tax_inclusive": false,
+      "is_custom_amount": false,
+      "shipping_option_id": "so_01MA1QS7PN0D0BMDE2NR5VM4SV",
+      "data": {},
+      "metadata": null,
+      "raw_amount": {
+       "value": "10",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:25.893Z",
+      "updated_at": "2026-12-19T11:43:25.893Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "amount": 10,
+      "order_id": "order_01MA71TAP49BBK095760M1K24B",
+      "detail": {
+       "id": "ordspmv_01MA71TAP4RPB286JH6DJQYGAA",
+       "version": 1,
+       "order_id": "order_01MA71TAP49BBK095760M1K24B",
+       "return_id": null,
+       "exchange_id": null,
+       "claim_id": null,
+       "created_at": "2026-12-19T11:43:25.893Z",
+       "updated_at": "2026-12-19T11:43:25.893Z",
+       "deleted_at": null,
+       "shipping_method_id": "ordsm_01MA71TAP4VVEYNCBAEET69FWC"
+      },
+      "subtotal": 10,
+      "total": 10,
+      "original_subtotal": 10,
+      "original_total": 10,
+      "discount_total": 0,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "raw_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      }
+     }
+    ],
+    "transactions": [],
+    "credit_lines": [],
+    "total": 12.45,
+    "subtotal": 12.45,
+    "tax_total": 0,
+    "discount_total": 0,
+    "discount_subtotal": 0,
+    "discount_tax_total": 0,
+    "credit_line_total": 0,
+    "credit_line_subtotal": 0,
+    "credit_line_tax_total": 0,
+    "original_total": 12.45,
+    "original_subtotal": 12.45,
+    "original_tax_total": 0,
+    "item_total": 2.45,
+    "item_subtotal": 2.45,
+    "item_tax_total": 0,
+    "item_discount_total": 0,
+    "original_item_total": 2.45,
+    "original_item_subtotal": 2.45,
+    "original_item_tax_total": 0,
+    "fulfilled_total": 0,
+    "shipped_total": 0,
+    "return_requested_total": 0,
+    "return_received_total": 0,
+    "return_dismissed_total": 0,
+    "write_off_total": 0,
+    "shipping_total": 10,
+    "shipping_subtotal": 10,
+    "shipping_tax_total": 0,
+    "shipping_discount_total": 0,
+    "original_shipping_tax_total": 0,
+    "original_shipping_subtotal": 10,
+    "original_shipping_total": 10,
+    "raw_total": {
+     "value": "12.45",
+     "precision": 20
+    },
+    "raw_subtotal": {
+     "value": "12.45",
+     "precision": 20
+    },
+    "raw_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_discount_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_discount_subtotal": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_discount_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_credit_line_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_credit_line_subtotal": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_credit_line_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_total": {
+     "value": "12.45",
+     "precision": 20
+    },
+    "raw_original_subtotal": {
+     "value": "12.45",
+     "precision": 20
+    },
+    "raw_original_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_item_total": {
+     "value": "2.45",
+     "precision": 20
+    },
+    "raw_item_subtotal": {
+     "value": "2.45",
+     "precision": 20
+    },
+    "raw_item_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_item_discount_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_item_total": {
+     "value": "2.45",
+     "precision": 20
+    },
+    "raw_original_item_subtotal": {
+     "value": "2.45",
+     "precision": 20
+    },
+    "raw_original_item_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_fulfilled_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_shipped_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_return_requested_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_return_received_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_return_dismissed_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_write_off_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_shipping_total": {
+     "value": "10",
+     "precision": 20
+    },
+    "raw_shipping_subtotal": {
+     "value": "10",
+     "precision": 20
+    },
+    "raw_shipping_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_shipping_discount_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_shipping_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_shipping_subtotal": {
+     "value": "10",
+     "precision": 20
+    },
+    "raw_original_shipping_total": {
+     "value": "10",
+     "precision": 20
+    }
+   }
+  },
+  "/admin/orders/order_01MA71TBYR4TGFDBR51GHP3V4T/preview": {
+   "order": {
+    "id": "order_01MA71TBYR4TGFDBR51GHP3V4T",
+    "version": 1,
+    "email": "buyer2@example.com",
+    "summary": {
+     "paid_total": 0,
+     "raw_paid_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "refunded_total": 0,
+     "accounting_total": 168.95,
+     "credit_line_total": 0,
+     "transaction_total": 0,
+     "pending_difference": 168.95,
+     "raw_refunded_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "current_order_total": 168.95,
+     "original_order_total": 168.95,
+     "raw_accounting_total": {
+      "value": "168.95",
+      "precision": 20
+     },
+     "raw_credit_line_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_transaction_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_pending_difference": {
+      "value": "168.95",
+      "precision": 20
+     },
+     "raw_current_order_total": {
+      "value": "168.95",
+      "precision": 20
+     },
+     "raw_original_order_total": {
+      "value": "168.95",
+      "precision": 20
+     }
+    },
+    "items": [
+     {
+      "id": "ordli_01MA71TBYSNXBGZDX6YNN89HS0",
+      "title": "Medusa T-Shirt",
+      "subtitle": "L / White",
+      "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+      "variant_id": "variant_01MA1QS7ZZ1HP6Z9JN0ZT3F1QN",
+      "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+      "product_title": "Medusa T-Shirt",
+      "product_description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+      "product_subtitle": null,
+      "product_type": null,
+      "product_type_id": null,
+      "product_collection": null,
+      "product_handle": "t-shirt",
+      "variant_sku": "SHIRT-L-WHITE",
+      "variant_barcode": null,
+      "variant_title": "L / White",
+      "variant_option_values": null,
+      "requires_shipping": true,
+      "is_giftcard": false,
+      "is_discountable": true,
+      "is_tax_inclusive": false,
+      "is_custom_price": false,
+      "metadata": {},
+      "raw_compare_at_unit_price": null,
+      "raw_unit_price": {
+       "value": "149.95",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:27.194Z",
+      "updated_at": "2026-12-19T11:43:27.194Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "compare_at_unit_price": null,
+      "unit_price": 149.95,
+      "quantity": 1,
+      "raw_quantity": {
+       "value": "1",
+       "precision": 20
+      },
+      "line_item_metadata": {},
+      "detail": {
+       "id": "orditem_01MA71TBYSR6822D6FS8DYH4KN",
+       "version": 1,
+       "metadata": {},
+       "order_id": "order_01MA71TBYR4TGFDBR51GHP3V4T",
+       "raw_unit_price": null,
+       "raw_compare_at_unit_price": null,
+       "raw_quantity": {
+        "value": "1",
+        "precision": 20
+       },
+       "raw_fulfilled_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_delivered_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_shipped_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_requested_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_received_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_dismissed_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_written_off_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "created_at": "2026-12-19T11:43:27.194Z",
+       "updated_at": "2026-12-19T11:43:27.194Z",
+       "deleted_at": null,
+       "item_id": "ordli_01MA71TBYSNXBGZDX6YNN89HS0",
+       "unit_price": null,
+       "compare_at_unit_price": null,
+       "quantity": 1,
+       "fulfilled_quantity": 0,
+       "delivered_quantity": 0,
+       "shipped_quantity": 0,
+       "return_requested_quantity": 0,
+       "return_received_quantity": 0,
+       "return_dismissed_quantity": 0,
+       "written_off_quantity": 0
+      },
+      "subtotal": 149.95,
+      "total": 149.95,
+      "original_subtotal": 149.95,
+      "original_total": 149.95,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "discount_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "refundable_total_per_unit": 149.95,
+      "refundable_total": 149.95,
+      "fulfilled_total": 0,
+      "shipped_total": 0,
+      "return_requested_total": 0,
+      "return_received_total": 0,
+      "return_dismissed_total": 0,
+      "write_off_total": 0,
+      "raw_subtotal": {
+       "value": "149.95",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "149.95",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "149.95",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "149.95",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refundable_total_per_unit": {
+       "value": "149.95",
+       "precision": 20
+      },
+      "raw_refundable_total": {
+       "value": "149.95",
+       "precision": 20
+      },
+      "raw_fulfilled_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_shipped_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_requested_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_received_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_dismissed_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_write_off_total": {
+       "value": "0",
+       "precision": 20
+      }
+     },
+     {
+      "id": "ordli_01MA71TBYSQ1P0WRDCSNB8FDF0",
+      "title": "Medusa T-Shirt",
+      "subtitle": "XL / Black",
+      "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+      "variant_id": "variant_01MA1QS7ZZ72ZQW78X7EHH90XH",
+      "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+      "product_title": "Medusa T-Shirt",
+      "product_description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+      "product_subtitle": null,
+      "product_type": null,
+      "product_type_id": null,
+      "product_collection": null,
+      "product_handle": "t-shirt",
+      "variant_sku": "SHIRT-XL-BLACK",
+      "variant_barcode": null,
+      "variant_title": "XL / Black",
+      "variant_option_values": null,
+      "requires_shipping": true,
+      "is_giftcard": false,
+      "is_discountable": true,
+      "is_tax_inclusive": false,
+      "is_custom_price": false,
+      "metadata": {},
+      "raw_compare_at_unit_price": null,
+      "raw_unit_price": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:27.194Z",
+      "updated_at": "2026-12-19T11:43:27.194Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "compare_at_unit_price": null,
+      "unit_price": 4.5,
+      "quantity": 2,
+      "raw_quantity": {
+       "value": "2",
+       "precision": 20
+      },
+      "line_item_metadata": {},
+      "detail": {
+       "id": "orditem_01MA71TBYSGDC5W41BVESM6FY3",
+       "version": 1,
+       "metadata": {},
+       "order_id": "order_01MA71TBYR4TGFDBR51GHP3V4T",
+       "raw_unit_price": null,
+       "raw_compare_at_unit_price": null,
+       "raw_quantity": {
+        "value": "2",
+        "precision": 20
+       },
+       "raw_fulfilled_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_delivered_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_shipped_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_requested_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_received_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_dismissed_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_written_off_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "created_at": "2026-12-19T11:43:27.194Z",
+       "updated_at": "2026-12-19T11:43:27.194Z",
+       "deleted_at": null,
+       "item_id": "ordli_01MA71TBYSQ1P0WRDCSNB8FDF0",
+       "unit_price": null,
+       "compare_at_unit_price": null,
+       "quantity": 2,
+       "fulfilled_quantity": 0,
+       "delivered_quantity": 0,
+       "shipped_quantity": 0,
+       "return_requested_quantity": 0,
+       "return_received_quantity": 0,
+       "return_dismissed_quantity": 0,
+       "written_off_quantity": 0
+      },
+      "subtotal": 9,
+      "total": 9,
+      "original_subtotal": 9,
+      "original_total": 9,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "discount_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "refundable_total_per_unit": 4.5,
+      "refundable_total": 9,
+      "fulfilled_total": 0,
+      "shipped_total": 0,
+      "return_requested_total": 0,
+      "return_received_total": 0,
+      "return_dismissed_total": 0,
+      "write_off_total": 0,
+      "raw_subtotal": {
+       "value": "9",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "9",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "9",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "9",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refundable_total_per_unit": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "raw_refundable_total": {
+       "value": "9",
+       "precision": 20
+      },
+      "raw_fulfilled_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_shipped_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_requested_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_received_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_dismissed_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_write_off_total": {
+       "value": "0",
+       "precision": 20
+      }
+     }
+    ],
+    "shipping_methods": [
+     {
+      "id": "ordsm_01MA71TBYRKZY485635Z05SC7N",
+      "name": "Express Shipping",
+      "description": null,
+      "is_tax_inclusive": false,
+      "is_custom_amount": false,
+      "shipping_option_id": "so_01MA1QS7PPTTB4KN7YMZCX3WR0",
+      "data": {},
+      "metadata": null,
+      "raw_amount": {
+       "value": "10",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:27.194Z",
+      "updated_at": "2026-12-19T11:43:27.194Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "amount": 10,
+      "order_id": "order_01MA71TBYR4TGFDBR51GHP3V4T",
+      "detail": {
+       "id": "ordspmv_01MA71TBYRYPRPX9QQQQ5RAT5W",
+       "version": 1,
+       "order_id": "order_01MA71TBYR4TGFDBR51GHP3V4T",
+       "return_id": null,
+       "exchange_id": null,
+       "claim_id": null,
+       "created_at": "2026-12-19T11:43:27.194Z",
+       "updated_at": "2026-12-19T11:43:27.194Z",
+       "deleted_at": null,
+       "shipping_method_id": "ordsm_01MA71TBYRKZY485635Z05SC7N"
+      },
+      "subtotal": 10,
+      "total": 10,
+      "original_subtotal": 10,
+      "original_total": 10,
+      "discount_total": 0,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "raw_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      }
+     }
+    ],
+    "transactions": [],
+    "credit_lines": [],
+    "total": 168.95,
+    "subtotal": 168.95,
+    "tax_total": 0,
+    "discount_total": 0,
+    "discount_subtotal": 0,
+    "discount_tax_total": 0,
+    "credit_line_total": 0,
+    "credit_line_subtotal": 0,
+    "credit_line_tax_total": 0,
+    "original_total": 168.95,
+    "original_subtotal": 168.95,
+    "original_tax_total": 0,
+    "item_total": 158.95,
+    "item_subtotal": 158.95,
+    "item_tax_total": 0,
+    "item_discount_total": 0,
+    "original_item_total": 158.95,
+    "original_item_subtotal": 158.95,
+    "original_item_tax_total": 0,
+    "fulfilled_total": 0,
+    "shipped_total": 0,
+    "return_requested_total": 0,
+    "return_received_total": 0,
+    "return_dismissed_total": 0,
+    "write_off_total": 0,
+    "shipping_total": 10,
+    "shipping_subtotal": 10,
+    "shipping_tax_total": 0,
+    "shipping_discount_total": 0,
+    "original_shipping_tax_total": 0,
+    "original_shipping_subtotal": 10,
+    "original_shipping_total": 10,
+    "raw_total": {
+     "value": "168.95",
+     "precision": 20
+    },
+    "raw_subtotal": {
+     "value": "168.95",
+     "precision": 20
+    },
+    "raw_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_discount_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_discount_subtotal": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_discount_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_credit_line_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_credit_line_subtotal": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_credit_line_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_total": {
+     "value": "168.95",
+     "precision": 20
+    },
+    "raw_original_subtotal": {
+     "value": "168.95",
+     "precision": 20
+    },
+    "raw_original_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_item_total": {
+     "value": "158.95",
+     "precision": 20
+    },
+    "raw_item_subtotal": {
+     "value": "158.95",
+     "precision": 20
+    },
+    "raw_item_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_item_discount_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_item_total": {
+     "value": "158.95",
+     "precision": 20
+    },
+    "raw_original_item_subtotal": {
+     "value": "158.95",
+     "precision": 20
+    },
+    "raw_original_item_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_fulfilled_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_shipped_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_return_requested_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_return_received_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_return_dismissed_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_write_off_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_shipping_total": {
+     "value": "10",
+     "precision": 20
+    },
+    "raw_shipping_subtotal": {
+     "value": "10",
+     "precision": 20
+    },
+    "raw_shipping_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_shipping_discount_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_shipping_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_shipping_subtotal": {
+     "value": "10",
+     "precision": 20
+    },
+    "raw_original_shipping_total": {
+     "value": "10",
+     "precision": 20
+    }
+   }
+  },
+  "/admin/orders/order_01MA71TDAMQ102X1W966WXHMNA/preview": {
+   "order": {
+    "id": "order_01MA71TDAMQ102X1W966WXHMNA",
+    "version": 1,
+    "email": "buyer3@example.com",
+    "summary": {
+     "paid_total": 0,
+     "raw_paid_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "refunded_total": 0,
+     "accounting_total": 190,
+     "credit_line_total": 0,
+     "transaction_total": 0,
+     "pending_difference": 190,
+     "raw_refunded_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "current_order_total": 190,
+     "original_order_total": 190,
+     "raw_accounting_total": {
+      "value": "190",
+      "precision": 20
+     },
+     "raw_credit_line_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_transaction_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_pending_difference": {
+      "value": "190",
+      "precision": 20
+     },
+     "raw_current_order_total": {
+      "value": "190",
+      "precision": 20
+     },
+     "raw_original_order_total": {
+      "value": "190",
+      "precision": 20
+     }
+    },
+    "items": [
+     {
+      "id": "ordli_01MA71TDAMKGADNVYEMQD3Z8QC",
+      "title": "Medusa Sweatpants",
+      "subtitle": "XL",
+      "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-front.png",
+      "variant_id": "variant_01MA1QS8018NSJA0XWVQ3DSBR7",
+      "product_id": "prod_01MA1QS7VBNZKQRBHRSRHMGM7E",
+      "product_title": "Medusa Sweatpants",
+      "product_description": "Reimagine the feeling of classic sweatpants. With our cotton sweatpants, everyday essentials no longer have to be ordinary.",
+      "product_subtitle": null,
+      "product_type": null,
+      "product_type_id": null,
+      "product_collection": null,
+      "product_handle": "sweatpants",
+      "variant_sku": "SWEATPANTS-XL",
+      "variant_barcode": null,
+      "variant_title": "XL",
+      "variant_option_values": null,
+      "requires_shipping": true,
+      "is_giftcard": false,
+      "is_discountable": true,
+      "is_tax_inclusive": false,
+      "is_custom_price": false,
+      "metadata": {},
+      "raw_compare_at_unit_price": null,
+      "raw_unit_price": {
+       "value": "60",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:28.597Z",
+      "updated_at": "2026-12-19T11:43:28.597Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "compare_at_unit_price": null,
+      "unit_price": 60,
+      "quantity": 3,
+      "raw_quantity": {
+       "value": "3",
+       "precision": 20
+      },
+      "line_item_metadata": {},
+      "detail": {
+       "id": "orditem_01MA71TDAN9HESA05RDG527GT5",
+       "version": 1,
+       "metadata": {},
+       "order_id": "order_01MA71TDAMQ102X1W966WXHMNA",
+       "raw_unit_price": null,
+       "raw_compare_at_unit_price": null,
+       "raw_quantity": {
+        "value": "3",
+        "precision": 20
+       },
+       "raw_fulfilled_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_delivered_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_shipped_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_requested_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_received_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_dismissed_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_written_off_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "created_at": "2026-12-19T11:43:28.597Z",
+       "updated_at": "2026-12-19T11:43:28.597Z",
+       "deleted_at": null,
+       "item_id": "ordli_01MA71TDAMKGADNVYEMQD3Z8QC",
+       "unit_price": null,
+       "compare_at_unit_price": null,
+       "quantity": 3,
+       "fulfilled_quantity": 0,
+       "delivered_quantity": 0,
+       "shipped_quantity": 0,
+       "return_requested_quantity": 0,
+       "return_received_quantity": 0,
+       "return_dismissed_quantity": 0,
+       "written_off_quantity": 0
+      },
+      "subtotal": 180,
+      "total": 180,
+      "original_subtotal": 180,
+      "original_total": 180,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "discount_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "refundable_total_per_unit": 60,
+      "refundable_total": 180,
+      "fulfilled_total": 0,
+      "shipped_total": 0,
+      "return_requested_total": 0,
+      "return_received_total": 0,
+      "return_dismissed_total": 0,
+      "write_off_total": 0,
+      "raw_subtotal": {
+       "value": "180",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "180",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "180",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "180",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refundable_total_per_unit": {
+       "value": "60",
+       "precision": 20
+      },
+      "raw_refundable_total": {
+       "value": "180",
+       "precision": 20
+      },
+      "raw_fulfilled_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_shipped_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_requested_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_received_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_dismissed_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_write_off_total": {
+       "value": "0",
+       "precision": 20
+      }
+     }
+    ],
+    "shipping_methods": [
+     {
+      "id": "ordsm_01MA71TDAM8347WFD3KNTAVAYF",
+      "name": "Standard Shipping",
+      "description": null,
+      "is_tax_inclusive": false,
+      "is_custom_amount": false,
+      "shipping_option_id": "so_01MA1QS7PN0D0BMDE2NR5VM4SV",
+      "data": {},
+      "metadata": null,
+      "raw_amount": {
+       "value": "10",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:28.597Z",
+      "updated_at": "2026-12-19T11:43:28.597Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "amount": 10,
+      "order_id": "order_01MA71TDAMQ102X1W966WXHMNA",
+      "detail": {
+       "id": "ordspmv_01MA71TDAMCX74VPJQ4WFWVQK0",
+       "version": 1,
+       "order_id": "order_01MA71TDAMQ102X1W966WXHMNA",
+       "return_id": null,
+       "exchange_id": null,
+       "claim_id": null,
+       "created_at": "2026-12-19T11:43:28.597Z",
+       "updated_at": "2026-12-19T11:43:28.597Z",
+       "deleted_at": null,
+       "shipping_method_id": "ordsm_01MA71TDAM8347WFD3KNTAVAYF"
+      },
+      "subtotal": 10,
+      "total": 10,
+      "original_subtotal": 10,
+      "original_total": 10,
+      "discount_total": 0,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "raw_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      }
+     }
+    ],
+    "transactions": [],
+    "credit_lines": [],
+    "total": 190,
+    "subtotal": 190,
+    "tax_total": 0,
+    "discount_total": 0,
+    "discount_subtotal": 0,
+    "discount_tax_total": 0,
+    "credit_line_total": 0,
+    "credit_line_subtotal": 0,
+    "credit_line_tax_total": 0,
+    "original_total": 190,
+    "original_subtotal": 190,
+    "original_tax_total": 0,
+    "item_total": 180,
+    "item_subtotal": 180,
+    "item_tax_total": 0,
+    "item_discount_total": 0,
+    "original_item_total": 180,
+    "original_item_subtotal": 180,
+    "original_item_tax_total": 0,
+    "fulfilled_total": 0,
+    "shipped_total": 0,
+    "return_requested_total": 0,
+    "return_received_total": 0,
+    "return_dismissed_total": 0,
+    "write_off_total": 0,
+    "shipping_total": 10,
+    "shipping_subtotal": 10,
+    "shipping_tax_total": 0,
+    "shipping_discount_total": 0,
+    "original_shipping_tax_total": 0,
+    "original_shipping_subtotal": 10,
+    "original_shipping_total": 10,
+    "raw_total": {
+     "value": "190",
+     "precision": 20
+    },
+    "raw_subtotal": {
+     "value": "190",
+     "precision": 20
+    },
+    "raw_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_discount_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_discount_subtotal": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_discount_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_credit_line_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_credit_line_subtotal": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_credit_line_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_total": {
+     "value": "190",
+     "precision": 20
+    },
+    "raw_original_subtotal": {
+     "value": "190",
+     "precision": 20
+    },
+    "raw_original_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_item_total": {
+     "value": "180",
+     "precision": 20
+    },
+    "raw_item_subtotal": {
+     "value": "180",
+     "precision": 20
+    },
+    "raw_item_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_item_discount_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_item_total": {
+     "value": "180",
+     "precision": 20
+    },
+    "raw_original_item_subtotal": {
+     "value": "180",
+     "precision": 20
+    },
+    "raw_original_item_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_fulfilled_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_shipped_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_return_requested_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_return_received_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_return_dismissed_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_write_off_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_shipping_total": {
+     "value": "10",
+     "precision": 20
+    },
+    "raw_shipping_subtotal": {
+     "value": "10",
+     "precision": 20
+    },
+    "raw_shipping_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_shipping_discount_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_shipping_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_shipping_subtotal": {
+     "value": "10",
+     "precision": 20
+    },
+    "raw_original_shipping_total": {
+     "value": "10",
+     "precision": 20
+    }
+   }
+  },
+  "/admin/orders/order_01MA71TEJQZ34MHAHBZ13X06YR/preview": {
+   "order": {
+    "id": "order_01MA71TEJQZ34MHAHBZ13X06YR",
+    "version": 1,
+    "email": "buyer4@example.com",
+    "summary": {
+     "paid_total": 0,
+     "raw_paid_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "refunded_total": 0,
+     "accounting_total": 134.5,
+     "credit_line_total": 0,
+     "transaction_total": 0,
+     "pending_difference": 134.5,
+     "raw_refunded_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "current_order_total": 134.5,
+     "original_order_total": 134.5,
+     "raw_accounting_total": {
+      "value": "134.5",
+      "precision": 20
+     },
+     "raw_credit_line_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_transaction_total": {
+      "value": "0",
+      "precision": 20
+     },
+     "raw_pending_difference": {
+      "value": "134.5",
+      "precision": 20
+     },
+     "raw_current_order_total": {
+      "value": "134.5",
+      "precision": 20
+     },
+     "raw_original_order_total": {
+      "value": "134.5",
+      "precision": 20
+     }
+    },
+    "items": [
+     {
+      "id": "ordli_01MA71TEJR447QJBBCFSCZV3ER",
+      "title": "Medusa T-Shirt",
+      "subtitle": "XL / Black",
+      "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+      "variant_id": "variant_01MA1QS7ZZ72ZQW78X7EHH90XH",
+      "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+      "product_title": "Medusa T-Shirt",
+      "product_description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+      "product_subtitle": null,
+      "product_type": null,
+      "product_type_id": null,
+      "product_collection": null,
+      "product_handle": "t-shirt",
+      "variant_sku": "SHIRT-XL-BLACK",
+      "variant_barcode": null,
+      "variant_title": "XL / Black",
+      "variant_option_values": null,
+      "requires_shipping": true,
+      "is_giftcard": false,
+      "is_discountable": true,
+      "is_tax_inclusive": false,
+      "is_custom_price": false,
+      "metadata": {},
+      "raw_compare_at_unit_price": null,
+      "raw_unit_price": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:29.881Z",
+      "updated_at": "2026-12-19T11:43:29.881Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "compare_at_unit_price": null,
+      "unit_price": 4.5,
+      "quantity": 1,
+      "raw_quantity": {
+       "value": "1",
+       "precision": 20
+      },
+      "line_item_metadata": {},
+      "detail": {
+       "id": "orditem_01MA71TEJRCTP7RNT6PN1PSFQV",
+       "version": 1,
+       "metadata": {},
+       "order_id": "order_01MA71TEJQZ34MHAHBZ13X06YR",
+       "raw_unit_price": null,
+       "raw_compare_at_unit_price": null,
+       "raw_quantity": {
+        "value": "1",
+        "precision": 20
+       },
+       "raw_fulfilled_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_delivered_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_shipped_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_requested_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_received_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_dismissed_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_written_off_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "created_at": "2026-12-19T11:43:29.881Z",
+       "updated_at": "2026-12-19T11:43:29.881Z",
+       "deleted_at": null,
+       "item_id": "ordli_01MA71TEJR447QJBBCFSCZV3ER",
+       "unit_price": null,
+       "compare_at_unit_price": null,
+       "quantity": 1,
+       "fulfilled_quantity": 0,
+       "delivered_quantity": 0,
+       "shipped_quantity": 0,
+       "return_requested_quantity": 0,
+       "return_received_quantity": 0,
+       "return_dismissed_quantity": 0,
+       "written_off_quantity": 0
+      },
+      "subtotal": 4.5,
+      "total": 4.5,
+      "original_subtotal": 4.5,
+      "original_total": 4.5,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "discount_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "refundable_total_per_unit": 4.5,
+      "refundable_total": 4.5,
+      "fulfilled_total": 0,
+      "shipped_total": 0,
+      "return_requested_total": 0,
+      "return_received_total": 0,
+      "return_dismissed_total": 0,
+      "write_off_total": 0,
+      "raw_subtotal": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refundable_total_per_unit": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "raw_refundable_total": {
+       "value": "4.5",
+       "precision": 20
+      },
+      "raw_fulfilled_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_shipped_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_requested_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_received_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_dismissed_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_write_off_total": {
+       "value": "0",
+       "precision": 20
+      }
+     },
+     {
+      "id": "ordli_01MA71TEJR8K6Y6741DV3XB5TC",
+      "title": "Medusa Sweatpants",
+      "subtitle": "XL",
+      "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-front.png",
+      "variant_id": "variant_01MA1QS8018NSJA0XWVQ3DSBR7",
+      "product_id": "prod_01MA1QS7VBNZKQRBHRSRHMGM7E",
+      "product_title": "Medusa Sweatpants",
+      "product_description": "Reimagine the feeling of classic sweatpants. With our cotton sweatpants, everyday essentials no longer have to be ordinary.",
+      "product_subtitle": null,
+      "product_type": null,
+      "product_type_id": null,
+      "product_collection": null,
+      "product_handle": "sweatpants",
+      "variant_sku": "SWEATPANTS-XL",
+      "variant_barcode": null,
+      "variant_title": "XL",
+      "variant_option_values": null,
+      "requires_shipping": true,
+      "is_giftcard": false,
+      "is_discountable": true,
+      "is_tax_inclusive": false,
+      "is_custom_price": false,
+      "metadata": {},
+      "raw_compare_at_unit_price": null,
+      "raw_unit_price": {
+       "value": "60",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:29.881Z",
+      "updated_at": "2026-12-19T11:43:29.881Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "compare_at_unit_price": null,
+      "unit_price": 60,
+      "quantity": 2,
+      "raw_quantity": {
+       "value": "2",
+       "precision": 20
+      },
+      "line_item_metadata": {},
+      "detail": {
+       "id": "orditem_01MA71TEJRK2BKE3PBN1Q3WC3Z",
+       "version": 1,
+       "metadata": {},
+       "order_id": "order_01MA71TEJQZ34MHAHBZ13X06YR",
+       "raw_unit_price": null,
+       "raw_compare_at_unit_price": null,
+       "raw_quantity": {
+        "value": "2",
+        "precision": 20
+       },
+       "raw_fulfilled_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_delivered_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_shipped_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_requested_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_received_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_return_dismissed_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "raw_written_off_quantity": {
+        "value": "0",
+        "precision": 20
+       },
+       "created_at": "2026-12-19T11:43:29.881Z",
+       "updated_at": "2026-12-19T11:43:29.881Z",
+       "deleted_at": null,
+       "item_id": "ordli_01MA71TEJR8K6Y6741DV3XB5TC",
+       "unit_price": null,
+       "compare_at_unit_price": null,
+       "quantity": 2,
+       "fulfilled_quantity": 0,
+       "delivered_quantity": 0,
+       "shipped_quantity": 0,
+       "return_requested_quantity": 0,
+       "return_received_quantity": 0,
+       "return_dismissed_quantity": 0,
+       "written_off_quantity": 0
+      },
+      "subtotal": 120,
+      "total": 120,
+      "original_subtotal": 120,
+      "original_total": 120,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "discount_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "refundable_total_per_unit": 60,
+      "refundable_total": 120,
+      "fulfilled_total": 0,
+      "shipped_total": 0,
+      "return_requested_total": 0,
+      "return_received_total": 0,
+      "return_dismissed_total": 0,
+      "write_off_total": 0,
+      "raw_subtotal": {
+       "value": "120",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "120",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "120",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "120",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_refundable_total_per_unit": {
+       "value": "60",
+       "precision": 20
+      },
+      "raw_refundable_total": {
+       "value": "120",
+       "precision": 20
+      },
+      "raw_fulfilled_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_shipped_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_requested_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_received_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_return_dismissed_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_write_off_total": {
+       "value": "0",
+       "precision": 20
+      }
+     }
+    ],
+    "shipping_methods": [
+     {
+      "id": "ordsm_01MA71TEJQ0XDJMQ6TD7HEZG2T",
+      "name": "Standard Shipping",
+      "description": null,
+      "is_tax_inclusive": false,
+      "is_custom_amount": false,
+      "shipping_option_id": "so_01MA1QS7PN0D0BMDE2NR5VM4SV",
+      "data": {},
+      "metadata": null,
+      "raw_amount": {
+       "value": "10",
+       "precision": 20
+      },
+      "created_at": "2026-12-19T11:43:29.881Z",
+      "updated_at": "2026-12-19T11:43:29.881Z",
+      "deleted_at": null,
+      "tax_lines": [],
+      "adjustments": [],
+      "amount": 10,
+      "order_id": "order_01MA71TEJQZ34MHAHBZ13X06YR",
+      "detail": {
+       "id": "ordspmv_01MA71TEJQSGZF6TKRSKNP4X4E",
+       "version": 1,
+       "order_id": "order_01MA71TEJQZ34MHAHBZ13X06YR",
+       "return_id": null,
+       "exchange_id": null,
+       "claim_id": null,
+       "created_at": "2026-12-19T11:43:29.881Z",
+       "updated_at": "2026-12-19T11:43:29.881Z",
+       "deleted_at": null,
+       "shipping_method_id": "ordsm_01MA71TEJQ0XDJMQ6TD7HEZG2T"
+      },
+      "subtotal": 10,
+      "total": 10,
+      "original_subtotal": 10,
+      "original_total": 10,
+      "discount_total": 0,
+      "discount_subtotal": 0,
+      "discount_tax_total": 0,
+      "tax_total": 0,
+      "original_tax_total": 0,
+      "raw_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_subtotal": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_original_total": {
+       "value": "10",
+       "precision": 20
+      },
+      "raw_discount_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_subtotal": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_discount_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_tax_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_original_tax_total": {
+       "value": "0",
+       "precision": 20
+      }
+     }
+    ],
+    "transactions": [],
+    "credit_lines": [],
+    "total": 134.5,
+    "subtotal": 134.5,
+    "tax_total": 0,
+    "discount_total": 0,
+    "discount_subtotal": 0,
+    "discount_tax_total": 0,
+    "credit_line_total": 0,
+    "credit_line_subtotal": 0,
+    "credit_line_tax_total": 0,
+    "original_total": 134.5,
+    "original_subtotal": 134.5,
+    "original_tax_total": 0,
+    "item_total": 124.5,
+    "item_subtotal": 124.5,
+    "item_tax_total": 0,
+    "item_discount_total": 0,
+    "original_item_total": 124.5,
+    "original_item_subtotal": 124.5,
+    "original_item_tax_total": 0,
+    "fulfilled_total": 0,
+    "shipped_total": 0,
+    "return_requested_total": 0,
+    "return_received_total": 0,
+    "return_dismissed_total": 0,
+    "write_off_total": 0,
+    "shipping_total": 10,
+    "shipping_subtotal": 10,
+    "shipping_tax_total": 0,
+    "shipping_discount_total": 0,
+    "original_shipping_tax_total": 0,
+    "original_shipping_subtotal": 10,
+    "original_shipping_total": 10,
+    "raw_total": {
+     "value": "134.5",
+     "precision": 20
+    },
+    "raw_subtotal": {
+     "value": "134.5",
+     "precision": 20
+    },
+    "raw_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_discount_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_discount_subtotal": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_discount_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_credit_line_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_credit_line_subtotal": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_credit_line_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_total": {
+     "value": "134.5",
+     "precision": 20
+    },
+    "raw_original_subtotal": {
+     "value": "134.5",
+     "precision": 20
+    },
+    "raw_original_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_item_total": {
+     "value": "124.5",
+     "precision": 20
+    },
+    "raw_item_subtotal": {
+     "value": "124.5",
+     "precision": 20
+    },
+    "raw_item_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_item_discount_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_item_total": {
+     "value": "124.5",
+     "precision": 20
+    },
+    "raw_original_item_subtotal": {
+     "value": "124.5",
+     "precision": 20
+    },
+    "raw_original_item_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_fulfilled_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_shipped_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_return_requested_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_return_received_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_return_dismissed_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_write_off_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_shipping_total": {
+     "value": "10",
+     "precision": 20
+    },
+    "raw_shipping_subtotal": {
+     "value": "10",
+     "precision": 20
+    },
+    "raw_shipping_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_shipping_discount_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_shipping_tax_total": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_original_shipping_subtotal": {
+     "value": "10",
+     "precision": 20
+    },
+    "raw_original_shipping_total": {
+     "value": "10",
+     "precision": 20
+    }
+   }
+  },
+  "/admin/orders": {
+   "orders": [
+    {
+     "id": "order_01MA71TAP49BBK095760M1K24B",
+     "display_id": 1,
+     "custom_display_id": null,
+     "status": "pending",
+     "version": 1,
+     "summary": {
+      "paid_total": 0,
+      "raw_paid_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "refunded_total": 0,
+      "accounting_total": 12.45,
+      "credit_line_total": 0,
+      "transaction_total": 0,
+      "pending_difference": 12.45,
+      "raw_refunded_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "current_order_total": 12.45,
+      "original_order_total": 12.45,
+      "raw_accounting_total": {
+       "value": "12.45",
+       "precision": 20
+      },
+      "raw_credit_line_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_transaction_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_pending_difference": {
+       "value": "12.45",
+       "precision": 20
+      },
+      "raw_current_order_total": {
+       "value": "12.45",
+       "precision": 20
+      },
+      "raw_original_order_total": {
+       "value": "12.45",
+       "precision": 20
+      }
+     },
+     "total": 12.45,
+     "metadata": null,
+     "locale": null,
+     "created_at": "2026-12-19T11:43:25.893Z",
+     "updated_at": "2026-12-19T11:43:25.893Z",
+     "payment_status": "authorized",
+     "fulfillment_status": "not_fulfilled"
+    },
+    {
+     "id": "order_01MA71TBYR4TGFDBR51GHP3V4T",
+     "display_id": 2,
+     "custom_display_id": null,
+     "status": "pending",
+     "version": 1,
+     "summary": {
+      "paid_total": 0,
+      "raw_paid_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "refunded_total": 0,
+      "accounting_total": 168.95,
+      "credit_line_total": 0,
+      "transaction_total": 0,
+      "pending_difference": 168.95,
+      "raw_refunded_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "current_order_total": 168.95,
+      "original_order_total": 168.95,
+      "raw_accounting_total": {
+       "value": "168.95",
+       "precision": 20
+      },
+      "raw_credit_line_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_transaction_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_pending_difference": {
+       "value": "168.95",
+       "precision": 20
+      },
+      "raw_current_order_total": {
+       "value": "168.95",
+       "precision": 20
+      },
+      "raw_original_order_total": {
+       "value": "168.95",
+       "precision": 20
+      }
+     },
+     "total": 168.95,
+     "metadata": null,
+     "locale": null,
+     "created_at": "2026-12-19T11:43:27.193Z",
+     "updated_at": "2026-12-19T11:43:27.193Z",
+     "payment_status": "authorized",
+     "fulfillment_status": "not_fulfilled"
+    },
+    {
+     "id": "order_01MA71TDAMQ102X1W966WXHMNA",
+     "display_id": 3,
+     "custom_display_id": null,
+     "status": "pending",
+     "version": 1,
+     "summary": {
+      "paid_total": 0,
+      "raw_paid_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "refunded_total": 0,
+      "accounting_total": 190,
+      "credit_line_total": 0,
+      "transaction_total": 0,
+      "pending_difference": 190,
+      "raw_refunded_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "current_order_total": 190,
+      "original_order_total": 190,
+      "raw_accounting_total": {
+       "value": "190",
+       "precision": 20
+      },
+      "raw_credit_line_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_transaction_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_pending_difference": {
+       "value": "190",
+       "precision": 20
+      },
+      "raw_current_order_total": {
+       "value": "190",
+       "precision": 20
+      },
+      "raw_original_order_total": {
+       "value": "190",
+       "precision": 20
+      }
+     },
+     "total": 190,
+     "metadata": null,
+     "locale": null,
+     "created_at": "2026-12-19T11:43:28.597Z",
+     "updated_at": "2026-12-19T11:43:28.597Z",
+     "payment_status": "authorized",
+     "fulfillment_status": "not_fulfilled"
+    },
+    {
+     "id": "order_01MA71TEJQZ34MHAHBZ13X06YR",
+     "display_id": 4,
+     "custom_display_id": null,
+     "status": "pending",
+     "version": 1,
+     "summary": {
+      "paid_total": 0,
+      "raw_paid_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "refunded_total": 0,
+      "accounting_total": 134.5,
+      "credit_line_total": 0,
+      "transaction_total": 0,
+      "pending_difference": 134.5,
+      "raw_refunded_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "current_order_total": 134.5,
+      "original_order_total": 134.5,
+      "raw_accounting_total": {
+       "value": "134.5",
+       "precision": 20
+      },
+      "raw_credit_line_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_transaction_total": {
+       "value": "0",
+       "precision": 20
+      },
+      "raw_pending_difference": {
+       "value": "134.5",
+       "precision": 20
+      },
+      "raw_current_order_total": {
+       "value": "134.5",
+       "precision": 20
+      },
+      "raw_original_order_total": {
+       "value": "134.5",
+       "precision": 20
+      }
+     },
+     "total": 134.5,
+     "metadata": null,
+     "locale": null,
+     "created_at": "2026-12-19T11:43:29.881Z",
+     "updated_at": "2026-12-19T11:43:29.881Z",
+     "payment_status": "authorized",
+     "fulfillment_status": "not_fulfilled"
+    }
+   ],
+   "count": 4,
+   "offset": 0,
+   "limit": 15
+  },
+  "/admin/payments/pay_01MA71TAT4TPQNCTTPSYW0XPT3": {
+   "payment": {
+    "id": "pay_01MA71TAT4TPQNCTTPSYW0XPT3",
+    "currency_code": "eur",
+    "amount": 12.45,
+    "captured_at": null,
+    "payment_collection_id": "pay_col_01MA71TAF7BFA03804E4BXPQGT",
+    "payment_session_id": "payses_01MA71TAHREZ7J6PMWJCY7R1NZ",
+    "captures": [],
+    "refunds": []
+   }
+  },
+  "/admin/payments/pay_01MA71TC1HZWVM6PMZQH14AKGX": {
+   "payment": {
+    "id": "pay_01MA71TC1HZWVM6PMZQH14AKGX",
+    "currency_code": "eur",
+    "amount": 168.95,
+    "captured_at": null,
+    "payment_collection_id": "pay_col_01MA71TBSC156DQ840XY72667Z",
+    "payment_session_id": "payses_01MA71TBV38593MTAZ83MBR1MG",
+    "captures": [],
+    "refunds": []
+   }
+  },
+  "/admin/payments/pay_01MA71TDDE2MAC2Q216YJ9BVC3": {
+   "payment": {
+    "id": "pay_01MA71TDDE2MAC2Q216YJ9BVC3",
+    "currency_code": "eur",
+    "amount": 190,
+    "captured_at": null,
+    "payment_collection_id": "pay_col_01MA71TD4T5HRR9TD3FWRBRS5V",
+    "payment_session_id": "payses_01MA71TD6F8A9J9QRAE71GX2FK",
+    "captures": [],
+    "refunds": []
+   }
+  },
+  "/admin/payments/pay_01MA71TENC6PR83QBKQQKC524E": {
+   "payment": {
+    "id": "pay_01MA71TENC6PR83QBKQQKC524E",
+    "currency_code": "eur",
+    "amount": 134.5,
+    "captured_at": null,
+    "payment_collection_id": "pay_col_01MA71TECDBKKYERHJS8855K4Z",
+    "payment_session_id": "payses_01MA71TEES9TGBZ4BBACDFR7AP",
+    "captures": [],
+    "refunds": []
+   }
+  },
+  "/admin/returns": {
+   "returns": [],
+   "count": 0,
+   "offset": 0,
+   "limit": 15
+  },
+  "/admin/stock-locations": {
+   "stock_locations": [
+    {
+     "id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+     "name": "European Warehouse",
+     "metadata": null,
+     "created_at": "2026-12-17T10:11:52.023Z",
+     "updated_at": "2026-12-17T10:11:52.023Z",
+     "address": {
+      "id": "laddr_01MA1QS7JPKTHBG6ME06YA4D8T",
+      "address_1": "",
+      "address_2": null,
+      "city": "Copenhagen",
+      "country_code": "DK",
+      "phone": null,
+      "province": null,
+      "postal_code": null,
+      "metadata": null
+     }
+    }
+   ],
+   "count": 1,
+   "offset": 0,
+   "limit": 20
+  }
+ },
+ "rows": {
+  "order": [
+   {
+    "id": "order_01MA71TAP49BBK095760M1K24B",
+    "region_id": "reg_01MA1QS7GNDVC7F62HD71X8PYF",
+    "display_id": 1,
+    "customer_id": "cus_01MA71T95ZHPC3W932XBXRN9BT",
+    "version": 1,
+    "sales_channel_id": "sc_01MA1QS7E4NQRAEEBMM5CQ18Z0",
+    "status": "pending",
+    "is_draft_order": false,
+    "email": "buyer1@example.com",
+    "currency_code": "eur",
+    "shipping_address_id": "ordaddr_01MA71TAP3QS5JZKDYSJZFC5D2",
+    "billing_address_id": "ordaddr_01MA71TAP3JTBDWDXRKPFH30QC",
+    "no_notification": false,
+    "metadata": null,
+    "created_at": "2026-12-19T11:43:25.893000+00:00",
+    "updated_at": "2026-12-19T11:43:25.893000+00:00",
+    "deleted_at": null,
+    "canceled_at": null,
+    "custom_display_id": null,
+    "locale": null
+   },
+   {
+    "id": "order_01MA71TBYR4TGFDBR51GHP3V4T",
+    "region_id": "reg_01MA1QS7GNDVC7F62HD71X8PYF",
+    "display_id": 2,
+    "customer_id": "cus_01MA71TB0GG2FHMZAVWMH1XTN0",
+    "version": 1,
+    "sales_channel_id": "sc_01MA1QS7E4NQRAEEBMM5CQ18Z0",
+    "status": "pending",
+    "is_draft_order": false,
+    "email": "buyer2@example.com",
+    "currency_code": "eur",
+    "shipping_address_id": "ordaddr_01MA71TBYQBTD8HN3VBQKQH1VP",
+    "billing_address_id": "ordaddr_01MA71TBYQMCTXZWD1BYCFT5Y4",
+    "no_notification": false,
+    "metadata": null,
+    "created_at": "2026-12-19T11:43:27.193000+00:00",
+    "updated_at": "2026-12-19T11:43:27.193000+00:00",
+    "deleted_at": null,
+    "canceled_at": null,
+    "custom_display_id": null,
+    "locale": null
+   },
+   {
+    "id": "order_01MA71TDAMQ102X1W966WXHMNA",
+    "region_id": "reg_01MA1QS7GNDVC7F62HD71X8PYF",
+    "display_id": 3,
+    "customer_id": "cus_01MA71TC6ZB2CNBY2S0C1V2PT5",
+    "version": 1,
+    "sales_channel_id": "sc_01MA1QS7E4NQRAEEBMM5CQ18Z0",
+    "status": "pending",
+    "is_draft_order": false,
+    "email": "buyer3@example.com",
+    "currency_code": "eur",
+    "shipping_address_id": "ordaddr_01MA71TDAKSWNC9RQ0JR39NQK2",
+    "billing_address_id": "ordaddr_01MA71TDAJSF3S08CT2X9CRVQ8",
+    "no_notification": false,
+    "metadata": null,
+    "created_at": "2026-12-19T11:43:28.597000+00:00",
+    "updated_at": "2026-12-19T11:43:28.597000+00:00",
+    "deleted_at": null,
+    "canceled_at": null,
+    "custom_display_id": null,
+    "locale": null
+   },
+   {
+    "id": "order_01MA71TEJQZ34MHAHBZ13X06YR",
+    "region_id": "reg_01MA1QS7GNDVC7F62HD71X8PYF",
+    "display_id": 4,
+    "customer_id": "cus_01MA71TDJXX5EHEPW7HZTSY9Z4",
+    "version": 1,
+    "sales_channel_id": "sc_01MA1QS7E4NQRAEEBMM5CQ18Z0",
+    "status": "pending",
+    "is_draft_order": false,
+    "email": "buyer4@example.com",
+    "currency_code": "eur",
+    "shipping_address_id": "ordaddr_01MA71TEJPPMQMXYVGDE52H1Z0",
+    "billing_address_id": "ordaddr_01MA71TEJPZFW2MR97A1JA60XT",
+    "no_notification": false,
+    "metadata": null,
+    "created_at": "2026-12-19T11:43:29.881000+00:00",
+    "updated_at": "2026-12-19T11:43:29.881000+00:00",
+    "deleted_at": null,
+    "canceled_at": null,
+    "custom_display_id": null,
+    "locale": null
+   }
+  ],
+  "order_item": [
+   {
+    "id": "orditem_01MA71TAP5SHBZTS4BH3MKPZY7",
+    "order_id": "order_01MA71TAP49BBK095760M1K24B",
+    "version": 1,
+    "item_id": "ordli_01MA71TAP4M6HD97T00KGRVPP9",
+    "quantity": 7,
+    "raw_quantity": {
+     "value": "7",
+     "precision": 20
+    },
+    "fulfilled_quantity": 0,
+    "raw_fulfilled_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "shipped_quantity": 0,
+    "raw_shipped_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_requested_quantity": 0,
+    "raw_return_requested_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_received_quantity": 0,
+    "raw_return_received_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_dismissed_quantity": 0,
+    "raw_return_dismissed_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "written_off_quantity": 0,
+    "raw_written_off_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "metadata": {},
+    "created_at": "2026-12-19T11:43:25.893000+00:00",
+    "updated_at": "2026-12-19T11:43:25.893000+00:00",
+    "deleted_at": null,
+    "delivered_quantity": 0,
+    "raw_delivered_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "unit_price": null,
+    "raw_unit_price": null,
+    "compare_at_unit_price": null,
+    "raw_compare_at_unit_price": null
+   },
+   {
+    "id": "orditem_01MA71TBYSR6822D6FS8DYH4KN",
+    "order_id": "order_01MA71TBYR4TGFDBR51GHP3V4T",
+    "version": 1,
+    "item_id": "ordli_01MA71TBYSNXBGZDX6YNN89HS0",
+    "quantity": 1,
+    "raw_quantity": {
+     "value": "1",
+     "precision": 20
+    },
+    "fulfilled_quantity": 0,
+    "raw_fulfilled_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "shipped_quantity": 0,
+    "raw_shipped_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_requested_quantity": 0,
+    "raw_return_requested_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_received_quantity": 0,
+    "raw_return_received_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_dismissed_quantity": 0,
+    "raw_return_dismissed_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "written_off_quantity": 0,
+    "raw_written_off_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "metadata": {},
+    "created_at": "2026-12-19T11:43:27.194000+00:00",
+    "updated_at": "2026-12-19T11:43:27.194000+00:00",
+    "deleted_at": null,
+    "delivered_quantity": 0,
+    "raw_delivered_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "unit_price": null,
+    "raw_unit_price": null,
+    "compare_at_unit_price": null,
+    "raw_compare_at_unit_price": null
+   },
+   {
+    "id": "orditem_01MA71TBYSGDC5W41BVESM6FY3",
+    "order_id": "order_01MA71TBYR4TGFDBR51GHP3V4T",
+    "version": 1,
+    "item_id": "ordli_01MA71TBYSQ1P0WRDCSNB8FDF0",
+    "quantity": 2,
+    "raw_quantity": {
+     "value": "2",
+     "precision": 20
+    },
+    "fulfilled_quantity": 0,
+    "raw_fulfilled_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "shipped_quantity": 0,
+    "raw_shipped_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_requested_quantity": 0,
+    "raw_return_requested_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_received_quantity": 0,
+    "raw_return_received_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_dismissed_quantity": 0,
+    "raw_return_dismissed_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "written_off_quantity": 0,
+    "raw_written_off_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "metadata": {},
+    "created_at": "2026-12-19T11:43:27.194000+00:00",
+    "updated_at": "2026-12-19T11:43:27.194000+00:00",
+    "deleted_at": null,
+    "delivered_quantity": 0,
+    "raw_delivered_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "unit_price": null,
+    "raw_unit_price": null,
+    "compare_at_unit_price": null,
+    "raw_compare_at_unit_price": null
+   },
+   {
+    "id": "orditem_01MA71TDAN9HESA05RDG527GT5",
+    "order_id": "order_01MA71TDAMQ102X1W966WXHMNA",
+    "version": 1,
+    "item_id": "ordli_01MA71TDAMKGADNVYEMQD3Z8QC",
+    "quantity": 3,
+    "raw_quantity": {
+     "value": "3",
+     "precision": 20
+    },
+    "fulfilled_quantity": 0,
+    "raw_fulfilled_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "shipped_quantity": 0,
+    "raw_shipped_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_requested_quantity": 0,
+    "raw_return_requested_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_received_quantity": 0,
+    "raw_return_received_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_dismissed_quantity": 0,
+    "raw_return_dismissed_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "written_off_quantity": 0,
+    "raw_written_off_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "metadata": {},
+    "created_at": "2026-12-19T11:43:28.597000+00:00",
+    "updated_at": "2026-12-19T11:43:28.597000+00:00",
+    "deleted_at": null,
+    "delivered_quantity": 0,
+    "raw_delivered_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "unit_price": null,
+    "raw_unit_price": null,
+    "compare_at_unit_price": null,
+    "raw_compare_at_unit_price": null
+   },
+   {
+    "id": "orditem_01MA71TEJRCTP7RNT6PN1PSFQV",
+    "order_id": "order_01MA71TEJQZ34MHAHBZ13X06YR",
+    "version": 1,
+    "item_id": "ordli_01MA71TEJR447QJBBCFSCZV3ER",
+    "quantity": 1,
+    "raw_quantity": {
+     "value": "1",
+     "precision": 20
+    },
+    "fulfilled_quantity": 0,
+    "raw_fulfilled_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "shipped_quantity": 0,
+    "raw_shipped_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_requested_quantity": 0,
+    "raw_return_requested_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_received_quantity": 0,
+    "raw_return_received_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_dismissed_quantity": 0,
+    "raw_return_dismissed_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "written_off_quantity": 0,
+    "raw_written_off_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "metadata": {},
+    "created_at": "2026-12-19T11:43:29.881000+00:00",
+    "updated_at": "2026-12-19T11:43:29.881000+00:00",
+    "deleted_at": null,
+    "delivered_quantity": 0,
+    "raw_delivered_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "unit_price": null,
+    "raw_unit_price": null,
+    "compare_at_unit_price": null,
+    "raw_compare_at_unit_price": null
+   },
+   {
+    "id": "orditem_01MA71TEJRK2BKE3PBN1Q3WC3Z",
+    "order_id": "order_01MA71TEJQZ34MHAHBZ13X06YR",
+    "version": 1,
+    "item_id": "ordli_01MA71TEJR8K6Y6741DV3XB5TC",
+    "quantity": 2,
+    "raw_quantity": {
+     "value": "2",
+     "precision": 20
+    },
+    "fulfilled_quantity": 0,
+    "raw_fulfilled_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "shipped_quantity": 0,
+    "raw_shipped_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_requested_quantity": 0,
+    "raw_return_requested_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_received_quantity": 0,
+    "raw_return_received_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "return_dismissed_quantity": 0,
+    "raw_return_dismissed_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "written_off_quantity": 0,
+    "raw_written_off_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "metadata": {},
+    "created_at": "2026-12-19T11:43:29.881000+00:00",
+    "updated_at": "2026-12-19T11:43:29.881000+00:00",
+    "deleted_at": null,
+    "delivered_quantity": 0,
+    "raw_delivered_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "unit_price": null,
+    "raw_unit_price": null,
+    "compare_at_unit_price": null,
+    "raw_compare_at_unit_price": null
+   }
+  ],
+  "order_line_item": [
+   {
+    "id": "ordli_01MA71TAP4M6HD97T00KGRVPP9",
+    "totals_id": null,
+    "title": "Medusa T-Shirt",
+    "subtitle": "M / White",
+    "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+    "variant_id": "variant_01MA1QS7ZYC9N1EWEWNHKVC044",
+    "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+    "product_title": "Medusa T-Shirt",
+    "product_description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+    "product_subtitle": null,
+    "product_type": null,
+    "product_collection": null,
+    "product_handle": "t-shirt",
+    "variant_sku": "SHIRT-M-WHITE",
+    "variant_barcode": null,
+    "variant_title": "M / White",
+    "variant_option_values": null,
+    "requires_shipping": true,
+    "is_discountable": true,
+    "is_tax_inclusive": false,
+    "compare_at_unit_price": null,
+    "raw_compare_at_unit_price": null,
+    "unit_price": 0.35,
+    "raw_unit_price": {
+     "value": "0.35",
+     "precision": 20
+    },
+    "metadata": {},
+    "created_at": "2026-12-19T11:43:25.893000+00:00",
+    "updated_at": "2026-12-19T11:43:25.893000+00:00",
+    "deleted_at": null,
+    "is_custom_price": false,
+    "product_type_id": null,
+    "is_giftcard": false
+   },
+   {
+    "id": "ordli_01MA71TBYSNXBGZDX6YNN89HS0",
+    "totals_id": null,
+    "title": "Medusa T-Shirt",
+    "subtitle": "L / White",
+    "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+    "variant_id": "variant_01MA1QS7ZZ1HP6Z9JN0ZT3F1QN",
+    "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+    "product_title": "Medusa T-Shirt",
+    "product_description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+    "product_subtitle": null,
+    "product_type": null,
+    "product_collection": null,
+    "product_handle": "t-shirt",
+    "variant_sku": "SHIRT-L-WHITE",
+    "variant_barcode": null,
+    "variant_title": "L / White",
+    "variant_option_values": null,
+    "requires_shipping": true,
+    "is_discountable": true,
+    "is_tax_inclusive": false,
+    "compare_at_unit_price": null,
+    "raw_compare_at_unit_price": null,
+    "unit_price": 149.95,
+    "raw_unit_price": {
+     "value": "149.95",
+     "precision": 20
+    },
+    "metadata": {},
+    "created_at": "2026-12-19T11:43:27.194000+00:00",
+    "updated_at": "2026-12-19T11:43:27.194000+00:00",
+    "deleted_at": null,
+    "is_custom_price": false,
+    "product_type_id": null,
+    "is_giftcard": false
+   },
+   {
+    "id": "ordli_01MA71TBYSQ1P0WRDCSNB8FDF0",
+    "totals_id": null,
+    "title": "Medusa T-Shirt",
+    "subtitle": "XL / Black",
+    "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+    "variant_id": "variant_01MA1QS7ZZ72ZQW78X7EHH90XH",
+    "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+    "product_title": "Medusa T-Shirt",
+    "product_description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+    "product_subtitle": null,
+    "product_type": null,
+    "product_collection": null,
+    "product_handle": "t-shirt",
+    "variant_sku": "SHIRT-XL-BLACK",
+    "variant_barcode": null,
+    "variant_title": "XL / Black",
+    "variant_option_values": null,
+    "requires_shipping": true,
+    "is_discountable": true,
+    "is_tax_inclusive": false,
+    "compare_at_unit_price": null,
+    "raw_compare_at_unit_price": null,
+    "unit_price": 4.5,
+    "raw_unit_price": {
+     "value": "4.5",
+     "precision": 20
+    },
+    "metadata": {},
+    "created_at": "2026-12-19T11:43:27.194000+00:00",
+    "updated_at": "2026-12-19T11:43:27.194000+00:00",
+    "deleted_at": null,
+    "is_custom_price": false,
+    "product_type_id": null,
+    "is_giftcard": false
+   },
+   {
+    "id": "ordli_01MA71TDAMKGADNVYEMQD3Z8QC",
+    "totals_id": null,
+    "title": "Medusa Sweatpants",
+    "subtitle": "XL",
+    "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-front.png",
+    "variant_id": "variant_01MA1QS8018NSJA0XWVQ3DSBR7",
+    "product_id": "prod_01MA1QS7VBNZKQRBHRSRHMGM7E",
+    "product_title": "Medusa Sweatpants",
+    "product_description": "Reimagine the feeling of classic sweatpants. With our cotton sweatpants, everyday essentials no longer have to be ordinary.",
+    "product_subtitle": null,
+    "product_type": null,
+    "product_collection": null,
+    "product_handle": "sweatpants",
+    "variant_sku": "SWEATPANTS-XL",
+    "variant_barcode": null,
+    "variant_title": "XL",
+    "variant_option_values": null,
+    "requires_shipping": true,
+    "is_discountable": true,
+    "is_tax_inclusive": false,
+    "compare_at_unit_price": null,
+    "raw_compare_at_unit_price": null,
+    "unit_price": 60,
+    "raw_unit_price": {
+     "value": "60",
+     "precision": 20
+    },
+    "metadata": {},
+    "created_at": "2026-12-19T11:43:28.597000+00:00",
+    "updated_at": "2026-12-19T11:43:28.597000+00:00",
+    "deleted_at": null,
+    "is_custom_price": false,
+    "product_type_id": null,
+    "is_giftcard": false
+   },
+   {
+    "id": "ordli_01MA71TEJR447QJBBCFSCZV3ER",
+    "totals_id": null,
+    "title": "Medusa T-Shirt",
+    "subtitle": "XL / Black",
+    "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
+    "variant_id": "variant_01MA1QS7ZZ72ZQW78X7EHH90XH",
+    "product_id": "prod_01MA1QS7VAY2BEBPA9Q7VKA15E",
+    "product_title": "Medusa T-Shirt",
+    "product_description": "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
+    "product_subtitle": null,
+    "product_type": null,
+    "product_collection": null,
+    "product_handle": "t-shirt",
+    "variant_sku": "SHIRT-XL-BLACK",
+    "variant_barcode": null,
+    "variant_title": "XL / Black",
+    "variant_option_values": null,
+    "requires_shipping": true,
+    "is_discountable": true,
+    "is_tax_inclusive": false,
+    "compare_at_unit_price": null,
+    "raw_compare_at_unit_price": null,
+    "unit_price": 4.5,
+    "raw_unit_price": {
+     "value": "4.5",
+     "precision": 20
+    },
+    "metadata": {},
+    "created_at": "2026-12-19T11:43:29.881000+00:00",
+    "updated_at": "2026-12-19T11:43:29.881000+00:00",
+    "deleted_at": null,
+    "is_custom_price": false,
+    "product_type_id": null,
+    "is_giftcard": false
+   },
+   {
+    "id": "ordli_01MA71TEJR8K6Y6741DV3XB5TC",
+    "totals_id": null,
+    "title": "Medusa Sweatpants",
+    "subtitle": "XL",
+    "thumbnail": "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-front.png",
+    "variant_id": "variant_01MA1QS8018NSJA0XWVQ3DSBR7",
+    "product_id": "prod_01MA1QS7VBNZKQRBHRSRHMGM7E",
+    "product_title": "Medusa Sweatpants",
+    "product_description": "Reimagine the feeling of classic sweatpants. With our cotton sweatpants, everyday essentials no longer have to be ordinary.",
+    "product_subtitle": null,
+    "product_type": null,
+    "product_collection": null,
+    "product_handle": "sweatpants",
+    "variant_sku": "SWEATPANTS-XL",
+    "variant_barcode": null,
+    "variant_title": "XL",
+    "variant_option_values": null,
+    "requires_shipping": true,
+    "is_discountable": true,
+    "is_tax_inclusive": false,
+    "compare_at_unit_price": null,
+    "raw_compare_at_unit_price": null,
+    "unit_price": 60,
+    "raw_unit_price": {
+     "value": "60",
+     "precision": 20
+    },
+    "metadata": {},
+    "created_at": "2026-12-19T11:43:29.881000+00:00",
+    "updated_at": "2026-12-19T11:43:29.881000+00:00",
+    "deleted_at": null,
+    "is_custom_price": false,
+    "product_type_id": null,
+    "is_giftcard": false
+   }
+  ],
+  "payment_collection": [
+   {
+    "id": "pay_col_01MA71TAF7BFA03804E4BXPQGT",
+    "currency_code": "eur",
+    "amount": 12.45,
+    "raw_amount": {
+     "value": "12.45",
+     "precision": 20
+    },
+    "authorized_amount": 12.45,
+    "raw_authorized_amount": {
+     "value": "12.45",
+     "precision": 20
+    },
+    "captured_amount": 0,
+    "raw_captured_amount": {
+     "value": "0",
+     "precision": 20
+    },
+    "refunded_amount": 0,
+    "raw_refunded_amount": {
+     "value": "0",
+     "precision": 20
+    },
+    "created_at": "2026-12-19T11:43:25.672000+00:00",
+    "updated_at": "2026-12-19T11:43:26.046000+00:00",
+    "deleted_at": null,
+    "completed_at": null,
+    "status": "authorized",
+    "metadata": null
+   },
+   {
+    "id": "pay_col_01MA71TBSC156DQ840XY72667Z",
+    "currency_code": "eur",
+    "amount": 168.95,
+    "raw_amount": {
+     "value": "168.95",
+     "precision": 20
+    },
+    "authorized_amount": 168.95,
+    "raw_authorized_amount": {
+     "value": "168.95",
+     "precision": 20
+    },
+    "captured_amount": 0,
+    "raw_captured_amount": {
+     "value": "0",
+     "precision": 20
+    },
+    "refunded_amount": 0,
+    "raw_refunded_amount": {
+     "value": "0",
+     "precision": 20
+    },
+    "created_at": "2026-12-19T11:43:27.020000+00:00",
+    "updated_at": "2026-12-19T11:43:27.303000+00:00",
+    "deleted_at": null,
+    "completed_at": null,
+    "status": "authorized",
+    "metadata": null
+   },
+   {
+    "id": "pay_col_01MA71TD4T5HRR9TD3FWRBRS5V",
+    "currency_code": "eur",
+    "amount": 190,
+    "raw_amount": {
+     "value": "190",
+     "precision": 20
+    },
+    "authorized_amount": 190,
+    "raw_authorized_amount": {
+     "value": "190",
+     "precision": 20
+    },
+    "captured_amount": 0,
+    "raw_captured_amount": {
+     "value": "0",
+     "precision": 20
+    },
+    "refunded_amount": 0,
+    "raw_refunded_amount": {
+     "value": "0",
+     "precision": 20
+    },
+    "created_at": "2026-12-19T11:43:28.410000+00:00",
+    "updated_at": "2026-12-19T11:43:28.712000+00:00",
+    "deleted_at": null,
+    "completed_at": null,
+    "status": "authorized",
+    "metadata": null
+   },
+   {
+    "id": "pay_col_01MA71TECDBKKYERHJS8855K4Z",
+    "currency_code": "eur",
+    "amount": 134.5,
+    "raw_amount": {
+     "value": "134.5",
+     "precision": 20
+    },
+    "authorized_amount": 134.5,
+    "raw_authorized_amount": {
+     "value": "134.5",
+     "precision": 20
+    },
+    "captured_amount": 0,
+    "raw_captured_amount": {
+     "value": "0",
+     "precision": 20
+    },
+    "refunded_amount": 0,
+    "raw_refunded_amount": {
+     "value": "0",
+     "precision": 20
+    },
+    "created_at": "2026-12-19T11:43:29.677000+00:00",
+    "updated_at": "2026-12-19T11:43:29.986000+00:00",
+    "deleted_at": null,
+    "completed_at": null,
+    "status": "authorized",
+    "metadata": null
+   }
+  ],
+  "payment": [
+   {
+    "id": "pay_01MA71TAT4TPQNCTTPSYW0XPT3",
+    "amount": 12.45,
+    "raw_amount": {
+     "value": "12.45",
+     "precision": 20
+    },
+    "currency_code": "eur",
+    "provider_id": "pp_system_default",
+    "data": {},
+    "created_at": "2026-12-19T11:43:26.020000+00:00",
+    "updated_at": "2026-12-19T11:43:26.020000+00:00",
+    "deleted_at": null,
+    "captured_at": null,
+    "canceled_at": null,
+    "payment_collection_id": "pay_col_01MA71TAF7BFA03804E4BXPQGT",
+    "payment_session_id": "payses_01MA71TAHREZ7J6PMWJCY7R1NZ",
+    "metadata": null
+   },
+   {
+    "id": "pay_01MA71TC1HZWVM6PMZQH14AKGX",
+    "amount": 168.95,
+    "raw_amount": {
+     "value": "168.95",
+     "precision": 20
+    },
+    "currency_code": "eur",
+    "provider_id": "pp_system_default",
+    "data": {},
+    "created_at": "2026-12-19T11:43:27.281000+00:00",
+    "updated_at": "2026-12-19T11:43:27.281000+00:00",
+    "deleted_at": null,
+    "captured_at": null,
+    "canceled_at": null,
+    "payment_collection_id": "pay_col_01MA71TBSC156DQ840XY72667Z",
+    "payment_session_id": "payses_01MA71TBV38593MTAZ83MBR1MG",
+    "metadata": null
+   },
+   {
+    "id": "pay_01MA71TDDE2MAC2Q216YJ9BVC3",
+    "amount": 190,
+    "raw_amount": {
+     "value": "190",
+     "precision": 20
+    },
+    "currency_code": "eur",
+    "provider_id": "pp_system_default",
+    "data": {},
+    "created_at": "2026-12-19T11:43:28.686000+00:00",
+    "updated_at": "2026-12-19T11:43:28.686000+00:00",
+    "deleted_at": null,
+    "captured_at": null,
+    "canceled_at": null,
+    "payment_collection_id": "pay_col_01MA71TD4T5HRR9TD3FWRBRS5V",
+    "payment_session_id": "payses_01MA71TD6F8A9J9QRAE71GX2FK",
+    "metadata": null
+   },
+   {
+    "id": "pay_01MA71TENC6PR83QBKQQKC524E",
+    "amount": 134.5,
+    "raw_amount": {
+     "value": "134.5",
+     "precision": 20
+    },
+    "currency_code": "eur",
+    "provider_id": "pp_system_default",
+    "data": {},
+    "created_at": "2026-12-19T11:43:29.964000+00:00",
+    "updated_at": "2026-12-19T11:43:29.964000+00:00",
+    "deleted_at": null,
+    "captured_at": null,
+    "canceled_at": null,
+    "payment_collection_id": "pay_col_01MA71TECDBKKYERHJS8855K4Z",
+    "payment_session_id": "payses_01MA71TEES9TGBZ4BBACDFR7AP",
+    "metadata": null
+   }
+  ],
+  "capture": [],
+  "refund": [],
+  "return": [],
+  "return_item": [],
+  "fulfillment": [],
+  "reservation_item": [
+   {
+    "id": "resitem_01MA71TARKAFGK3CSHR1ZT5JD9",
+    "created_at": "2026-12-19T11:43:25.975000+00:00",
+    "updated_at": "2026-12-19T11:43:25.975000+00:00",
+    "deleted_at": null,
+    "line_item_id": "ordli_01MA71TAP4M6HD97T00KGRVPP9",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "quantity": 7,
+    "external_id": null,
+    "description": null,
+    "created_by": null,
+    "metadata": null,
+    "inventory_item_id": "iitem_01MA1QS81H7NG8JM3T12WGTDW8",
+    "allow_backorder": false,
+    "raw_quantity": {
+     "value": "7",
+     "precision": 20
+    }
+   },
+   {
+    "id": "resitem_01MA71TC0ME4GRMDPNS7FN53GD",
+    "created_at": "2026-12-19T11:43:27.255000+00:00",
+    "updated_at": "2026-12-19T11:43:27.255000+00:00",
+    "deleted_at": null,
+    "line_item_id": "ordli_01MA71TBYSQ1P0WRDCSNB8FDF0",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "quantity": 2,
+    "external_id": null,
+    "description": null,
+    "created_by": null,
+    "metadata": null,
+    "inventory_item_id": "iitem_01MA1QS81HWHDDQKDQ3KMQQGEY",
+    "allow_backorder": false,
+    "raw_quantity": {
+     "value": "2",
+     "precision": 20
+    }
+   },
+   {
+    "id": "resitem_01MA71TC0MW4QTXEVJ1W2129J6",
+    "created_at": "2026-12-19T11:43:27.255000+00:00",
+    "updated_at": "2026-12-19T11:43:27.255000+00:00",
+    "deleted_at": null,
+    "line_item_id": "ordli_01MA71TBYSNXBGZDX6YNN89HS0",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "quantity": 1,
+    "external_id": null,
+    "description": null,
+    "created_by": null,
+    "metadata": null,
+    "inventory_item_id": "iitem_01MA1QS81H586D8EHTMB2P8SBD",
+    "allow_backorder": false,
+    "raw_quantity": {
+     "value": "1",
+     "precision": 20
+    }
+   },
+   {
+    "id": "resitem_01MA71TDC7FG0RB2GZ9WZDTFEX",
+    "created_at": "2026-12-19T11:43:28.651000+00:00",
+    "updated_at": "2026-12-19T11:43:28.651000+00:00",
+    "deleted_at": null,
+    "line_item_id": "ordli_01MA71TDAMKGADNVYEMQD3Z8QC",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "quantity": 3,
+    "external_id": null,
+    "description": null,
+    "created_by": null,
+    "metadata": null,
+    "inventory_item_id": "iitem_01MA1QS81KBY4AKH4QGVHCWQG0",
+    "allow_backorder": false,
+    "raw_quantity": {
+     "value": "3",
+     "precision": 20
+    }
+   },
+   {
+    "id": "resitem_01MA71TEMDEVQG1Q0JCAPTRRR4",
+    "created_at": "2026-12-19T11:43:29.936000+00:00",
+    "updated_at": "2026-12-19T11:43:29.936000+00:00",
+    "deleted_at": null,
+    "line_item_id": "ordli_01MA71TEJR8K6Y6741DV3XB5TC",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "quantity": 2,
+    "external_id": null,
+    "description": null,
+    "created_by": null,
+    "metadata": null,
+    "inventory_item_id": "iitem_01MA1QS81KBY4AKH4QGVHCWQG0",
+    "allow_backorder": false,
+    "raw_quantity": {
+     "value": "2",
+     "precision": 20
+    }
+   },
+   {
+    "id": "resitem_01MA71TEMDHYN5SYGC9NB4RJAW",
+    "created_at": "2026-12-19T11:43:29.936000+00:00",
+    "updated_at": "2026-12-19T11:43:29.936000+00:00",
+    "deleted_at": null,
+    "line_item_id": "ordli_01MA71TEJR447QJBBCFSCZV3ER",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "quantity": 1,
+    "external_id": null,
+    "description": null,
+    "created_by": null,
+    "metadata": null,
+    "inventory_item_id": "iitem_01MA1QS81HWHDDQKDQ3KMQQGEY",
+    "allow_backorder": false,
+    "raw_quantity": {
+     "value": "1",
+     "precision": 20
+    }
+   }
+  ],
+  "inventory_level": [
+   {
+    "id": "ilev_01MA1QS87Z3PH7AGDY60EKPZBZ",
+    "created_at": "2026-12-17T10:11:52.706000+00:00",
+    "updated_at": "2026-12-17T10:11:52.706000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81G7M0V9NP2MGP9TH5W",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS87ZZZDTCAHTQ00NPSDY",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-17T10:11:52.707000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81GQRMV3G1RWNTGH10T",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS87Z7WWQX743CT5REH9S",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-17T10:11:52.707000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81H1BP2A2FVXSA3GYV2",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS87ZRZVX6TCM7HPEXHA3",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-19T11:43:27.255000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81H586D8EHTMB2P8SBD",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1,
+    "reserved_quantity": 1,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "1",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS880VQAKFNMNJ6F56T1B",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-19T11:43:25.975000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81H7NG8JM3T12WGTDW8",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 8,
+    "reserved_quantity": 7,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "8",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "7",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS8803ET2A93X4TP4RM48",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-17T10:11:52.707000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81HD69K34P499WFV5Z7",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS880C3T0X4HW59YYE29Q",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-17T10:11:52.707000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81HQSECACJNTKG3TDAB",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS880QRCFQGE60BRR5S8F",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-19T11:43:29.936000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81HWHDDQKDQ3KMQQGEY",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 3,
+    "reserved_quantity": 3,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "3",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "3",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS880T6EWSTGZZDM6F796",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-17T10:11:52.707000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81J64MQJPTZB9A91ZYG",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS880N6A47GQPTMZEEPJS",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-17T10:11:52.707000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81JD5PE17Z621A0Y4R4",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS880XGDR4SYYKMCS2TK8",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-17T10:11:52.707000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81JJ5JYFV4HRPYS8PCN",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS881W4Y9YV6EAFYB3V9G",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-17T10:11:52.707000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81JV5RCHERD8QGBSFGK",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS881PAR5TPJCPWBBE1EG",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-17T10:11:52.707000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81JW07KMNV4JDWGPBA1",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS881S3ARH0D5DQVDH6NK",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-17T10:11:52.707000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81K5TCGDFQS9BEB78AK",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS881RWWYQA7BRJT3BYFY",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-17T10:11:52.707000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81K852KGD30ES5PG77C",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS881WHTBS1X2T2N6CESC",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-17T10:11:52.707000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81K9FQNF8HMHPJ7PRBY",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS881240XEZ8JCXQXG11Z",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-19T11:43:29.936000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81KBY4AKH4QGVHCWQG0",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 20,
+    "reserved_quantity": 5,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "20",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "5",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS882WANEXHRYG3AFHHC0",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-17T10:11:52.707000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81M33QP0CS9FW6KPXAP",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS882E3QSD1XHDC54CMGH",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-17T10:11:52.707000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81MEM66W6B7RMZZ13JT",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   },
+   {
+    "id": "ilev_01MA1QS882D80TC0MNXEWC15YK",
+    "created_at": "2026-12-17T10:11:52.707000+00:00",
+    "updated_at": "2026-12-17T10:11:52.707000+00:00",
+    "deleted_at": null,
+    "inventory_item_id": "iitem_01MA1QS81MSS33SQJST64DFNEP",
+    "location_id": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW",
+    "stocked_quantity": 1000000,
+    "reserved_quantity": 0,
+    "incoming_quantity": 0,
+    "metadata": null,
+    "raw_stocked_quantity": {
+     "value": "1000000",
+     "precision": 20
+    },
+    "raw_reserved_quantity": {
+     "value": "0",
+     "precision": 20
+    },
+    "raw_incoming_quantity": {
+     "value": "0",
+     "precision": 20
+    }
+   }
+  ]
+ },
+ "facts": {
+  "admin_user_id": "user_01MA1QTAB70RGT01B3V3QKAMRJ"
+ }
+}

@@ -300,3 +300,14 @@ def test_a_wrong_time_is_shown_as_it_is():
     from dupe.conform.bodies import IdMap, differences
 
     assert differences("2026-12-19T10:00:00Z", "2032-03-01T09:00:00Z", IdMap()) == [("", "2026-12-19T10:00:00Z", "2032-03-01T09:00:00Z")]
+
+
+def test_a_fact_can_be_asked_for_every_row():
+    from types import SimpleNamespace
+
+    from dupe.adapters.http_app import ask_fact
+
+    answers = {"/p/1/users": (200, [{"id": 5}]), "/p/2/users": (403, {"message": "no"}), "/me": (200, {"user": {"id": 9}})}
+    driver = SimpleNamespace(call=lambda a: SimpleNamespace(status=answers[a.path][0], body=answers[a.path][1]))
+    assert ask_fact(driver, {"path": "/p/{id}/users", "each": "projects"}, {"projects": [{"id": 1}, {"id": 2}]}) == {"1": [{"id": 5}]}
+    assert ask_fact(driver, {"path": "/me", "value": "user.id"}, {}) == 9

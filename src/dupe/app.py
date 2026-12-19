@@ -129,7 +129,7 @@ class AppSpec:
     error_type: str = "type"  # dotted path to the error category in a failed response ("" = the app sends none)
     error_message: str = "message"  # dotted path to the error text
     time_fields: tuple[str, ...] = ()  # response fields that hold a time as a number
-    facts: dict[str, dict[str, str]] = field(default_factory=dict)  # name -> {"path": GET path, "value": where in the answer}
+    facts: dict[str, dict[str, str]] = field(default_factory=dict)  # name -> {"path": GET path, "value": where in the answer, "each": table}; see ask_fact
 
     def error_of(self, body: Any) -> tuple[str | None, Any]:
         """(category, text) of a failed response; None for what is not there."""

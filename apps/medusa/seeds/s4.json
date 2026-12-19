@@ -1,0 +1,70 @@
+{
+  "seed_id": "s4",
+  "template": "dupe_seed_s4",
+  "app": "medusa",
+  "app_version": "2.24.1",
+  "description": "o1: 3 units at 19.99 and 1 at 5.75. o2: 4 units at 0.9. o3: 2 units at 24, 1 at 19.99 from the same stock as o1. Payments authorized, nothing fulfilled.",
+  "bindings": {
+    "v1": "variant_01MA1QS7ZYDPDK5TK9TRPM897D",
+    "v2": "variant_01MA1QS7ZZMAFDQDQDPGTQCJKZ",
+    "v3": "variant_01MA1QS800A04ZN6S5CDW5J1A6",
+    "v4": "variant_01MA1QS8015MW8P9WBGY5BA66G",
+    "o1": "order_01MA71T1NGDSXKBJ3WTX91PFSB",
+    "li1": "ordli_01MA71T1NJBG3T9KBHC9RBWMGA",
+    "li1b": "ordli_01MA71T1NJCARYQM7PQ8AE80M7",
+    "pc1": "pay_col_01MA71T1DEVQR5B8CMVJRRHZ27",
+    "p1": "pay_01MA71T1THG4F80X43Y3JEYKSR",
+    "o2": "order_01MA71T37ZVPXMANECG9PHFZR4",
+    "li2": "ordli_01MA71T38088566R09TJQ1XSMM",
+    "pc2": "pay_col_01MA71T31MQ60F3GE2VXK9HY20",
+    "p2": "pay_01MA71T3BCJPWJXPTX2PEBS5KZ",
+    "o3": "order_01MA71T4JYBHCJ4W14AEBX6S0A",
+    "li3": "ordli_01MA71T4JYHETHKY3HW7JZ15QF",
+    "li3b": "ordli_01MA71T4JY2QB038GVE2V50WK8",
+    "pc3": "pay_col_01MA71T4DX8G3EA20BWZV32Z30",
+    "p3": "pay_01MA71T4NZ976ZEY7AFYEKR576",
+    "loc1": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW"
+  },
+  "groups": [
+    {
+      "order": "o1",
+      "item": [
+        "li1",
+        "li1b"
+      ],
+      "payment": "p1"
+    },
+    {
+      "order": "o2",
+      "item": [
+        "li2"
+      ],
+      "payment": "p2"
+    },
+    {
+      "order": "o3",
+      "item": [
+        "li3",
+        "li3b"
+      ],
+      "payment": "p3"
+    }
+  ],
+  "values": {
+    "amount": [
+      0.9,
+      5.75,
+      10.01,
+      19.99,
+      48,
+      300
+    ],
+    "quantity": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "seed_id": "s3",
+  "template": "dupe_seed_s3",
+  "app": "medusa",
+  "app_version": "2.24.1",
+  "description": "o1: three products (2 at 12.5, 1 at 80, 3 at 7). o2: 6 units at 7, sharing that stock with o1. o3: 1 unit at 310. o4: 2 units at 80 and 2 at 33.4, sharing the stock at 80 with o1. Payments authorized, nothing fulfilled.",
+  "bindings": {
+    "v1": "variant_01MA1QS7ZYC9N1EWEWNHKVC044",
+    "v2": "variant_01MA1QS7ZZ72ZQW78X7EHH90XH",
+    "v3": "variant_01MA1QS7ZZJDDB1ABYFHNJSKNH",
+    "v4": "variant_01MA1QS800GNKSZ0VBP7M6WZBG",
+    "v5": "variant_01MA1QS801HR41G8SNZZZ0AEC5",
+    "o1": "order_01MA718HHN3CJQBWJK58YN9KWY",
+    "li1": "ordli_01MA718HHPTP8DPGXNS1HWFXJH",
+    "li1b": "ordli_01MA718HHPF80A2EH9RVPCC3EX",
+    "li1c": "ordli_01MA718HHPSNNN07Y5P881H98W",
+    "pc1": "pay_col_01MA718HAXGCSCEN01K99R8CQ2",
+    "p1": "pay_01MA718HNKG0ZC18Q4EHPP26Z3",
+    "o2": "order_01MA718K01N5E6HVAN0GVM5PE0",
+    "li2": "ordli_01MA718K02P2FGGBS2ZE1SDYT5",
+    "pc2": "pay_col_01MA718JSN5AW97C33QP26X3NR",
+    "p2": "pay_01MA718K3MYQSJSD4468G8ZWYM",
+    "o3": "order_01MA718M7K5VBYR0ZHKPAZ2CYX",
+    "li3": "ordli_01MA718M7M41EY9A6T68AM6CMW",
+    "pc3": "pay_col_01MA718M2BVDVQZ8W9SDP3JAC6",
+    "p3": "pay_01MA718MA3E73B78ZZHZK22WPS",
+    "o4": "order_01MA718NEWY5WXN52K0G04NTFJ",
+    "li4": "ordli_01MA718NEXJMS4GY11TPZZFX37",
+    "li4b": "ordli_01MA718NEXDJKMTGQDHZDE18GY",
+    "pc4": "pay_col_01MA718N7QKJ6A00NFJZQEDC27",
+    "p4": "pay_01MA718NJXVGAF8M5HJYQHCE8E",
+    "loc1": "sloc_01MA1QS7JPJQCTTRSNCP0RDXKW"
+  },
+  "groups": [
+    {
+      "order": "o1",
+      "item": [
+        "li1",
+        "li1b",
+        "li1c"
+      ],
+      "payment": "p1"
+    },
+    {
+      "order": "o2",
+      "item": [
+        "li2"
+      ],
+      "payment": "p2"
+    },
+    {
+      "order": "o3",
+      "item": [
+        "li3"
+      ],
+      "payment": "p3"
+    },
+    {
+      "order": "o4",
+      "item": [
+        "li4",
+        "li4b"
+      ],
+      "payment": "p4"
+    }
+  ],
+  "values": {
+    "amount": [
+      1,
+      7,
+      12.5,
+      52,
+      310,
+      400
+    ],
+    "quantity": [
+      1,
+      2,
+      3,
+      6,
+      7
+    ]
+  }
+}

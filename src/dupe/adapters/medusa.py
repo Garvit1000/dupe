@@ -93,6 +93,27 @@ SEEDS: dict[str, dict[str, Any]] = {
                         17: {"price": 68, "stock": 6}},
            "orders": [{"items": [(4, 5), (9, 2)]}, {"items": [(12, 1)], "shipping": 1}, {"items": [(17, 4)]}],
            "values": {"amount": [1, 19, 45, 68, 195, 196, 999], "quantity": [1, 2, 4, 5, 6]}},
+    # s3 and s4 have decimal prices and shared stock. s5 only checks finished dupes: never give its recordings to a writer.
+    "s3": {"description": "o1: three products (2 at 12.5, 1 at 80, 3 at 7). o2: 6 units at 7, sharing that stock with o1. o3: 1 unit at 310. "
+                          "o4: 2 units at 80 and 2 at 33.4, sharing the stock at 80 with o1. Payments authorized, nothing fulfilled.",
+           "products": {2: {"price": 12.5, "stock": 2}, 6: {"price": 80, "stock": 4}, 7: {"price": 7, "stock": 10},
+                        11: {"price": 310, "stock": 1}, 15: {"price": 33.4, "stock": 25}},
+           "orders": [{"items": [(2, 2), (6, 1), (7, 3)]}, {"items": [(7, 6)], "shipping": 1}, {"items": [(11, 1)]},
+                      {"items": [(6, 2), (15, 2)], "shipping": 1}],
+           "values": {"amount": [1, 7, 12.5, 52, 310, 400], "quantity": [1, 2, 3, 6, 7]}},
+    "s4": {"description": "o1: 3 units at 19.99 and 1 at 5.75. o2: 4 units at 0.9. o3: 2 units at 24, 1 at 19.99 from the same stock as o1. "
+                          "Payments authorized, nothing fulfilled.",
+           "products": {3: {"price": 19.99, "stock": 4}, 8: {"price": 5.75, "stock": 30}, 10: {"price": 0.9, "stock": 4},
+                        13: {"price": 24, "stock": 12}},
+           "orders": [{"items": [(3, 3), (8, 1)]}, {"items": [(10, 4)], "shipping": 1}, {"items": [(13, 2), (3, 1)]}],
+           "values": {"amount": [0.9, 5.75, 10.01, 19.99, 48, 300], "quantity": [1, 2, 3, 4, 5]}},
+    "s5": {"description": "o1: 7 units at 0.35. o2: 1 unit at 149.95 and 2 at 4.5. o3: 3 units at 60. o4: 1 unit at 4.5 and 2 at 60, sharing "
+                          "stock with o2 and o3. Payments authorized, nothing fulfilled.",
+           "products": {2: {"price": 0.35, "stock": 8}, 5: {"price": 149.95, "stock": 1}, 6: {"price": 4.5, "stock": 3},
+                        14: {"price": 60, "stock": 20}},
+           "orders": [{"items": [(2, 7)]}, {"items": [(5, 1), (6, 2)], "shipping": 1}, {"items": [(14, 3)]},
+                      {"items": [(6, 1), (14, 2)]}],
+           "values": {"amount": [0.35, 2.45, 10, 60, 149.95, 700], "quantity": [1, 2, 3, 7, 8]}},
 }
 
 

@@ -116,6 +116,23 @@ def save_seed_state(driver: HttpAppDriver, seed_id: str) -> Path:
     return path
 
 
+def ask_fact(driver: Any, rule: dict[str, str], rows: dict[str, list[dict[str, Any]]]) -> Any:
+    """The answer to a GET, or the part of it at `value`. With `each` (a watched table) the path is asked once per row of that
+    table, `{id}` being its ID: ID -> answer, without the rows for which the app refuses."""
+    def ask(path: str) -> tuple[bool, Any]:
+        r = driver.call(Action(method="GET", path=path, label="fact"))
+        ok = 200 <= r.status < 300
+        return ok, (dig(r.body, rule["value"]) if ok and rule.get("value") else r.body)
+
+    if "each" not in rule:
+        ok, answer = ask(rule["path"])
+        if not ok:
+            raise RuntimeError(f"fact {rule['path']} was refused: {answer}")
+        return answer
+    answers = {str(row["id"]): ask(rule["path"].replace("{id}", str(row["id"]))) for row in rows[rule["each"]]}
+    return {k: answer for k, (ok, answer) in answers.items() if ok}
+
+
 def save_seed_facts(driver: HttpAppDriver, seed_id: str) -> Path:
     """What a dupe may know about a seed besides its state, collected the same way for every app:
     reads = the answer to every GET operation on the untouched seed, rows = all columns of the watched rows,
@@ -137,10 +154,9 @@ def save_seed_facts(driver: HttpAppDriver, seed_id: str) -> Path:
             r = driver.call(action)
             if r.status < 400:
                 reads[substitute(action.path, driver.bindings)] = r.body
-    facts = {}
-    for name, rule in app.facts.items():
-        facts[name] = dig(driver.call(Action(method="GET", path=rule["path"], label="fact")).body, rule["value"])
+    rows = driver.db.full_rows()
+    facts = {name: ask_fact(driver, rule, rows) for name, rule in app.facts.items()}
     path = app.seeds_dir / f"{seed_id}.facts.json"
-    path.write_text(json.dumps({"reads": reads, "rows": driver.db.full_rows(), "facts": facts,
+    path.write_text(json.dumps({"reads": reads, "rows": rows, "facts": facts,
                                 **({"last_numbers": driver.db.last_numbers()} if app.ids.style == "serial" else {})}, indent=1) + "\n")
     return path
