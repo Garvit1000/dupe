@@ -7,22 +7,27 @@ One Canonicalizer is shared across the whole trace so IDs keep consistent placeh
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Callable
 
 from dupe.conform.diff import diff
 from dupe.contracts import Trace
 from dupe.probe.postgres import TableScope
-from dupe.traces.canonical import Canonicalizer, role_labels
+from dupe.traces.canonical import DEFAULT_IDS, Canonicalizer, IdFormat, role_labels
 
 
-def fixture_from_trace(trace: Trace, scope: dict[str, TableScope]) -> dict[str, Any]:
+def fixture_from_trace(trace: Trace, scope: dict[str, TableScope], ids: IdFormat = DEFAULT_IDS,
+                       error_text: Callable[[Any], Any] | None = None) -> dict[str, Any]:
+    """`error_text` reads the message out of a failed response; by default its "message" field."""
     # Seed-state IDs are named by structural role, so fixtures stay valid across fresh boots of the app;
     # IDs created during the trace are numbered by first appearance.
-    c = Canonicalizer(premap=role_labels(trace.steps[0].before.entities if trace.steps else {}))
+    c = Canonicalizer(ids, premap=role_labels(trace.steps[0].before.entities if trace.steps else {}, ids.full))
     steps = []
     for s in trace.steps:
         changes = diff(s.before.entities, s.after.entities, scope)
-        err = s.response.body.get("message") if s.response.status >= 400 and isinstance(s.response.body, dict) else None
+        err = None
+        if s.response.status >= 400:
+            body = s.response.body
+            err = error_text(body) if error_text else body.get("message") if isinstance(body, dict) else None
         steps.append({
             "label": s.action.label,
             "action": {"method": s.action.method, "path": s.action.path, "body": s.action.body},

@@ -31,6 +31,27 @@ def version() -> None:
     typer.echo(__version__)
 
 
+@app.command("app-check")
+def app_check(name: str, seed_id: str = typer.Option("", help="Also reset to this seed and read its state.")) -> None:
+    """Check an app file, and that the running app matches it: login, readiness, every watched table and column."""
+    from dupe.adapters.http_app import HttpAppDriver
+    from dupe.app import load_app
+
+    spec = load_app(name)
+    typer.echo(f"{spec.name} {spec.version}: {len(spec.tables)} tables, {len(spec.operations)} operations, IDs: {spec.ids.style}")
+    d = HttpAppDriver(spec)
+    if seed_id:
+        d.reset(seed_id)
+    else:
+        d.wait_ready()
+    for actor in spec.auth:
+        d._headers(actor)
+        typer.echo(f"  login as {actor}: ok")
+    for table, rows in d.observe().entities.items():
+        typer.echo(f"  table {table}: {len(rows)} rows")
+    typer.echo("app file matches the running app")
+
+
 @app.command("medusa-base")
 def medusa_base(force: bool = typer.Option(False, help="Overwrite an existing base snapshot.")) -> None:
     """Snapshot the current (freshly booted) Medusa database as the base for all seeds."""

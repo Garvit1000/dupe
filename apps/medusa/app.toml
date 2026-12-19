@@ -1,0 +1,143 @@
+# Everything Dupe needs to know about this app. The shared code reads this file and names no app itself.
+name = "medusa"
+version = "2.24.1"
+
+[http]
+base_url = "http://host.docker.internal:9000"   # override: DUPE_MEDUSA_URL
+ready = { path = "/admin/regions", params = { fields = "id", limit = 1 } }
+
+[database]
+admin_dsn = "postgresql://postgres:postgres@host.docker.internal:5432/postgres"   # override: DUPE_MEDUSA_PG
+name = "medusa-store"
+
+# How to act as each role. A token comes from a request or from the database. Local test credentials only.
+[auth.admin]
+request = { method = "POST", path = "/auth/user/emailpass", body = { email = "admin@envforge.local", password = "envforge-local-only" } }
+token = "token"
+header = "Authorization"
+value = "Bearer {token}"
+
+[auth.store]
+sql = "SELECT token FROM api_key WHERE type = 'publishable' AND revoked_at IS NULL LIMIT 1"
+token = "token"
+header = "x-publishable-api-key"
+value = "{token}"
+
+# IDs the app generates: they differ between runs, so they are compared by meaning, not by value.
+[ids]
+style = "ulid"
+pattern = "[a-z]+(?:[a-z_]*[a-z])?_[0-9A-HJKMNP-TV-Z]{26}"
+
+# The state that is watched. key = row identity; latest_version_of = keep only the newest version per these columns.
+[tables]
+order = { columns = ["id", "status", "email", "version", "canceled_at"] }
+order_item = { columns = ["order_id", "item_id", "quantity", "fulfilled_quantity", "shipped_quantity", "delivered_quantity", "return_requested_quantity", "return_received_quantity", "return_dismissed_quantity", "written_off_quantity", "unit_price"], key = ["order_id", "item_id"], latest_version_of = ["order_id", "item_id"] }
+order_line_item = { columns = ["id", "variant_id", "unit_price"] }
+payment_collection = { columns = ["id", "status", "amount", "authorized_amount", "captured_amount", "refunded_amount"] }
+payment = { columns = ["id", "payment_collection_id", "amount", "captured_at", "canceled_at"] }
+capture = { columns = ["id", "payment_id", "amount"] }
+refund = { columns = ["id", "payment_id", "amount", "status"] }
+return = { columns = ["id", "order_id", "status", "refund_amount", "location_id"] }
+return_item = { columns = ["id", "return_id", "item_id", "quantity", "received_quantity", "damaged_quantity"] }
+fulfillment = { columns = ["id", "location_id", "shipped_at", "delivered_at", "canceled_at"] }
+reservation_item = { columns = ["id", "line_item_id", "inventory_item_id", "location_id", "quantity"] }
+inventory_level = { columns = ["inventory_item_id", "location_id", "stocked_quantity", "reserved_quantity", "incoming_quantity"], key = ["inventory_item_id", "location_id"] }
+
+# What the placeholders in the operations below may be filled with.
+# Entities are seed symbols; the n-th entries of "order", "item" and "payment" belong together.
+[entities]
+order = ["o1", "o2"]
+item = ["li1", "li2"]
+payment = ["p1", "p2"]
+location = ["loc1"]
+return = []          # created during a sequence
+
+[values]
+amount = [1, 10, 30, 40, 41, 999]
+quantity = [1, 2, 3, 5]
+
+[[operations]]
+name = "capture_payment"
+path = "/admin/payments/{payment}/capture"
+
+[[operations]]
+name = "refund_payment"
+path = "/admin/payments/{payment}/refund"
+body = { amount = "{amount}" }
+
+[[operations]]
+name = "create_fulfillment"
+path = "/admin/orders/{order}/fulfillments"
+body = { items = [{ id = "{item}", quantity = "{quantity}" }] }
+
+[[operations]]
+name = "cancel_order"
+path = "/admin/orders/{order}/cancel"
+
+[[operations]]
+name = "create_return"
+path = "/admin/returns"
+body = { order_id = "{order}", location_id = "{location}" }
+creates = { entity = "return", symbol = "r", path = "return.id" }
+
+[[operations]]
+name = "return_request_items"
+path = "/admin/returns/{return}/request-items"
+body = { items = [{ id = "{item}", quantity = "{quantity}" }] }
+
+[[operations]]
+name = "return_confirm_request"
+path = "/admin/returns/{return}/request"
+
+[[operations]]
+name = "return_start_receive"
+path = "/admin/returns/{return}/receive"
+
+[[operations]]
+name = "return_receive_items"
+path = "/admin/returns/{return}/receive-items"
+body = { items = [{ id = "{item}", quantity = "{quantity}" }] }
+
+[[operations]]
+name = "return_dismiss_items"
+path = "/admin/returns/{return}/dismiss-items"
+body = { items = [{ id = "{item}", quantity = "{quantity}" }] }
+
+[[operations]]
+name = "return_confirm_receive"
+path = "/admin/returns/{return}/receive/confirm"
+
+[[operations]]
+name = "get_order"
+method = "GET"
+path = "/admin/orders/{order}"
+
+[[operations]]
+name = "get_order_preview"
+method = "GET"
+path = "/admin/orders/{order}/preview"
+
+[[operations]]
+name = "list_orders"
+method = "GET"
+path = "/admin/orders"
+
+[[operations]]
+name = "get_payment"
+method = "GET"
+path = "/admin/payments/{payment}"
+
+[[operations]]
+name = "list_returns"
+method = "GET"
+path = "/admin/returns"
+
+[[operations]]
+name = "get_return"
+method = "GET"
+path = "/admin/returns/{return}"
+
+[[operations]]
+name = "list_stock_locations"
+method = "GET"
+path = "/admin/stock-locations"

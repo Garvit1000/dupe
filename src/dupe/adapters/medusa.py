@@ -1,4 +1,4 @@
-"""Medusa v2 (2.24.1) adapter: scoped state, AppDriver implementation and seed builder.
+"""Medusa v2 (2.24.1): building the seed states. Everything else comes from the app file and the general driver.
 
 All routes used here were verified by hand against the pinned app on 2026-12-16
 (see apps/medusa/README.md).
@@ -9,159 +9,26 @@ from __future__ import annotations
 import json
 import os
 import re
-import time
-from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-import httpx
+from dupe.adapters.http_app import HttpAppDriver
+from dupe.app import load_app
+from dupe.contracts import Action
+from dupe.symbols import SYMBOL, bind_symbols, dig, substitute
 
-from dupe.contracts import Action, Observation, Response
-from dupe.probe.postgres import PgDatabase, TableScope
-from dupe.traces.canonical import canonicalize
+__all__ = ["SCOPE", "SEEDS_DIR", "SYMBOL", "MedusaDriver", "bind_symbols", "dig", "substitute"]
 
-# Created on the first Medusa boot, before the project was renamed; kept so existing local databases still work.
-ADMIN_EMAIL = "admin@envforge.local"
-ADMIN_PASSWORD = "envforge-local-only"  # local test instance only
-
-SCOPE: dict[str, TableScope] = {
-    "order": TableScope(("id", "status", "email", "version", "canceled_at")),
-    "order_item": TableScope(
-        ("order_id", "item_id", "quantity", "fulfilled_quantity", "shipped_quantity", "delivered_quantity",
-         "return_requested_quantity", "return_received_quantity", "return_dismissed_quantity",
-         "written_off_quantity", "unit_price"),
-        key=("order_id", "item_id"), latest_version_of=("order_id", "item_id")),
-    "order_line_item": TableScope(("id", "variant_id", "unit_price")),
-    "payment_collection": TableScope(("id", "status", "amount", "authorized_amount", "captured_amount", "refunded_amount")),
-    "payment": TableScope(("id", "payment_collection_id", "amount", "captured_at", "canceled_at")),
-    "capture": TableScope(("id", "payment_id", "amount")),
-    "refund": TableScope(("id", "payment_id", "amount", "status")),
-    "return": TableScope(("id", "order_id", "status", "refund_amount", "location_id")),
-    "return_item": TableScope(("id", "return_id", "item_id", "quantity", "received_quantity", "damaged_quantity")),
-    "fulfillment": TableScope(("id", "location_id", "shipped_at", "delivered_at", "canceled_at")),
-    "reservation_item": TableScope(("id", "line_item_id", "inventory_item_id", "location_id", "quantity")),
-    "inventory_level": TableScope(("inventory_item_id", "location_id", "stocked_quantity", "reserved_quantity", "incoming_quantity"),
-                                  key=("inventory_item_id", "location_id")),
-}
-
-SYMBOL = re.compile(r"\{([a-z][a-z0-9_]*)\}")
+APP = load_app("medusa")
+SCOPE = APP.tables
 SEEDS_DIR = Path(os.environ.get("DUPE_SEEDS_DIR", "apps/medusa/seeds"))
 
 
-def substitute(value: Any, bindings: dict[str, str]) -> Any:
-    """Replace "{sym}" placeholders in strings (recursively) with bound concrete values."""
-    if isinstance(value, str):
-        def rep(m: re.Match[str]) -> str:
-            if m.group(1) not in bindings:
-                raise KeyError(f"unbound symbol {{{m.group(1)}}}")
-            return bindings[m.group(1)]
-        return SYMBOL.sub(rep, value)
-    if isinstance(value, dict):
-        return {k: substitute(v, bindings) for k, v in value.items()}
-    if isinstance(value, list):
-        return [substitute(v, bindings) for v in value]
-    return value
+class MedusaDriver(HttpAppDriver):
+    """The general driver with Medusa's app file (apps/medusa/app.toml)."""
 
-
-def dig(body: Any, path: str) -> Any:
-    """Follow a dotted path ("return.id", "items.0.id") into a JSON body."""
-    cur = body
-    for part in path.split("."):
-        cur = cur[int(part)] if isinstance(cur, list) else cur[part]
-    return cur
-
-
-def bind_symbols(bindings: dict[str, str], bind: dict[str, str], body: Any) -> None:
-    """Name values of a successful response. A path that is not in the response is skipped: the request itself worked, and
-    using the name later fails as an unbound symbol."""
-    for sym, path in bind.items():
-        try:
-            bindings[sym] = str(dig(body, path))
-        except (KeyError, IndexError, TypeError, ValueError):
-            continue
-
-
-@dataclass
-class MedusaDriver:
-    base_url: str = os.environ.get("DUPE_MEDUSA_URL", "http://host.docker.internal:9000")
-    admin_dsn: str = os.environ.get("DUPE_MEDUSA_PG", "postgresql://postgres:postgres@host.docker.internal:5432/postgres")
-    app_db: str = "medusa-store"
-    bindings: dict[str, str] = field(default_factory=dict)
-    timeout_s: float = 30.0
-
-    def __post_init__(self) -> None:
-        self.db = PgDatabase(self.admin_dsn, self.app_db, SCOPE)
-        self.http = httpx.Client(base_url=self.base_url, timeout=self.timeout_s)
-        self._token: str | None = None
-        self._pk: str | None = None
-
-    # -- auth ------------------------------------------------------------
-    def _headers(self, actor: str) -> dict[str, str]:
-        if actor == "admin":
-            if self._token is None:
-                r = self.http.post("/auth/user/emailpass", json={"email": ADMIN_EMAIL, "password": ADMIN_PASSWORD})
-                r.raise_for_status()
-                self._token = r.json()["token"]
-            return {"Authorization": f"Bearer {self._token}"}
-        if actor == "store":
-            if self._pk is None:
-                self._pk = self.db.query("SELECT token FROM api_key WHERE type = 'publishable' AND revoked_at IS NULL LIMIT 1")[0]["token"]
-            return {"x-publishable-api-key": self._pk}
-        return {}
-
-    # -- AppDriver ---------------------------------------------------------
-    def reset(self, seed_id: str) -> None:
-        seed = load_seed(seed_id)
-        self.db.restore(seed["template"])
-        self.bindings = dict(seed["bindings"])
-        self.wait_ready()
-
-    def wait_ready(self, timeout_s: float = 60.0) -> None:
-        """After a DB swap the app reconnects lazily; wait until an admin read succeeds."""
-        deadline = time.monotonic() + timeout_s
-        last = ""
-        while time.monotonic() < deadline:
-            try:
-                r = self.http.get("/admin/regions", params={"fields": "id", "limit": 1}, headers=self._headers("admin"))
-                if r.status_code == 200:
-                    return
-                last = f"HTTP {r.status_code}"
-            except httpx.HTTPError as e:
-                last = repr(e)
-            time.sleep(0.25)
-        raise TimeoutError(f"Medusa not ready after reset: {last}")
-
-    def call(self, action: Action) -> Response:
-        try:
-            path = substitute(action.path, self.bindings)
-            params = substitute(action.params, self.bindings)
-            body = substitute(action.body, self.bindings) if action.body is not None else None
-        except KeyError as e:
-            # An earlier step that should have created this entity failed; nothing is sent to the app.
-            return Response(status=0, body={"message": str(e)}, error_type="dupe_unbound_symbol")
-        r = self.http.request(action.method, path, params=params, json=body, headers=self._headers(action.actor))
-        try:
-            payload = r.json()
-        except ValueError:
-            payload = r.text
-        error_type = payload.get("type") if r.status_code >= 400 and isinstance(payload, dict) else None
-        if r.status_code < 400:
-            bind_symbols(self.bindings, action.bind, payload)
-        return Response(status=r.status_code, body=payload, error_type=error_type)
-
-    def observe(self) -> Observation:
-        return Observation(entities=self.db.observe())
-
-    def settle(self, timeout_s: float = 2.0, interval_s: float = 0.25) -> None:
-        """Wait until two consecutive observations are identical (async effects done) or time out."""
-        deadline = time.monotonic() + timeout_s
-        prev = canonicalize(self.db.observe())
-        while time.monotonic() < deadline:
-            time.sleep(interval_s)
-            cur = canonicalize(self.db.observe())
-            if cur == prev:
-                return
-            prev = cur
+    def __init__(self) -> None:
+        super().__init__(APP)
 
 
 def mutate_once(d: MedusaDriver) -> None:

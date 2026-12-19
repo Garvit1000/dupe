@@ -11,18 +11,39 @@ from __future__ import annotations
 
 import hashlib
 import re
+from dataclasses import dataclass, field
 from typing import Any
 
 # Medusa-style IDs: lowercase prefix + "_" + 26-char ULID, e.g. "order_01J9Z...".
 DEFAULT_ID_PATTERN = re.compile(r"^[a-z]+(?:[a-z_]*[a-z])?_[0-9A-HJKMNP-TV-Z]{26}$")
 # The same IDs embedded in longer text, e.g. error messages ("... for item ordli_01J...").
 EMBEDDED_ID_PATTERN = re.compile(r"\b[a-z]+(?:[a-z_]*[a-z])?_[0-9A-HJKMNP-TV-Z]{26}\b")
+# The default format above; an app file sets its own ([ids] pattern).
 ISO_TS_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?$")
 
 
+@dataclass(frozen=True)
+class IdFormat:
+    """What an app's generated IDs look like. Without a pattern (plain numbers) IDs repeat after a reset, so they are
+    compared as ordinary values."""
+
+    pattern: str | None = None
+    style: str = "ulid"
+    full: re.Pattern[str] = field(init=False)  # a string that is an ID
+    embedded: re.Pattern[str] = field(init=False)  # IDs inside longer text
+
+    def __post_init__(self) -> None:
+        core = self.pattern or "(?!)"  # (?!) never matches
+        object.__setattr__(self, "full", re.compile(f"^(?:{core})$"))
+        object.__setattr__(self, "embedded", re.compile(rf"\b(?:{core})\b"))
+
+
+DEFAULT_IDS = IdFormat(r"[a-z]+(?:[a-z_]*[a-z])?_[0-9A-HJKMNP-TV-Z]{26}")
+
+
 class Canonicalizer:
-    def __init__(self, id_pattern: re.Pattern[str] = DEFAULT_ID_PATTERN, premap: dict[str, str] | None = None) -> None:
-        self.id_pattern = id_pattern
+    def __init__(self, ids: IdFormat = DEFAULT_IDS, premap: dict[str, str] | None = None) -> None:
+        self.ids = ids
         self.mapping: dict[str, str] = dict(premap or {})
         self._fresh = 0  # IDs not in premap (created during a trace) get <id:N> by first appearance
 
@@ -39,17 +60,17 @@ class Canonicalizer:
         if isinstance(value, list):
             return [self.canon(v) for v in value]
         if isinstance(value, str):
-            if self.id_pattern.match(value):
+            if self.ids.full.match(value):
                 return self._id(value)
             if ISO_TS_PATTERN.match(value):
                 return "<ts>"
-            return EMBEDDED_ID_PATTERN.sub(lambda m: self._id(m.group(0)), value)
+            return self.ids.embedded.sub(lambda m: self._id(m.group(0)), value)
         return value
 
 
-def canonicalize(value: Any) -> Any:
+def canonicalize(value: Any, ids: IdFormat = DEFAULT_IDS) -> Any:
     """Canonicalize one value with a fresh ID mapping."""
-    return Canonicalizer().canon(value)
+    return Canonicalizer(ids).canon(value)
 
 
 def _plain(value: Any) -> Any:
