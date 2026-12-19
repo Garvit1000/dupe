@@ -850,5 +850,11 @@
    }
   ]
  },
- "facts": {}
+ "facts": {},
+ "last_numbers": {
+  "lists": 6,
+  "subscribers": 6,
+  "campaigns": 6,
+  "campaign_lists": 8
+ }
 }

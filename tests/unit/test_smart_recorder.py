@@ -120,3 +120,13 @@ def test_made_up_ids_keep_the_form_of_real_ones():
     assert made_up("17") == "900017"
     assert APP.ids.full.match(made_up("order_01MA1QVQBW9DD5T82Q18X062T9"))
     assert made_up("0d3f8a52-7c1b-4e0e-9a55-1f2e3d4c5b6a").count("-") == 4
+
+
+def test_it_sends_lists_with_two_entries():
+    space = Space(APP, seed("s2"))
+    s = Session(MedusaReplica(), space, "s2")
+    two = [t for t in space.tries([], s.driver.bindings) if t.second and t.op == "create_fulfillment" and t.group == 0]
+    bodies = [t.action(APP, None).body["items"] for t in two]
+    assert [[i["id"] for i in b] for b in bodies] == [["{li1}", "{li1b}"], ["{li1b}", "{li1}"]]
+    traces, _ = record("s2", 400)
+    assert any(len((x.action.body or {}).get("items", [])) == 2 and x.response.status == 200 for t in traces for x in t.steps)

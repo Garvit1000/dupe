@@ -108,6 +108,12 @@ class Replica:
             self.seed = json.loads(facts_text)
         self.state, self.bindings, self.hidden = json.loads(state), json.loads(bindings), {}
         self._ids = make_ids(self.app.ids.style, state + bindings, self.id_seed)
+        if self.app.ids.style == "serial":
+            last = json.loads(facts_text).get("last_numbers", {})
+            for table, rows in self.state.items():
+                numbers = [int(r["id"]) for r in rows if r.get("id") is not None]
+                if table in last or numbers:
+                    self._ids.start(table, max([last.get(table, 0), *numbers]))
         self.on_reset(templates)
 
     def observe(self) -> Observation:
@@ -143,10 +149,8 @@ class Replica:
 
     # -- helpers for the rules ---------------------------------------------
     def _new_id(self, name: str = "") -> Any:
-        """`name` is the prefix of an ID such as "order_01J...", or the table for plain numbers, which go on after the highest
-        number in that table. Like a database, a number used by a request that then fails is not given out again."""
-        if self.app.ids.style == "serial" and not self._ids.started(name) and self.state.get(name):
-            self._ids.start(name, max(int(r["id"]) for r in self.state[name]))
+        """`name` is the prefix of an ID such as "order_01J...", or the table for plain numbers, which go on where the
+        real database stood. Like a database, a number used by a request that then fails is not given out again."""
         return self._ids.new(name)
 
     def _new_uuid(self) -> str:

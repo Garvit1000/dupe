@@ -141,5 +141,6 @@ def save_seed_facts(driver: HttpAppDriver, seed_id: str) -> Path:
     for name, rule in app.facts.items():
         facts[name] = dig(driver.call(Action(method="GET", path=rule["path"], label="fact")).body, rule["value"])
     path = app.seeds_dir / f"{seed_id}.facts.json"
-    path.write_text(json.dumps({"reads": reads, "rows": driver.db.full_rows(), "facts": facts}, indent=1) + "\n")
+    path.write_text(json.dumps({"reads": reads, "rows": driver.db.full_rows(), "facts": facts,
+                                **({"last_numbers": driver.db.last_numbers()} if app.ids.style == "serial" else {})}, indent=1) + "\n")
     return path

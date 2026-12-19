@@ -79,6 +79,20 @@ class PgDatabase:
             c.read_only = True
             return [dict(r) for r in c.execute(statement, params).fetchall()]
 
+    def last_numbers(self) -> dict[str, int]:
+        """Per watched table with a numbered `id`: the last number the database gave out (also to rows that are gone)."""
+        out: dict[str, int] = {}
+        with psycopg.connect(self.app_dsn(), row_factory=dict_row) as c:
+            c.read_only = True
+            for table, ts in self.scope.items():
+                if "id" not in ts.columns:
+                    continue
+                seq = c.execute("SELECT pg_get_serial_sequence(%s, 'id') AS s", (f'"{table}"',)).fetchone()["s"]
+                if seq:
+                    r = c.execute(sql.SQL("SELECT last_value, is_called FROM {}").format(sql.SQL(seq))).fetchone()
+                    out[table] = r["last_value"] if r["is_called"] else r["last_value"] - 1
+        return out
+
     def full_rows(self) -> dict[str, list[dict[str, Any]]]:
         """Every column of the watched tables, for what never changes during a sequence (titles, owners, addresses)."""
         out: dict[str, list[dict[str, Any]]] = {}

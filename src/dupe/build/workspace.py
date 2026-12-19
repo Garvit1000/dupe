@@ -140,6 +140,9 @@ def _outcome(test: Test) -> tuple:
     return s.response.status, "", shape
 
 
+ENOUGH = 20_000  # characters per request kind before the remaining outcomes are told without their answers
+
+
 def write_observations(tests: list[Test], folder: Path, per_outcome: int = 2) -> set[str]:
     """Returns the prefixes of fields that only repeat another field (left out of the short answers)."""
     from dupe.build.feedback import request_line, result_line
@@ -160,10 +163,13 @@ def write_observations(tests: list[Test], folder: Path, per_outcome: int = 2) ->
         by_op.setdefault(t.trace.steps[-1].action.label, {}).setdefault(_outcome(t), []).append(t)
     for op, outcomes in sorted(by_op.items()):
         lines = [f"# {op}: {len(outcomes)} different outcomes", ""]
+        size = 0
         for n, (key, ts) in enumerate(sorted(outcomes.items(), key=lambda kv: (kv[0][0], -len(kv[1]))), 1):
             lines += [f"## {n}. status {key[0]} {key[1]}".rstrip() + f" (seen {len(ts)} times)"]
             ts = sorted(ts, key=lambda t: len(t.trace.steps))
             picked = [ts[0], *[t for t in ts if t.trace.seed_id != ts[0].trace.seed_id][: per_outcome - 1]]
+            if size > ENOUGH:  # many outcomes of one request: the rarer ones in short form
+                picked = picked[:1]
             for k, t in enumerate(picked, 1):
                 steps = t.trace.steps
                 text = [f"Example, store {t.trace.seed_id}:"]
@@ -175,12 +181,13 @@ def write_observations(tests: list[Test], folder: Path, per_outcome: int = 2) ->
                 else:
                     name = f"{op}_{n}{'ab'[k - 1]}.json"
                     (answers / name).write_text(json.dumps(steps[-1].response.body, indent=1) + "\n", encoding="utf-8")
-                    if k > 1 and n > 2:  # the second store only for the two most common outcomes
+                    if size > ENOUGH or (k > 1 and n > 2):  # the second store only for the two most common outcomes
                         text.append(f"Complete answer: answers/{name}")
                     else:
                         short = shorten(briefers[t.trace.seed_id].answer(steps[-1].response.body, name), t)
                         text.append(f"Answer (complete in answers/{name}):\n" + "\n".join(f"  {x}" for x in short.splitlines()))
                 lines += [readable("\n".join(text), t), ""]
+                size += len(lines[-2])
         (obs / f"{op}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return set().union(*(b.twins for b in briefers.values())) if briefers else set()
 
@@ -219,7 +226,7 @@ def create(run: Path, app_name: str, stores: list[str], train: list[Path], check
             at = at.setdefault(k, {})
         if keys:
             at[keys[-1]] = word
-    id_help = ("`self._new_id(table)` gives the next number of that table (it goes on after the highest one; a refused request still uses it up); "
+    id_help = ("`self._new_id(table)` gives the next number of that table, going on where the real database stood (a refused request still uses it up); "
                "`self._new_uuid()` makes a UUID."
                if serial else "`self._new_id(prefix)` makes an ID such as `prefix_01J...`.")
     id_rule = ("IDs are plain numbers and must be equal." if serial else

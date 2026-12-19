@@ -720,5 +720,13 @@
    }
   ]
  },
- "facts": {}
+ "facts": {},
+ "last_numbers": {
+  "projects": 5,
+  "tasks": 3,
+  "task_relations": 2,
+  "label_tasks": 1,
+  "task_assignees": 1,
+  "task_comments": 1
+ }
 }

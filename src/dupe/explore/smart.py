@@ -42,9 +42,11 @@ class Try:
     key: tuple  # the same request described without symbols: comparable across groups and sequences
     odd: bool = False  # a malformed request: an ID that does not exist, or an empty list
     empty: str = ""  # the list of the body that is sent empty
+    second: tuple[tuple[str, Any], ...] = ()  # the second entry of every list in the body
 
     def action(self, app: AppSpec, new_symbol: str | None) -> Action:
-        return app.operations[self.op].action(dict(self.choice), new_symbol, self.empty)
+        return app.operations[self.op].action(dict(self.choice), new_symbol, self.empty,
+                                              dict(self.second) if self.second else None)
 
 
 def seed_groups(app: AppSpec, seed: dict[str, Any]) -> tuple[list[Group], Group]:
@@ -99,7 +101,28 @@ class Space:
                     mixed = [o[:1] for o in options]
                     mixed[i] = [(n, other[kind_of(n)][0], "other")]
                     combos += list(product(*mixed))
-        return [Try(op.name, g, tuple((n, v) for n, v, _ in c), (op.name, *(r for _, _, r in c))) for c in combos]
+        return [Try(op.name, g, tuple((n, v) for n, v, _ in c), (op.name, *(r for _, _, r in c))) for c in combos] + self._pairs(op, g, options)
+
+    def _pairs(self, op: Operation, g: int, options: list[list[tuple[str, Any, str]]]) -> list[Try]:
+        """The same request with two entries in its lists: two different entities of a kind if the group has them, else the
+        group's own and another group's."""
+        if not op.lists or not all(options):
+            return []
+        inside = Operation(op.name, op.method, "", {k: v for k, v in (op.body or {}).items() if isinstance(v, list)}, entities=op.entities).placeholders
+        out = []
+        for i, n in enumerate(op.placeholders):
+            if n not in inside or kind_of(n) not in self.app.entities:
+                continue
+            first = [o[0] for o in options]
+            more = options[i][1] if len(options[i]) > 1 else None
+            if more is None and len(self.groups) > 1 and kind_of(n) in self.groups[(g + 1) % len(self.groups)]:
+                more = (n, self.groups[(g + 1) % len(self.groups)][kind_of(n)][0], "other")
+            if more is None or more[1] == first[i][1]:
+                continue
+            a, b = {m: v for m, v, _ in first}, {m: v for m, v, _ in first} | {n: more[1]}
+            for x, y, order in ((a, b, ""), (b, a, "reversed")):
+                out.append(Try(op.name, g, tuple(x.items()), (op.name, "two", n, more[2], order), second=tuple(y.items())))
+        return out
 
 
     def _odd(self, op: Operation, g: int, own: Group, bindings: dict[str, str]) -> list[Try]:

@@ -52,14 +52,16 @@ def differences(real: Any, rep: Any, ids: IdMap, path: str = "") -> list[tuple[s
         return [d for i, (a, b) in enumerate(zip(real, rep)) for d in differences(a, b, ids, f"{path}[]")]
     if isinstance(real, str) and isinstance(rep, str):
         fmt = ids.format
+        shown = (path, real, rep)
         real, rep = EMBEDDED_TS_PATTERN.sub("<ts>", real), EMBEDDED_TS_PATTERN.sub("<ts>", rep)
         if fmt.full.match(real) and fmt.full.match(rep):
-            return [] if ids.same(real, rep) else [(path, real, rep)]
+            return [] if ids.same(real, rep) else [shown]
         if ISO_TS_PATTERN.match(real) and ISO_TS_PATTERN.match(rep):
             return []
         a, b = fmt.embedded.findall(real), fmt.embedded.findall(rep)
         if a and len(a) == len(b) and fmt.embedded.sub("#", real) == fmt.embedded.sub("#", rep):
-            return [] if all(ids.same(x, y) for x, y in zip(a, b)) else [(path, real, rep)]
+            return [] if all(ids.same(x, y) for x, y in zip(a, b)) else [shown]
+        return [] if real == rep else [shown]
     return [] if type(real) is type(rep) and real == rep else [(path, real, rep)]
 
 

@@ -72,7 +72,7 @@ class Desk(Replica):
         return [("POST", "/tickets/{id}/notes", self.add_note), ("POST", "/tickets/{id}/close", self.close)]
 
     def on_reset(self, templates):
-        self._ids.start("notes", max(n["id"] for n in self.state["notes"]))
+        pass
 
     def error_body(self, e):
         return {"error": {"text": e.message}}
@@ -281,3 +281,22 @@ def test_only_times_the_app_makes_itself_are_ignored():
     assert differences(now, later, IdMap()) == []
     assert differences(f"row (3, {now})", f"row (3, {later})", IdMap()) == []
     assert differences(chosen, "2032-05-01T10:00:00Z", IdMap()) and differences(never, now, IdMap())
+
+
+def test_the_clock_ignores_planned_dates_and_numbers_go_on_after_deleted_rows(desk):
+    from dupe.replica.ids import make_ids
+
+    ids = make_ids("serial", '{"at": "2026-12-19T10:00:00Z", "send_at": "2032-03-01T09:00:00Z", "never": "0001-01-01T00:00:00Z"}', 0)
+    assert ids.now().startswith("2026-12-19T1")
+    (desk.seeds_dir / "s1.facts.json").write_text(json.dumps({"last_numbers": {"notes": 14}}))
+    r = Desk()
+    r.reset("s1")
+    assert r._new_id("notes") == 15  # 11 to 14 were given out once and are gone
+    r.state["tickets"].clear()
+    assert r._new_id("tickets") == 8
+
+
+def test_a_wrong_time_is_shown_as_it_is():
+    from dupe.conform.bodies import IdMap, differences
+
+    assert differences("2026-12-19T10:00:00Z", "2032-03-01T09:00:00Z", IdMap()) == [("", "2026-12-19T10:00:00Z", "2032-03-01T09:00:00Z")]

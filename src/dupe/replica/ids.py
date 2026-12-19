@@ -10,7 +10,8 @@ from typing import Any
 
 from dupe.replica.ulid import UlidGenerator
 
-_TIME = re.compile(r'"(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?)(?:Z|[+-]\d{2}:?\d{2})?"')
+# Times the app made itself; planned dates (2030 on) and "never" (year 0001) say nothing about now. See traces/canonical.py.
+_TIME = re.compile(r'"(202[5-9]-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?)(?:Z|[+-]\d{2}:?\d{2})?"')
 
 
 class _Clock:
@@ -45,9 +46,6 @@ class SerialGenerator(_Clock):
     def __init__(self, seed_text: str, seed: int | str) -> None:
         super().__init__(seed_text, seed)
         self._last: dict[str, int] = {}
-
-    def started(self, name: str) -> bool:
-        return name in self._last
 
     def start(self, name: str, last: int) -> None:
         self._last[name] = last

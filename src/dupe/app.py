@@ -83,26 +83,29 @@ class Operation:
         walk(self.body, "")
         return found
 
-    def action(self, choice: dict[str, Any], new_symbol: str | None = None, empty: str = "") -> Action:
+    def action(self, choice: dict[str, Any], new_symbol: str | None = None, empty: str = "",
+               second: dict[str, Any] | None = None) -> Action:
         """`choice` maps each placeholder to a symbol or Literal (entities) or a plain value (values). `empty` names a list
-        of the body to send empty."""
-        def one(name: str) -> Any:
+        of the body to send empty. `second` is another choice: every list of the body then has two entries."""
+        def one(name: str, choice: dict[str, Any]) -> Any:
             v = choice[name]
             return str(v) if isinstance(v, Literal) else "{%s}" % v if kind_of(name) in self.entities else v
 
-        def fill(v: Any, path: str = "") -> Any:
+        def fill(v: Any, path: str = "", choice: dict[str, Any] = choice) -> Any:
             if isinstance(v, str):
                 whole = SYMBOL.fullmatch(v)
                 if whole:
-                    v = one(whole.group(1))
+                    v = one(whole.group(1), choice)
                     if path and self.numbers and isinstance(choice[whole.group(1)], Literal) and v.isdigit():
                         return int(v)
                     return v  # keep numbers and true/false as they are
-                return SYMBOL.sub(lambda m: str(one(m.group(1))), v)
+                return SYMBOL.sub(lambda m: str(one(m.group(1), choice)), v)
             if isinstance(v, dict):
-                return {k: fill(x, f"{path}.{k}" if path else k) for k, x in v.items()}
+                return {k: fill(x, f"{path}.{k}" if path else k, choice) for k, x in v.items()}
             if isinstance(v, list):
-                return [] if path and path == empty else [fill(x, path + "[]") for x in v]
+                if path and path == empty:
+                    return []
+                return [fill(x, path + "[]", c) for c in ((choice, second) if second else (choice,)) for x in v]
             return v
 
         bind = {new_symbol: self.creates["path"]} if self.creates and new_symbol else {}
