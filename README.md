@@ -143,7 +143,7 @@ whether IDs point to the same things. A body counts only if all of it matches.
 | Recordings from the real app | Bodies matching in every value |
 |---|---|
 | **18 sequences recorded after the code was frozen** | **98.9% (264/267)** |
-| All recordings, including those used to build it | 100% |
+| The recordings used to build and fix it | 100% |
 
 The three misses had one cause (a partly received return), since fixed. Covered: the order, payment and return actions, plus
 `GET` for orders, order previews, payments, returns and stock locations. `GET` query options such as `fields` are not modelled
@@ -227,6 +227,7 @@ flowchart LR
 |---|---|
 | `dupe conform` | Replay recorded real behaviour on a simulation and report differences |
 | `dupe conform-bodies` | Compare full responses with recorded real ones, value by value |
+| `dupe record` | Record the real app, choosing requests where most can be learned |
 | `dupe shrink` | Reduce a failing sequence to a minimal example |
 | `dupe repair` | Run the model-driven repair loop |
 | `dupe mutate-bench` | Generate trajectories and grade them on the real app |
@@ -252,7 +253,10 @@ tests/        unit tests and recorded golden sequences
 
 ## Limitations
 
-- One application, one seed state and a scoped set of workflows so far.
+- One application and a scoped set of workflows so far.
+- The results above are from one store. On a second store that v4 was never adjusted for (other prices, quantities and stock,
+  an order with two products), 82% of 542 responses matched in every value. The causes are few, such as a missing
+  "not enough stock" rule. Closing this gap automatically is what the dupe builder, now in progress, is for.
 - `GET` query options (`fields`, filters, paging) and other routes are not modelled, so an agent that explores beyond the
   covered workflows can tell a dupe from the real app.
 - The first version of the Medusa dupe was written by hand. Generating one automatically is on the roadmap.
