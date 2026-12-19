@@ -81,7 +81,7 @@ def build_add(run: Path, train: list[Path] = typer.Option(..., help="New recordi
 
 
 @app.command("build-check")
-def build_check(run: Path, limit: int = 12) -> None:
+def build_check(run: Path, limit: int = 8) -> None:
     """Test the current dupe.py against the known recordings and show the most important mistakes."""
     from dupe.build.run import Build
 

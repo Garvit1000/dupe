@@ -4,8 +4,8 @@ __pycache__/
 .venv/
 venv/
 *.egg-info/
-dist/
-build/
+/dist/
+/build/
 .pytest_cache/
 .hypothesis/
 .ruff_cache/

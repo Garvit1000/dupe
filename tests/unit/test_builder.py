@@ -213,3 +213,47 @@ def test_numbers_go_on_after_the_seed_without_setup(shop):
     r = load_replica_class(shop / "r.py")()
     r.reset("s1")
     assert [r._new_id("orders"), r._new_id("orders"), r._new_id("refunds")] == [9, 10, 1]
+
+
+def test_a_long_answer_is_told_by_its_differences():
+    from dupe.build.brief import Briefer
+
+    first = {"order": {"id": "o1", "total": 40, "raw_total": {"value": "40", "precision": 20}, "buyer": {"name": "x", "city": "y"},
+                       "items": [{"id": "i1", "qty": 3, "sku": "a", "title": "b", "note": None}]}}
+    now = json.loads(json.dumps(first))
+    now["order"]["total"], now["order"]["raw_total"]["value"] = 30, "30"
+    del now["order"]["buyer"]
+    now["order"]["paid"] = True
+    b = Briefer({"/orders/o1": first})
+    assert b.answer(now, "x.json").splitlines() == [
+        "order: same as 'order' in the first GET /orders/o1, except:", "  ~ total: 40 -> 30", "  + paid: true", "  - missing here: buyer.*"]
+    assert b.twins == {"raw_"}
+    assert b.answer(now, "y.json") == "order: same as 'order' in answers/x.json"
+    odd = {"order": {**first["order"], "raw_total": {"value": "41", "precision": 20}}}
+    assert "raw_total" in Briefer({}).answer(odd, "z.json")  # a twin that disagrees is not left out
+
+
+def test_a_refused_request_that_mattered_is_named_and_not_held_against_a_right_dupe(shop, monkeypatch):
+    """In this shop a refused refund still uses up a place in the queue. The cut tests leave that refund out."""
+    from dupe.conform.evaluate import load_replica_class
+
+    queue = GOOD.replace("        rid = self._new_id", "        self.n = getattr_n(self) + 1\n        rid = self._new_id").replace(
+        '"left": o["total"] - o["refunded"]}}', '"left": o["total"] - o["refunded"], "place": self.n}}').replace(
+        "class Dupe(Replica):", "def getattr_n(d):\n    return d.n\n\n\nclass Dupe(Replica):\n    def on_reset(self, templates):\n        self.n = 0\n").replace(
+        "        if body[", "        if body['amount'] == 5 and o['status'] == 'new':\n            raise Rejected(400, 'invalid', 'Pay first')\n        if body[")
+    real = shop.parent / "queue.py"
+    real.write_text(queue)
+    app = load_app("shop")
+    f = shop.parent / "queue.jsonl"
+    Recorder(app, json.loads((app.seeds_dir / "s1.json").read_text()), "s1", load_replica_class(real), rng_seed=3).run(200, lambda t: append_jsonl(f, t))
+    monkeypatch.setattr("dupe.traces.cases._touched_existing_rows", lambda s: False)
+    import dupe.traces.cases as cases
+    monkeypatch.setattr(cases, "did_something", lambda s: s.action.method != "GET" and 0 < s.response.status < 400)  # drop refused creates too
+    monkeypatch.setattr("dupe.build.judge.did_something", cases.did_something)
+    tests = load_tests([f])
+    right = judge(load_replica_class(real), tests, workers=1)
+    assert right.bad_cuts > 0 and not right.mistakes
+    forgetful = shop.parent / "forgetful.py"  # counts only accepted refunds
+    forgetful.write_text(queue.replace("        self.n = getattr_n(self) + 1\n", "").replace('        o["refunded"] +=', '        self.n += 1\n        o["refunded"] +='))
+    wrong = judge(load_replica_class(forgetful), tests, workers=1)
+    assert wrong.mistakes and "left out here" in render(wrong)
