@@ -20,6 +20,18 @@ class AppFileError(ValueError):
     """The app file is wrong; the message says where."""
 
 
+class Literal(str):
+    """An ID written out in a request instead of a symbol, such as one that does not exist."""
+
+
+def made_up(real_id: str) -> Literal:
+    """An ID of the same form as `real_id` that does not exist."""
+    if real_id.isdigit():
+        return Literal(int(real_id) + 900_000)
+    cut = max(len(real_id) - 10, len(real_id) // 2)
+    return Literal(real_id[:cut] + re.sub(r"[0-9A-Za-z]", "0", real_id[cut:]))
+
+
 @dataclass(frozen=True)
 class Operation:
     """One kind of request. Placeholders name an entity kind ({order}) or a value list ({amount})."""
@@ -50,21 +62,38 @@ class Operation:
         walk(self.body)
         return found
 
-    def action(self, choice: dict[str, Any], new_symbol: str | None = None) -> Action:
-        """`choice` maps each placeholder to a symbol (entities) or a plain value (values)."""
-        def one(name: str) -> Any:
-            return "{%s}" % choice[name] if name in self.entities else choice[name]
+    @property
+    def lists(self) -> list[str]:
+        """Where the body has a list, as dotted paths."""
+        found: list[str] = []
 
-        def fill(v: Any) -> Any:
+        def walk(v: Any, path: str) -> None:
+            if isinstance(v, list):
+                found.append(path)
+            elif isinstance(v, dict):
+                for k, x in v.items():
+                    walk(x, f"{path}.{k}" if path else k)
+
+        walk(self.body, "")
+        return found
+
+    def action(self, choice: dict[str, Any], new_symbol: str | None = None, empty: str = "") -> Action:
+        """`choice` maps each placeholder to a symbol or Literal (entities) or a plain value (values). `empty` names a list
+        of the body to send empty."""
+        def one(name: str) -> Any:
+            v = choice[name]
+            return str(v) if isinstance(v, Literal) else "{%s}" % v if name in self.entities else v
+
+        def fill(v: Any, path: str = "") -> Any:
             if isinstance(v, str):
                 whole = SYMBOL.fullmatch(v)
                 if whole:
                     return one(whole.group(1))  # keep numbers and true/false as they are
                 return SYMBOL.sub(lambda m: str(one(m.group(1))), v)
             if isinstance(v, dict):
-                return {k: fill(x) for k, x in v.items()}
+                return {k: fill(x, f"{path}.{k}" if path else k) for k, x in v.items()}
             if isinstance(v, list):
-                return [fill(x) for x in v]
+                return [] if path and path == empty else [fill(x, path + "[]") for x in v]
             return v
 
         bind = {new_symbol: self.creates["path"]} if self.creates and new_symbol else {}

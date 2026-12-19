@@ -55,7 +55,7 @@ def test_groups_come_from_the_seed_file_and_stay_together():
     assert space.groups[0] == {"order": ["o1"], "item": ["li1", "li1b"], "payment": ["p1"]}
     s = Session(MedusaReplica(), space, "s2")
     ships = {dict(t.choice)["item"] for t in space.tries([], s.driver.bindings) if t.op == "create_fulfillment" and t.group == 0}
-    assert ships == {"li1", "li1b", "li2"}  # its own two, and one that belongs to another order
+    assert ships >= {"li1", "li1b", "li2"}  # its own two, and one that belongs to another order
     amounts = {dict(t.choice)["amount"] for t in space.tries([], s.driver.bindings) if t.op == "refund_payment"}
     assert amounts == set(seed("s2")["values"]["amount"])
 
@@ -97,3 +97,26 @@ def test_seeds_differ_in_everything_a_dupe_could_memorise():
                 "totals": {r["amount"] for r in state["payment_collection"]}, "orders": len(state["order"])}
     a, b = facts("s1"), facts("s2")
     assert not a["prices"] & b["prices"] and not a["totals"] & b["totals"] and a["orders"] != b["orders"]
+
+
+def test_it_also_sends_unknown_ids_and_empty_lists_but_not_too_often():
+    traces, _ = record(budget=600)
+    steps = [s for t in traces for s in t.steps]
+    unknown = [s for s in steps if "0000000000" in json.dumps([s.action.path, s.action.body])]
+    empty = [s for s in steps if (s.action.body or {}).get("items") == []]
+    assert {s.action.label for s in unknown} >= {"capture_payment", "refund_payment", "create_fulfillment", "cancel_order", "get_order"}
+    assert empty and any(s.response.status >= 400 for s in empty)
+    assert len(unknown) + len(empty) < 0.2 * len(steps)
+    short = [s for t in record(budget=200)[0] for s in t.steps]  # a short recording has them too
+    assert len({s.action.label for s in short if "0000000000" in json.dumps([s.action.path, s.action.body])}) >= 5
+    ids = {w for s in unknown for w in APP.ids.embedded.findall(json.dumps([s.action.path, s.action.body])) if w.endswith("0000000000")}
+    state = (APP.seeds_dir / "s1.state.json").read_text()
+    assert ids and not any(i in state for i in ids)
+
+
+def test_made_up_ids_keep_the_form_of_real_ones():
+    from dupe.app import made_up
+
+    assert made_up("17") == "900017"
+    assert APP.ids.full.match(made_up("order_01MA1QVQBW9DD5T82Q18X062T9"))
+    assert made_up("0d3f8a52-7c1b-4e0e-9a55-1f2e3d4c5b6a").count("-") == 4

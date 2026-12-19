@@ -62,7 +62,10 @@ class Dupe(Replica):
         return [("POST", "/orders/{id}/pay", self.pay), ("POST", "/orders/{id}/refund", self.refund), ("GET", "/orders/{id}", self.read)]
 
     def order(self, i):
-        return self._get("orders", id=int(i))
+        o = self._get("orders", id=int(i))
+        if o is None:
+            raise Rejected(404, "missing", f"No order {i}")
+        return o
 
     def pay(self, i, body):
         o = self.order(i)

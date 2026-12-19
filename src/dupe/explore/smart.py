@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from itertools import product
 from typing import Any, Callable
 
-from dupe.app import AppSpec, Operation
+from dupe.app import AppSpec, Operation, made_up
 from dupe.contracts import Action, Observation, Step, Trace
 from dupe.traces.canonical import ISO_TS_PATTERN
 from dupe.traces.cases import did_something
@@ -40,9 +40,11 @@ class Try:
     group: int
     choice: tuple[tuple[str, Any], ...]  # placeholder -> symbol or value
     key: tuple  # the same request described without symbols: comparable across groups and sequences
+    odd: bool = False  # a malformed request: an ID that does not exist, or an empty list
+    empty: str = ""  # the list of the body that is sent empty
 
     def action(self, app: AppSpec, new_symbol: str | None) -> Action:
-        return app.operations[self.op].action(dict(self.choice), new_symbol)
+        return app.operations[self.op].action(dict(self.choice), new_symbol, self.empty)
 
 
 def seed_groups(app: AppSpec, seed: dict[str, Any]) -> tuple[list[Group], Group]:
@@ -72,7 +74,7 @@ class Space:
                 if owner == g and sym in bindings:
                     own.setdefault(kind, []).append(sym)
             for op in self.app.operations.values():
-                out += self._for(op, g, own)
+                out += self._for(op, g, own) + self._odd(op, g, own, bindings)
         return out
 
     def _for(self, op: Operation, g: int, own: Group) -> list[Try]:
@@ -98,6 +100,21 @@ class Space:
                     mixed[i] = [(n, other[n][0], "other")]
                     combos += list(product(*mixed))
         return [Try(op.name, g, tuple((n, v) for n, v, _ in c), (op.name, *(r for _, _, r in c))) for c in combos]
+
+
+    def _odd(self, op: Operation, g: int, own: Group, bindings: dict[str, str]) -> list[Try]:
+        """Requests a careless client sends: one with an unknown ID per entity, and one per list sent empty."""
+        if g > 0:
+            return []  # the answer does not depend on the group
+        first: dict[str, Any] = {}
+        for n in op.placeholders:
+            known = [*own.get(n, []), *self.shared.get(n, [])] if n in self.app.entities else self.values.get(n, [])
+            if not known:
+                return []
+            first[n] = known[0]
+        out = [Try(op.name, g, tuple({**first, n: made_up(bindings[first[n]])}.items()), (op.name, "unknown", n), True)
+               for n in op.placeholders if n in self.app.entities and first[n] in bindings]
+        return out + [Try(op.name, g, tuple(first.items()), (op.name, "empty", path), True, path) for path in op.lists]
 
 
 # -- which situation are we in -----------------------------------------------------
@@ -222,6 +239,8 @@ class Stats:
 RESET_COST = 1.5  # a reset takes about as long as this many requests
 NEW_KIND = 4.0  # how much more a kind of request is worth where it was never tried
 NEVER_ACCEPTED = 1.0  # extra worth of a kind of request the app has refused every time so far
+ODD = 6.0  # worth of the first malformed request of a kind; they cost little, as they rarely change anything
+ODD_TIMES = 3
 RANDOM = 0.25  # share of sequences that are a plain random walk: a safety net against a blind spot in the rules here
 MIXED = 0.15  # share of sequences that work on several groups at once
 WALK = 10  # length of a random walk
@@ -243,6 +262,8 @@ class Recorder:
 
     def _value(self, t: Try, place: Place) -> float:
         """How much we expect to learn: rarely tried requests, and operations whose outcome we cannot predict yet."""
+        if t.odd:  # the answer rarely depends on the situation: once early on, a few more times elsewhere, then no more
+            return ODD / (1 + self.key_count[t.key]) ** 3 if self.key_count[t.key] < ODD_TIMES else 0.0
         seen = self.op_outcomes.get(t.op)
         if not seen:
             return 2.0 * NEW_KIND
@@ -279,7 +300,7 @@ class Recorder:
             return self._value(t, self.places[s.where[t.group]])
 
         t = max(fresh, key=lambda t: value(t) * (1 + 0.1 * self.rng.random()))
-        return value(t), t
+        return (value(t), t) if value(t) > 0 else None
 
     def _best_place(self) -> tuple[float, Place] | None:
         usable = [p for p in self.places.values() if p.open and len(p.path) < self.max_length - 2]
@@ -329,7 +350,7 @@ class Recorder:
 
     def _random_walk(self, s: Session, length: int) -> None:
         for _ in range(length):
-            tries = [t for t in self.space.tries(s.created, s.driver.bindings) if self.app.operations[t.op].method != "GET"]
+            tries = [t for t in self.space.tries(s.created, s.driver.bindings) if self.app.operations[t.op].method != "GET" and not t.odd]
             op = self.rng.choice(sorted({t.op for t in tries}))
             self._step(s, self.rng.choice([t for t in tries if t.op == op]))
 
@@ -338,7 +359,8 @@ class Recorder:
         step = s.do(t)
         place = self.places[where]
         place.tried.add(t.key)
-        place.ops.add(t.op)
+        if not t.odd:
+            place.ops.add(t.op)
         place.open.pop(t.key, None)
         self.stats.requests += 1
         self.key_count[t.key] += 1
