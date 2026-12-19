@@ -12,8 +12,9 @@ Medusa returns the same order in three shapes, all reproduced here:
 
 from __future__ import annotations
 
-import copy
 from typing import Any
+
+from dupe.plain import copy_plain
 
 Row = dict[str, Any]
 QUANTITIES = ("quantity", "fulfilled_quantity", "delivered_quantity", "shipped_quantity", "return_requested_quantity",
@@ -200,7 +201,7 @@ class MedusaBodies:
     # -- order shapes -----------------------------------------------------------
     def _detail(self, order_id: str, item_id: str, quantities: Row | None = None) -> Row:
         row = self.r._get("order_item", order_id=order_id, item_id=item_id)
-        d = copy.deepcopy(self._line(order_id, item_id)["detail"])
+        d = copy_plain(self._line(order_id, item_id)["detail"])
         d["id"], at = self.orders[order_id]["item"]
         d.update(version=self.r._order(order_id)["version"], created_at=at, updated_at=at)
         _put(d, unit_price=row["unit_price"], **(quantities or {k: row[k] for k in QUANTITIES}))
@@ -227,13 +228,13 @@ class MedusaBodies:
             item["detail"] = self._detail(order_id, item["id"], quantities[item["id"]])
         for sm in o["shipping_methods"]:
             sm["detail"].update(id=m["ship"], version=row["version"])
-        o["credit_lines"] = [{**copy.deepcopy(c), "subtotal": c["amount"], "total": c["amount"],
+        o["credit_lines"] = [{**copy_plain(c), "subtotal": c["amount"], "total": c["amount"],
                               "raw_subtotal": raw(c["amount"]), "raw_total": raw(c["amount"])} for c in m["credit_lines"]]
         return o
 
     def admin_order(self, order_id: str, full: bool = False) -> Row:
         """`full` is the GET response, which also has fulfillments and the two derived statuses."""
-        o = self._overlay(copy.deepcopy(self.t["orders"][order_id]["admin"]), order_id, pending=False)
+        o = self._overlay(copy_plain(self.t["orders"][order_id]["admin"]), order_id, pending=False)
         o["payment_collections"] = [self._collection(order_id, pc) for pc in self.collections_of(order_id)]
         for k in ("fulfillments", "payment_status", "fulfillment_status"):
             o.pop(k, None)
@@ -248,17 +249,17 @@ class MedusaBodies:
         return {k: o[k] for k in (*LIST_ORDER_KEYS, "payment_status", "fulfillment_status")}
 
     def core_order(self, order_id: str) -> Row:
-        o = self._overlay(copy.deepcopy(self.t["orders"][order_id]["core"]), order_id, pending=False)
+        o = self._overlay(copy_plain(self.t["orders"][order_id]["core"]), order_id, pending=False)
         o["order_change"] = {**self.orders[order_id]["change"], "order": {"id": order_id}}
         return o
 
     def preview(self, order_id: str) -> Row:
         m = self.orders[order_id]
-        o = self._overlay(copy.deepcopy(self.t["orders"][order_id]["preview"]), order_id, pending=True)
-        o["transactions"] = copy.deepcopy(m["transactions"])
+        o = self._overlay(copy_plain(self.t["orders"][order_id]["preview"]), order_id, pending=True)
+        o["transactions"] = copy_plain(m["transactions"])
         if m["change"]:
             for item in o["items"]:
-                acts = [copy.deepcopy(a) for a in m["actions"] if a["details"]["reference_id"] == item["id"]]
+                acts = [copy_plain(a) for a in m["actions"] if a["details"]["reference_id"] == item["id"]]
                 if acts:
                     item["actions"] = acts
             o["order_change"] = {**m["change"], "order": self._changed_order(order_id)}
@@ -272,15 +273,15 @@ class MedusaBodies:
         for i in t["admin"]["items"]:
             keep = [k for k in i if k not in ("detail", "variant", "quantity", "raw_quantity", "line_item_metadata")
                     and not k.endswith("total") and not k.endswith("total_per_unit")]
-            items.append({**self._detail(order_id, i["id"]), "item": {k: copy.deepcopy(i[k]) for k in keep}})
+            items.append({**self._detail(order_id, i["id"]), "item": {k: copy_plain(i[k]) for k in keep}})
         ships = []
         for s in t["admin"]["shipping_methods"]:
             keep = [k for k in s if k not in ("detail", "order_id") and not k.endswith("total")]
             d = {**s["detail"], "id": m["ship"], "version": row["version"], "return": None, "exchange": None, "claim": None}
-            ships.append({**d, "shipping_method": {k: copy.deepcopy(s[k]) for k in keep}})
+            ships.append({**d, "shipping_method": {k: copy_plain(s[k]) for k in keep}})
         return {"id": order_id, "version": row["version"], "email": row["email"],
                 "summary": [{"id": m["summary_id"], "totals": totals}], "items": items, "shipping_methods": ships,
-                "transactions": copy.deepcopy(m["transactions"]), "credit_lines": copy.deepcopy(m["credit_lines"])}
+                "transactions": copy_plain(m["transactions"]), "credit_lines": copy_plain(m["credit_lines"])}
 
     # -- payments -----------------------------------------------------------------
     def collections_of(self, order_id: str) -> list[Row]:
@@ -289,7 +290,7 @@ class MedusaBodies:
         return [self.r._get("payment_collection", id=i) for i in (first, *extra)]
 
     def _collection(self, order_id: str, row: Row) -> Row:
-        pc = copy.deepcopy(self.t["orders"][order_id]["admin"]["payment_collections"][0])
+        pc = copy_plain(self.t["orders"][order_id]["admin"]["payment_collections"][0])
         h = self.collections.get(row["id"], {})
         pc.update(id=row["id"], status=row["status"])
         pc.update({k: h[k] for k in ("completed_at", "created_at", "updated_at") if k in h})
